@@ -186,9 +186,21 @@ function PosterDetailsModal({
   const [downloading, setDownloading] = useState(false);
 
   const handleDownload = () => {
+    if (poster.pdfUrl) {
+      const a = document.createElement('a');
+      a.href = poster.pdfUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.download = '';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
+
     setDownloading(true);
     setTimeout(() => {
-      const content = `SUSTAINABLE CHEMISTRY - IV 2026\nDepartment of Chemistry, IIT Indore\n\nPoster ID: ${poster.posterId}\nTitle: ${poster.title}\nCategory: ${poster.category}\nPresenting Author: ${poster.presentingAuthor} (${poster.institution})\nCo-authors: ${poster.coAuthors.join(', ')}\nSession: ${poster.sessionInfo}\n\nABSTRACT:\n${poster.abstract || 'No abstract text available.'}\n\n---\nConference Website: https://iitichemcon.iiti.ac.in/`;
+      const content = `ICSCS 2026\nDepartment of Chemistry, IIT Indore & IISER Kolkata\n\nPoster ID: ${poster.posterId}\nTitle: ${poster.title}\nCategory: ${poster.category}\nPresenting Author: ${poster.presentingAuthor} (${poster.institution})\nCo-authors: ${poster.coAuthors.join(', ')}\n\nABSTRACT:\n${poster.abstract || 'No abstract text available.'}\n\n---\nConference Website: https://iitichemcon.iiti.ac.in/`;
       const blob = new Blob([content], { type: 'text/plain' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -263,11 +275,13 @@ function PosterDetailsModal({
             )}
           </div>
 
-          {/* Session Presentation Details - Venue removed as requested */}
-          <div className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100 text-[11px]">
-            <Calendar className="w-3.5 h-3.5 text-[#D92335] shrink-0" />
-            <span className="text-[#374151] font-medium truncate">{poster.sessionInfo}</span>
-          </div>
+          {/* Session Presentation Details (only shown when scheduled) */}
+          {poster.sessionInfo && (
+            <div className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100 text-[11px]">
+              <Calendar className="w-3.5 h-3.5 text-[#D92335] shrink-0" />
+              <span className="text-[#374151] font-medium truncate">{poster.sessionInfo}</span>
+            </div>
+          )}
 
           {/* Abstract */}
           {poster.abstract && (
@@ -275,9 +289,18 @@ function PosterDetailsModal({
               <h4 className="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">
                 Research Abstract
               </h4>
-              <p className="text-[11.5px] text-[#374151] leading-relaxed bg-white p-3 rounded-xl border border-[#E5E7EB]">
-                {poster.abstract}
-              </p>
+              <ul className="space-y-1.5 text-[11.5px] text-[#374151] leading-snug bg-white p-3 rounded-xl border border-[#E5E7EB]">
+                {poster.abstract
+                  .split('\n')
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((point, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D92335] mt-1.5 shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+              </ul>
             </div>
           )}
         </div>
