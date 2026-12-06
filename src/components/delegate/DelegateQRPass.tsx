@@ -59,7 +59,7 @@ export const DelegateQRPass: React.FC = () => {
             <div className="mt-2.5 space-y-1.5 text-[11px] text-[#94A3B8]">
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#38BDF8] flex-shrink-0" />
-                <span>11–13 December 2026</span>
+                <span>12–15 December 2026</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#38BDF8] flex-shrink-0" />

@@ -222,13 +222,13 @@ export const DelegateHome: React.FC = () => {
               </div>
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-3 h-3 flex-shrink-0 text-[#38BDF8]" />
-                <span>11–13 December 2026</span>
+                <span>12–15 December 2026</span>
               </div>
             </div>
 
             <div className="relative z-10 mt-1.5 flex items-center gap-1.5 text-[10.5px] whitespace-nowrap overflow-x-auto no-scrollbar pb-0.5 pr-8">
               <span className="bg-[#1E293B]/70 border border-slate-700/60 text-slate-300 px-2 py-0.5 rounded-md shrink-0">
-                <strong className="text-white font-semibold">3</strong> Days
+                <strong className="text-white font-semibold">4</strong> Days
               </span>
               <span className="bg-[#1E293B]/70 border border-slate-700/60 text-slate-300 px-2 py-0.5 rounded-md shrink-0">
                 Keynotes
@@ -638,7 +638,7 @@ const PLACES_TO_VISIT: PlaceToVisit[] = [
     category: 'Scenic Lagoon',
     distance: '0 km · Direct lakeside at Swosti Chilika Resort',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chilika+Lake+Odisha',
-    image: '/images/attractions/chilika-lake.jpg',
+    image: 'https://res.cloudinary.com/jqqtxgl6/image/upload/v1796544214/chilika_lake.jpg',
     description: "Asia's largest brackish lagoon spans over 1,100 sq km and hosts over a million winter migratory birds. Famous for spectacular sunrise boat rides, rare Irrawaddy dolphin sightings, and serene coastal tranquility.",
     highlights: [
       'Direct boat departures from resort jetty',
@@ -653,7 +653,7 @@ const PLACES_TO_VISIT: PlaceToVisit[] = [
     category: 'Heritage & Pilgrimage',
     distance: '~12 km to Barkul Jetty + 15 min scenic boat ride',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Maa+Kalijai+Temple+Chilika+Lake',
-    image: '/images/attractions/kalijai-temple.jpg',
+    image: 'https://res.cloudinary.com/jqqtxgl6/image/upload/v1796544211/maa_kalijai.jpg',
     description: 'Revered island shrine located in the heart of Chilika Lake, sacred to local fishermen and travelers. The scenic boat trip offers sweeping 360-degree lagoon views and picturesque Eastern Ghats hills.',
     highlights: [
       'Historic island shrine of Goddess Kalijai',
@@ -668,7 +668,7 @@ const PLACES_TO_VISIT: PlaceToVisit[] = [
     category: 'Dolphin Sanctuary',
     distance: '~45 km drive via NH16 or ~1 hr lagoon boat cruise',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Satapada+Chilika+Lake+Odisha',
-    image: '/images/attractions/satpada.jpg',
+    image: 'https://res.cloudinary.com/jqqtxgl6/image/upload/v1796544213/satpada.jpg',
     description: 'Located where Chilika Lake meets the Bay of Bengal, Satapada is world-renowned for Irrawaddy dolphins. Guided boat tours take visitors into open waters to spot dolphins leaping near sea mouth beaches.',
     highlights: [
       'Irrawaddy dolphin watching boat safaris',
@@ -683,7 +683,7 @@ const PLACES_TO_VISIT: PlaceToVisit[] = [
     category: 'Wildlife Sanctuary',
     distance: '~18 km boat safari from Resort / Barkul Jetty',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nalbana+Bird+Sanctuary+Chilika',
-    image: '/images/attractions/nalabana.jpg',
+    image: 'https://res.cloudinary.com/jqqtxgl6/image/upload/v1796544212/nalbana.jpg',
     description: 'Designated Ramsar wetland and the primary ecological core of Chilika Lake. During peak winter months, massive flocks of greater flamingos, pelicans, and pintails feed across these tranquil marshes.',
     highlights: [
       'Spectacular flocks of Greater & Lesser Flamingos',
@@ -879,8 +879,9 @@ function PlacesToVisitSection() {
                     <h4 className="text-[13.5px] font-bold text-[#181818] group-hover:text-[#D92335] transition-colors truncate">
                       {place.name}
                     </h4>
-                    <p className="text-[11px] text-[#DC2626] font-medium line-clamp-1 mt-0.5">
-                      📍 {place.distance}
+                    <p className="text-[11px] text-[#4B5563] font-medium flex items-center gap-1 mt-0.5 min-w-0">
+                      <MapPin className="w-3 h-3 text-[#6B7280] shrink-0" />
+                      <span className="truncate">{place.distance}</span>
                     </p>
                     <p className="text-[11px] text-[#6B7280] line-clamp-1 mt-0.5">
                       {place.subtitle}

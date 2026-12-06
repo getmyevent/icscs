@@ -186,7 +186,7 @@ export const OrganizerOverview: React.FC = () => {
           <div className="flex items-center justify-between pb-4 border-b border-[#F1F5F9] mb-1">
             <div>
               <h2 className="text-[17px] font-semibold text-[#172033]">Key Programme Activities</h2>
-              <p className="text-[12px] text-[#64748B]">11–13 December 2026 · Swosti Chilika Resort, Odisha</p>
+              <p className="text-[12px] text-[#64748B]">12–15 December 2026 · Swosti Chilika Resort, Odisha</p>
             </div>
             <button
               onClick={() => setActiveOrganizerTab('sessions')}

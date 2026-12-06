@@ -859,7 +859,7 @@ export const DEMO_POSTERS: PosterRecord[] = [
     coAuthors: ['R. Verma', 'K. Singh'],
     institution: 'IIT Indore',
     category: 'Clean Energy',
-    sessionInfo: 'Poster Session A · 11 Dec (15:00 - 17:00)',
+    sessionInfo: 'Poster Session A · 12 Dec (15:00 - 17:00)',
     abstract: 'Development of earth-abundant transition metal-based electrocatalysts for efficient water splitting at neutral pH, minimizing noble metal reliance while maintaining high turnover frequencies.',
   },
   {
@@ -870,7 +870,7 @@ export const DEMO_POSTERS: PosterRecord[] = [
     coAuthors: ['S. Das', 'P. Nair'],
     institution: 'IISER Kolkata',
     category: 'Renewable Materials',
-    sessionInfo: 'Poster Session A · 11 Dec (15:00 - 17:00)',
+    sessionInfo: 'Poster Session A · 12 Dec (15:00 - 17:00)',
     abstract: 'Fabrication of functionalized cellulose nanocrystals extracted from agricultural biomass for the selective adsorption and degradation of persistent organic pollutants.',
   },
   {

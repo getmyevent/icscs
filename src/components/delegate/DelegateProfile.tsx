@@ -83,7 +83,7 @@ export const DelegateProfile: React.FC<DelegateProfileProps> = () => {
               {[currentUser.designation, currentUser.company].filter(Boolean).join(' · ') || 'No title or company added'}
             </p>
             <p className="text-[11.5px] text-[#8BA5CD] font-medium leading-tight">
-              {currentUser.ticketType || 'Delegate'} · 3-day
+              {currentUser.ticketType || 'Delegate'} · 4-day
             </p>
           </div>
         </div>

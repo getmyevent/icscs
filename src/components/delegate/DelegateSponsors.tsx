@@ -102,7 +102,7 @@ export const DelegateSponsors: React.FC = () => {
               { edition: 'Sustainable Chemistry-I', year: 2023, venue: 'IIT Indore' },
               { edition: 'Sustainable Chemistry-II', year: 2024, venue: 'Kenilworth Resort, Goa' },
               { edition: 'Sustainable Chemistry-III', year: 2025, venue: 'IIT Indore' },
-              { edition: 'Sustainable Chemistry-IV', year: 2026, venue: 'Swosti Chilika Resort, Odisha · 11–13 Dec', current: true },
+              { edition: 'Sustainable Chemistry-IV', year: 2026, venue: 'Swosti Chilika Resort, Odisha · 12–15 Dec', current: true },
             ].map((item) => (
               <div
                 key={item.edition}

@@ -18,7 +18,7 @@ import {
  * ========================================
  * Event: International Conference on Sustainable Chemistry
  * Organizer: Department of Chemistry, IIT Indore
- * Dates: 11–13 December 2026
+ * Dates: 12–15 December 2026
  * Venue: Swosti Chilika Resort, Odisha, India
  *
  * Official sources:
@@ -38,7 +38,7 @@ import {
 export const INITIAL_EVENT: EventMetadata = {
   id: 'SCIV26',
   name: 'SUSTAINABLE CHEMISTRY - IV',
-  dates: '11–13 December 2026',
+  dates: '12–15 December 2026',
   city: 'Chilika, Odisha',
   venue: 'Swosti Chilika Resort',
   status: 'UPCOMING',
