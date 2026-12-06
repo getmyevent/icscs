@@ -1,0 +1,11 @@
+com\getmyevent\icscs\ExhibitorAndOrganizerIntegrationTest.class
+com\getmyevent\icscs\modules\exhibitor\service\ExhibitorServiceTest.class
+com\getmyevent\icscs\IntegrationTestSupport.class
+com\getmyevent\icscs\modules\attendee\service\PrivacyFilterTest.class
+com\getmyevent\icscs\modules\auth\service\AuthServiceTest.class
+com\getmyevent\icscs\AuthAndSecurityIntegrationTest.class
+com\getmyevent\icscs\modules\poll\service\PollServiceTest.class
+com\getmyevent\icscs\DelegateWorkflowIntegrationTest.class
+com\getmyevent\icscs\modules\session\service\SessionServiceTest.class
+com\getmyevent\icscs\modules\organizer\service\OrganizerHelpersUnitTest.class
+com\getmyevent\icscs\FlywaySchemaIntegrationTest.class
