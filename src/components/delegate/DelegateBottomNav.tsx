@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useStore } from '../../lib/store';
-import { Home, Calendar, QrCode, BookOpen, User } from 'lucide-react';
+import { Home, Calendar, BookOpen, User } from 'lucide-react';
 
 export const DelegateBottomNav: React.FC = () => {
   const {
@@ -28,7 +28,6 @@ export const DelegateBottomNav: React.FC = () => {
     ].includes(activeDelegateTab);
 
   const isScheduleActive = activeDelegateTab === 'schedule' && sessionBackTab !== 'home';
-  const isQRActive = activeDelegateTab === 'qr';
   const isPostersActive = activeDelegateTab === 'posters';
   const isProfileActive = activeDelegateTab === 'profile';
 
@@ -76,32 +75,7 @@ export const DelegateBottomNav: React.FC = () => {
           <div className={`w-5 h-[2.5px] rounded-full mt-0.5 transition-all ${isScheduleActive ? 'bg-[#D92335]' : 'bg-transparent'}`} />
         </button>
 
-        {/* 3. Badge (Elevated center button with label) */}
-        <button
-          onClick={() => setActiveDelegateTab('qr')}
-          className={`flex-1 flex flex-col items-center justify-end h-full transition-colors relative cursor-pointer group ${
-            isQRActive ? 'text-[#D92335]' : 'text-[#4B5563] hover:text-[#181818]'
-          }`}
-          aria-label="Badge"
-        >
-          <div className="relative -mt-6 mb-1">
-            <div className="p-1 rounded-full bg-white shadow-[0_4px_14px_rgba(217,35,53,0.35)] ring-4 ring-rose-100 transition-transform active:scale-95 group-hover:scale-105">
-              <div
-                className={`w-[46px] h-[46px] rounded-full flex items-center justify-center transition-all ${
-                  isQRActive ? 'bg-[#B51F32]' : 'bg-[#D92335]'
-                }`}
-              >
-                <QrCode className="w-[22px] h-[22px] text-white stroke-[2]" />
-              </div>
-            </div>
-          </div>
-          <span className={`text-[10.5px] leading-tight tracking-tight ${isQRActive ? 'font-bold text-[#D92335]' : 'font-medium text-[#4B5563]'}`}>
-            Badge
-          </span>
-          <div className={`w-5 h-[2.5px] rounded-full mt-0.5 transition-all ${isQRActive ? 'bg-[#D92335]' : 'bg-transparent'}`} />
-        </button>
-
-        {/* 4. Posters */}
+        {/* 3. Posters */}
         <button
           onClick={() => setActiveDelegateTab('posters')}
           className={`flex-1 flex flex-col items-center justify-end h-full transition-colors relative cursor-pointer ${
@@ -118,7 +92,7 @@ export const DelegateBottomNav: React.FC = () => {
           <div className={`w-5 h-[2.5px] rounded-full mt-0.5 transition-all ${isPostersActive ? 'bg-[#D92335]' : 'bg-transparent'}`} />
         </button>
 
-        {/* 5. Profile */}
+        {/* 4. Profile */}
         <button
           onClick={() => setActiveDelegateTab('profile')}
           className={`flex-1 flex flex-col items-center justify-end h-full transition-colors relative cursor-pointer ${

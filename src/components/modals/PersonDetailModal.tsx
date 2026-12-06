@@ -5,7 +5,7 @@ import { useStore } from '../../lib/store';
 import { INITIAL_ATTENDEES } from '../../lib/mockData';
 import { ALL_ORGANIZERS, INVITED_SPEAKERS, CHIEF_GUEST } from '../../lib/eventConfig';
 import { Person } from '../../types';
-import { X, Mail, Phone, Linkedin, Twitter, Star, Pencil, Save, Globe } from 'lucide-react';
+import { X, Mail, Phone, Linkedin, Twitter, Star, Pencil, Save, Globe, FileText, ExternalLink } from 'lucide-react';
 
 export const PersonDetailModal: React.FC = () => {
   const {
@@ -173,7 +173,7 @@ export const PersonDetailModal: React.FC = () => {
           <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#DC2626]">
             {person.role === 'speaker' || person.ticketType === 'Speaker' || person.ticketType === 'Speaker Pass' || person.ticketType === 'Chief Guest'
               ? 'Featured Speaker Profile'
-              : (person as any).category || person.ticketType?.includes('Convenor') || person.ticketType?.includes('Secretary') || person.ticketType?.includes('Patron') || person.ticketType?.includes('Member')
+              : (person as any).category || person.ticketType?.includes('Convenor') || person.ticketType?.includes('Convener') || person.ticketType?.includes('Chair') || person.ticketType?.includes('Secretary') || person.ticketType?.includes('Patron') || person.ticketType?.includes('Member')
               ? 'Organizing Committee Profile'
               : 'Attendee Profile'}
           </span>
@@ -610,8 +610,20 @@ export const PersonDetailModal: React.FC = () => {
 
             {/* Bio Box */}
             {person.bio && (
-              <div className="text-[13px] text-[#4B5563] leading-relaxed bg-[#FAF9F5] p-3.5 rounded-[16px] border border-[#E5E7EB]">
+              <div className="text-[13px] text-[#4B5563] leading-relaxed bg-[#FAF9F5] p-3.5 rounded-[16px] border border-[#E5E7EB] space-y-2">
                 <p>{person.bio}</p>
+                {(person as any).bioSketchUrl && (
+                  <a
+                    href={(person as any).bioSketchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#D92335] hover:underline"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>View Bio-sketch (PDF)</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
               </div>
             )}
 
