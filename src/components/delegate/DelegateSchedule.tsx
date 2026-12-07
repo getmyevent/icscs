@@ -10,6 +10,9 @@ import {
   ChevronRight,
   Coffee,
   Compass,
+  ExternalLink,
+  FileText,
+  Globe,
   MapPin,
   Music,
   Sparkles,
@@ -18,7 +21,7 @@ import {
 
 import { useStore } from '../../lib/store';
 import { INITIAL_ATTENDEES } from '../../lib/mockData';
-import { EVENT_CONFIG } from '../../lib/eventConfig';
+import { EVENT_CONFIG, INVITED_SPEAKERS, CHIEF_GUEST, DEMO_POSTERS } from '../../lib/eventConfig';
 import { Session, Person } from '../../types';
 
 const getSessionImage = (session: Session) => {
@@ -140,18 +143,40 @@ export const DelegateSchedule: React.FC = () => {
   const resolveSessionSpeakers = (session: Session): Person[] => {
     if (!session) return [];
 
-    const speakerPool = [...attendees, ...INITIAL_ATTENDEES];
+    const configSpeakers = [CHIEF_GUEST, ...INVITED_SPEAKERS] as unknown as Person[];
+    const speakerPool = [...attendees, ...INITIAL_ATTENDEES, ...configSpeakers];
+
+    const enrichSpeaker = (spk: Person): Person => {
+      const cfgMatch = configSpeakers.find(
+        (c) => c.id === spk.id || c.name.toLowerCase() === spk.name.toLowerCase()
+      );
+      if (!cfgMatch) return spk;
+      return {
+        ...cfgMatch,
+        ...spk,
+        talkTitle: spk.talkTitle || cfgMatch.talkTitle,
+        abstract: spk.abstract || cfgMatch.abstract,
+        positionsHeld: spk.positionsHeld?.length ? spk.positionsHeld : cfgMatch.positionsHeld,
+        researchInterests: spk.researchInterests?.length ? spk.researchInterests : cfgMatch.researchInterests,
+        awardsHonours: spk.awardsHonours?.length ? spk.awardsHonours : cfgMatch.awardsHonours,
+        otherInfo: spk.otherInfo || cfgMatch.otherInfo,
+        homepage: spk.homepage || cfgMatch.homepage,
+        department: spk.department || cfgMatch.department,
+        affiliation: spk.affiliation || cfgMatch.affiliation,
+      };
+    };
 
     if (session.speakerIds && session.speakerIds.length > 0) {
       const matched = session.speakerIds
         .map((id) => speakerPool.find((a) => a.id === id))
-        .filter(Boolean) as Person[];
+        .filter(Boolean)
+        .map((s) => enrichSpeaker(s as Person));
       if (matched.length > 0) return matched;
     }
 
     if (session.speakerId) {
       const single = speakerPool.find((a) => a.id === session.speakerId);
-      if (single) return [single];
+      if (single) return [enrichSpeaker(single)];
     }
 
     if (session.speakerName) {
@@ -176,7 +201,7 @@ export const DelegateSchedule: React.FC = () => {
             norm.includes(a.name.toLowerCase())
         );
         if (match && !found.some((f) => f.id === match.id)) {
-          found.push(match);
+          found.push(enrichSpeaker(match));
         }
       }
       if (found.length > 0) return found;
@@ -338,34 +363,185 @@ export const DelegateSchedule: React.FC = () => {
 
         {/* Tab Content Body */}
         <div className="px-3 pt-3 space-y-3">
-          {/* TAB 1: OVERVIEW */}
+          {/* TAB 1: OVERVIEW (SESSION SUMMARY + FULL RESEARCH ABSTRACT + SPEAKER DETAILS) */}
           {detailSubTab === 'overview' && (
-            <div className="bg-white p-3.5 rounded-[16px] border border-[#E5E7EB] space-y-3 shadow-xs text-xs">
-              <div>
-                <h3 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[11px]">
-                  Session Abstract
-                </h3>
-                <p className="text-[#4B5563] leading-relaxed text-[12.5px]">
-                  {activeSession.description}
-                </p>
-              </div>
-
-              {activeSession.takeaways && activeSession.takeaways.length > 0 && (
+            <div className="space-y-3 text-xs">
+              <div className="bg-white p-3.5 rounded-[16px] border border-[#E5E7EB] space-y-3 shadow-xs">
                 <div>
-                  <h3 className="font-bold text-[#111827] mb-2 uppercase tracking-wider text-[11px]">
-                    Key Takeaways & Highlights
+                  <h3 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[11px]">
+                    Session Overview
                   </h3>
-                  <ul className="space-y-1.5 text-[#4B5563] text-[12px]">
-                    {activeSession.takeaways.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] mt-1.5 flex-shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-[#4B5563] leading-relaxed text-[12.5px]">
+                    {activeSession.description}
+                  </p>
                 </div>
-              )}
 
+                {sessionSpeakers.map((spk, sIdx) => {
+                  const spkNorm = spk.name.replace(/^(Prof\.|Dr\.)\s+/i, '').toLowerCase();
+                  const matchingPoster = DEMO_POSTERS.find((p) => {
+                    const pNorm = p.presentingAuthor.replace(/^(Prof\.|Dr\.)\s+/i, '').toLowerCase();
+                    return (
+                      pNorm === spkNorm ||
+                      (spk.talkTitle && p.title.toLowerCase() === spk.talkTitle.toLowerCase())
+                    );
+                  });
+                  const abstractText = spk.abstract || matchingPoster?.abstract || '';
+                  const docUrl = (spk as any).bioSketchUrl || matchingPoster?.pdfUrl || '';
+                  const hasExtraBio =
+                    Boolean(spk.department) ||
+                    Boolean(spk.homepage) ||
+                    Boolean(spk.positionsHeld && spk.positionsHeld.length > 0) ||
+                    Boolean(spk.researchInterests && spk.researchInterests.length > 0) ||
+                    Boolean(spk.awardsHonours && spk.awardsHonours.length > 0) ||
+                    Boolean(spk.otherInfo);
+
+                  if (!abstractText && !spk.talkTitle && !docUrl && !hasExtraBio) return null;
+
+                  return (
+                    <div
+                      key={spk.id || sIdx}
+                      className="pt-3 border-t border-[#E5E7EB] space-y-3"
+                    >
+                      {spk.talkTitle && !activeSession.title.toLowerCase().includes(spk.talkTitle.toLowerCase()) && (
+                        <div>
+                          <h4 className="font-bold text-[#111827] mb-1 uppercase tracking-wider text-[10.5px]">
+                            Talk Title
+                          </h4>
+                          <p className="text-[#181818] font-semibold text-[12.5px] leading-snug">
+                            {spk.talkTitle}
+                          </p>
+                        </div>
+                      )}
+
+                      {abstractText && (
+                        <div>
+                          <h4 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[11px]">
+                            Research Abstract{sessionSpeakers.length > 1 ? ` — ${spk.name}` : ''}
+                          </h4>
+                          <ul className="space-y-1.5 text-[#374151] text-[12px] leading-relaxed bg-[#FAF9F5] p-3 rounded-xl border border-[#E5E7EB]">
+                            {abstractText
+                              .split('\n')
+                              .map((line) => line.trim())
+                              .filter(Boolean)
+                              .map((point, pIdx) => (
+                                <li key={pIdx} className="flex items-start gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] mt-1.5 flex-shrink-0" />
+                                  <span>{point}</span>
+                                </li>
+                              ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {(spk.researchInterests && spk.researchInterests.length > 0) && (
+                        <div>
+                          <h4 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[10.5px]">
+                            Research Interests
+                          </h4>
+                          <div className="flex flex-wrap gap-1.5">
+                            {spk.researchInterests.map((interest, iIdx) => (
+                              <span
+                                key={iIdx}
+                                className="inline-block text-[11px] font-medium text-[#181818] bg-[#F3F4F6] border border-[#E5E7EB] px-2.5 py-0.5 rounded-md"
+                              >
+                                {interest}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {(spk.positionsHeld && spk.positionsHeld.length > 0) && (
+                        <div>
+                          <h4 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[10.5px]">
+                            Positions Held
+                          </h4>
+                          <ul className="space-y-1 text-[#4B5563] text-[11.5px]">
+                            {spk.positionsHeld.map((pos, pIdx) => (
+                              <li key={pIdx} className="flex items-start gap-1.5 leading-snug">
+                                <span className="text-[#9CA3AF] shrink-0 font-bold">•</span>
+                                <span>{pos}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {(spk.awardsHonours && spk.awardsHonours.length > 0) && (
+                        <div>
+                          <h4 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[10.5px]">
+                            Awards &amp; Honours
+                          </h4>
+                          <ul className="space-y-1 text-[#4B5563] text-[11.5px]">
+                            {spk.awardsHonours.map((award, aIdx) => (
+                              <li key={aIdx} className="flex items-start gap-1.5 leading-snug">
+                                <span className="text-[#9CA3AF] shrink-0 font-bold">•</span>
+                                <span>{award}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {spk.otherInfo && (
+                        <div>
+                          <h4 className="font-bold text-[#111827] mb-1 uppercase tracking-wider text-[10.5px]">
+                            Additional Information
+                          </h4>
+                          <p className="text-[#4B5563] leading-relaxed text-[12px]">
+                            {spk.otherInfo}
+                          </p>
+                        </div>
+                      )}
+
+                      {(spk.homepage || docUrl) && (
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                          {spk.homepage && (
+                            <a
+                              href={spk.homepage}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#181818] hover:text-[#DC2626] hover:underline"
+                            >
+                              <Globe className="w-3.5 h-3.5" />
+                              <span>Speaker Homepage</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                          {docUrl && (
+                            <a
+                              href={docUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#DC2626] hover:underline"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              <span>Abstract &amp; Bio-sketch File</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {activeSession.takeaways && activeSession.takeaways.length > 0 && (
+                  <div className="pt-2 border-t border-[#E5E7EB]">
+                    <h3 className="font-bold text-[#111827] mb-2 uppercase tracking-wider text-[11px]">
+                      Key Takeaways & Highlights
+                    </h3>
+                    <ul className="space-y-1.5 text-[#4B5563] text-[12px]">
+                      {activeSession.takeaways.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] mt-1.5 flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -658,12 +834,28 @@ export const DelegateSchedule: React.FC = () => {
                           {session.title}
                         </h3>
 
-                        {/* Speaker Name */}
-                        {session.speakerName && (
-                          <p className="text-[11.5px] sm:text-[12px] text-[#4B5563] font-medium leading-snug mb-1.5">
-                            {session.speakerName}
-                          </p>
-                        )}
+                        {/* Speaker Name & Photo */}
+                        {session.speakerName && (() => {
+                          const resolved = resolveSessionSpeakers(session);
+                          const avatarUrl = resolved.find((s) => s.avatar)?.avatar;
+                          return (
+                            <div className="flex items-center gap-2 mb-1.5">
+                              {avatarUrl && (
+                                <img
+                                  src={avatarUrl}
+                                  alt={session.speakerName}
+                                  className="w-6 h-6 rounded-full object-cover object-top border border-[#E5E7EB] flex-shrink-0"
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = 'none';
+                                  }}
+                                />
+                              )}
+                              <p className="text-[11.5px] sm:text-[12px] text-[#4B5563] font-medium leading-snug truncate">
+                                {session.speakerName}
+                              </p>
+                            </div>
+                          );
+                        })()}
 
                         {/* Location / Room */}
                         {session.room && (

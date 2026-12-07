@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useStore } from '../../lib/store';
 import { CURRENT_USER, INITIAL_ATTENDEES } from '../../lib/mockData';
 import { api } from '../../lib/api';
-import { ShieldCheck, CheckCircle2, AlertCircle, ArrowRight, Loader2, Lock, ChevronDown } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, AlertCircle, ArrowRight, Loader2, Lock, ChevronDown, Mail } from 'lucide-react';
 
 interface CountryCodeOption {
   code: string;
@@ -53,12 +53,14 @@ interface AccessScreenProps {
 export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
   const { setRole, setHasAccessConfirmed, setCurrentUser, resetUserState, attendees } = useStore();
 
-  const [eventId, setEventId] = useState('ICSCS26');
+  const eventId = 'ICSCS26';
   const [countryCode, setCountryCode] = useState('+91');
   const [mobile, setMobile] = useState('');
+  const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'verifying' | 'confirmed' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const mobileInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   const selectedCountry = COUNTRY_CODES.find((c) => c.code === countryCode) || COUNTRY_CODES[0];
 
@@ -67,11 +69,15 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
     if (mobileInputRef.current?.value && !mobile) {
       setMobile(mobileInputRef.current.value);
     }
-  }, [mobile]);
+    if (emailInputRef.current?.value && !email) {
+      setEmail(emailInputRef.current.value);
+    }
+  }, [mobile, email]);
 
-  const handleQuickSelect = (num: string) => {
+  const handleQuickSelect = (num: string, demoEmail?: string) => {
     setCountryCode('+91');
     setMobile(num);
+    if (demoEmail) setEmail(demoEmail);
     setErrorMessage('');
     if (status === 'error') setStatus('idle');
     mobileInputRef.current?.focus();
@@ -88,6 +94,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
 
     // Read directly from state or input ref to guarantee value is never missed
     const rawMobile = (mobile || mobileInputRef.current?.value || '').trim();
+    const rawEmail = (email || emailInputRef.current?.value || '').trim().toLowerCase();
 
     if (!rawMobile) {
       setStatus('error');
@@ -95,8 +102,6 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
       mobileInputRef.current?.focus();
       return;
     }
-
-    setStatus('verifying');
 
     // Extract digits and normalize
     let num = rawMobile.replace(/\D/g, '');
@@ -107,57 +112,107 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
     if (countryCode === '+91' && num.startsWith('91') && num.length > 10) num = num.slice(2);
     if (num.startsWith('0')) num = num.slice(1);
 
-    try {
-      // 1. Authenticate against the live Spring Boot backend
-      const res = await api.auth.login(eventId || 'ICSCS26', num);
-      if (res && res.token && res.user) {
-        // Reset previous user's in-memory data before hydrating new user
-        resetUserState();
+    if (!num || num.length < 6) {
+      setStatus('error');
+      setErrorMessage('Please enter a valid registered mobile number.');
+      mobileInputRef.current?.focus();
+      return;
+    }
 
-        let detectedRole: 'delegate' | 'exhibitor' | 'organizer' = 'delegate';
-        if (res.user.role === 'ROLE_ORGANIZER') detectedRole = 'organizer';
-        else if (res.user.role === 'ROLE_EXHIBITOR') detectedRole = 'exhibitor';
-        else detectedRole = 'delegate';
+    if (!rawEmail) {
+      setStatus('error');
+      setErrorMessage('Please enter your registered email ID.');
+      emailInputRef.current?.focus();
+      return;
+    }
 
-        setRole(detectedRole);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+      setStatus('error');
+      setErrorMessage('Please enter a valid registered email ID.');
+      emailInputRef.current?.focus();
+      return;
+    }
 
-        // 2. Build currentUser from GET /api/v1/attendees/me (and UserSummaryDto from /auth/access), NOT mock data
-        try {
-          const profile = await api.attendees.getMyProfile();
-          if (profile && profile.id) {
-            setCurrentUser({
-              id: profile.id,
-              name: profile.name || res.user.name,
-              avatar: profile.avatar || '',
-              designation: profile.designation || '',
-              company: profile.company || res.user.company || '',
-              role: (profile.role as any) || (detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate'),
-              bio: profile.bio || '',
-              interests: profile.interests || [],
-              skills: profile.skills || [],
-              email: profile.email || res.user.email || '',
-              mobile: profile.mobile || res.user.mobile || num,
-              linkedin: profile.linkedin || '',
-              twitter: profile.twitter || '',
-              relevanceScore: profile.relevanceScore,
-              checkedIn: profile.checkedIn ?? false,
-              registrationId: profile.registrationId || res.user.id || '',
-              ticketType: profile.ticketType || 'Standard',
-              privacy: profile.privacy ? {
-                shareEmail: profile.privacy.shareEmail ?? true,
-                sharePhone: profile.privacy.sharePhone ?? true,
-                shareLinkedIn: profile.privacy.shareLinkedIn ?? true,
-                shareTwitter: profile.privacy.shareTwitter ?? false,
-                preset: profile.privacy.preset === 'OPEN' ? 'Open' : 'Connections Only',
-              } : {
-                shareEmail: true,
-                sharePhone: true,
-                shareLinkedIn: true,
-                shareTwitter: false,
-                preset: 'Connections Only',
-              },
-            });
-          } else {
+    setStatus('verifying');
+
+    if (num) {
+      try {
+        // 1. Authenticate against the live Spring Boot backend
+        const res = await api.auth.login(eventId || 'ICSCS26', num);
+        if (res && res.token && res.user) {
+          // Reset previous user's in-memory data before hydrating new user
+          resetUserState();
+
+          let detectedRole: 'delegate' | 'exhibitor' | 'organizer' = 'delegate';
+          if (res.user.role === 'ROLE_ORGANIZER') detectedRole = 'organizer';
+          else if (res.user.role === 'ROLE_EXHIBITOR') detectedRole = 'exhibitor';
+          else detectedRole = 'delegate';
+
+          setRole(detectedRole);
+
+          // 2. Build currentUser from GET /api/v1/attendees/me (and UserSummaryDto from /auth/access), NOT mock data
+          try {
+            const profile = await api.attendees.getMyProfile();
+            if (profile && profile.id) {
+              setCurrentUser({
+                id: profile.id,
+                name: profile.name || res.user.name,
+                avatar: profile.avatar || '',
+                designation: profile.designation || '',
+                company: profile.company || res.user.company || '',
+                role: (profile.role as any) || (detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate'),
+                bio: profile.bio || '',
+                interests: profile.interests || [],
+                skills: profile.skills || [],
+                email: profile.email || res.user.email || rawEmail || '',
+                mobile: profile.mobile || res.user.mobile || num,
+                linkedin: profile.linkedin || '',
+                twitter: profile.twitter || '',
+                relevanceScore: profile.relevanceScore,
+                checkedIn: profile.checkedIn ?? false,
+                registrationId: profile.registrationId || res.user.id || '',
+                ticketType: profile.ticketType || 'Standard',
+                privacy: profile.privacy ? {
+                  shareEmail: profile.privacy.shareEmail ?? true,
+                  sharePhone: profile.privacy.sharePhone ?? true,
+                  shareLinkedIn: profile.privacy.shareLinkedIn ?? true,
+                  shareTwitter: profile.privacy.shareTwitter ?? false,
+                  preset: profile.privacy.preset === 'OPEN' ? 'Open' : 'Connections Only',
+                } : {
+                  shareEmail: true,
+                  sharePhone: true,
+                  shareLinkedIn: true,
+                  shareTwitter: false,
+                  preset: 'Connections Only',
+                },
+              });
+            } else {
+              setCurrentUser({
+                id: res.user.id,
+                name: res.user.name,
+                avatar: '',
+                designation: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor' : 'Delegate',
+                company: res.user.company || 'GetMyEvent',
+                role: detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate',
+                bio: '',
+                interests: [],
+                skills: [],
+                email: res.user.email || rawEmail || '',
+                mobile: res.user.mobile || num,
+                checkedIn: true,
+                registrationId: res.user.id,
+                ticketType: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor Pass' : 'Standard',
+                privacy: {
+                  shareEmail: true,
+                  sharePhone: true,
+                  shareLinkedIn: true,
+                  shareTwitter: false,
+                  preset: 'Connections Only',
+                },
+              });
+            }
+          } catch {
+            // Fallback to res.user from login
             setCurrentUser({
               id: res.user.id,
               name: res.user.name,
@@ -168,7 +223,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
               bio: '',
               interests: [],
               skills: [],
-              email: res.user.email || '',
+              email: res.user.email || rawEmail || '',
               mobile: res.user.mobile || num,
               checkedIn: true,
               registrationId: res.user.id,
@@ -182,57 +237,32 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
               },
             });
           }
-        } catch {
-          // Fallback to res.user from login
-          setCurrentUser({
-            id: res.user.id,
-            name: res.user.name,
-            avatar: '',
-            designation: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor' : 'Delegate',
-            company: res.user.company || 'GetMyEvent',
-            role: detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate',
-            bio: '',
-            interests: [],
-            skills: [],
-            email: res.user.email || '',
-            mobile: res.user.mobile || num,
-            checkedIn: true,
-            registrationId: res.user.id,
-            ticketType: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor Pass' : 'Standard',
-            privacy: {
-              shareEmail: true,
-              sharePhone: true,
-              shareLinkedIn: true,
-              shareTwitter: false,
-              preset: 'Connections Only',
-            },
-          });
-        }
 
-        setStatus('confirmed');
-        setTimeout(() => {
-          setHasAccessConfirmed(true);
-          onSuccess();
-        }, 350);
-        return;
+          setStatus('confirmed');
+          setTimeout(() => {
+            setHasAccessConfirmed(true);
+            onSuccess();
+          }, 350);
+          return;
+        }
+      } catch (err: any) {
+        // If backend explicitly rejected with registration error or rate limit
+        if (err.message && (err.message.includes('No registration found') || err.message.includes('not registered') || err.message.includes('Rate limit') || err.message.includes('400'))) {
+          setStatus('error');
+          setErrorMessage(err.message);
+          return;
+        }
+        console.warn('Backend unavailable, using fallback:', err);
       }
-    } catch (err: any) {
-      // If backend explicitly rejected with registration error or rate limit
-      if (err.message && (err.message.includes('No registration found') || err.message.includes('not registered') || err.message.includes('Rate limit') || err.message.includes('400'))) {
-        setStatus('error');
-        setErrorMessage(err.message);
-        return;
-      }
-      console.warn('Backend unavailable, using fallback:', err);
     }
 
-    // Graceful offline / demo fallback
+    // Graceful offline / demo fallback (or email-only match)
     resetUserState();
 
     let detectedRole: 'delegate' | 'exhibitor' | 'organizer' = 'delegate';
-    if (num === '9876543212' || num.endsWith('43212') || num.endsWith('3212')) {
+    if (num && (num === '9876543212' || num.endsWith('43212') || num.endsWith('3212'))) {
       detectedRole = 'organizer';
-    } else if (num === '9876543211' || num.endsWith('43211') || num.endsWith('3211')) {
+    } else if (num && (num === '9876543211' || num.endsWith('43211') || num.endsWith('3211'))) {
       detectedRole = 'exhibitor';
     } else {
       detectedRole = 'delegate';
@@ -241,22 +271,34 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
     setRole(detectedRole);
 
     const matched =
-      (attendees || []).find((a) => a.mobile && a.mobile.replace(/\D/g, '').endsWith(num)) ||
-      INITIAL_ATTENDEES.find((a) => a.mobile && a.mobile.replace(/\D/g, '').endsWith(num));
+      (num
+        ? (attendees || []).find((a) => a.mobile && a.mobile.replace(/\D/g, '').endsWith(num)) ||
+          INITIAL_ATTENDEES.find((a) => a.mobile && a.mobile.replace(/\D/g, '').endsWith(num))
+        : undefined) ||
+      (rawEmail
+        ? (attendees || []).find((a) => a.email && a.email.toLowerCase() === rawEmail) ||
+          INITIAL_ATTENDEES.find((a) => a.email && a.email.toLowerCase() === rawEmail)
+        : undefined);
 
     if (matched) {
-      setCurrentUser(matched);
+      setCurrentUser({
+        ...matched,
+        email: matched.email || rawEmail || '',
+        mobile: matched.mobile || (num ? `${countryCode} ${num}` : ''),
+      });
     } else if (detectedRole === 'delegate') {
       setCurrentUser({
         ...CURRENT_USER,
-        mobile: `${countryCode} ${num}`,
+        email: rawEmail || CURRENT_USER.email,
+        mobile: num ? `${countryCode} ${num}` : CURRENT_USER.mobile,
       });
     } else {
       setCurrentUser({
         ...CURRENT_USER,
         role: detectedRole === 'organizer' ? 'organizer_staff' : 'exhibitor_staff',
         designation: detectedRole === 'organizer' ? 'Organizer' : 'Exhibitor Staff',
-        mobile: `${countryCode} ${num}`,
+        email: rawEmail || CURRENT_USER.email,
+        mobile: num ? `${countryCode} ${num}` : CURRENT_USER.mobile,
       });
     }
 
@@ -272,8 +314,8 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
 
       {/* Hero Image Section */}
       <div
-        className="h-[42%] min-h-[280px] relative bg-cover bg-center"
-        style={{ backgroundImage: 'url("/images/nalanda-auditorium.png")' }}
+        className="h-[40%] min-h-[250px] relative bg-cover bg-center"
+        style={{ backgroundImage: 'url("https://res.cloudinary.com/jqqtxgl6/image/upload/v1796648724/iit_indore.jpg")' }}
       >
         {/* Gradient Overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/80" />
@@ -313,13 +355,13 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
           <div className="border-l-[3px] border-[#B51F32] pl-3">
             <h2 className="text-[15px] font-bold text-[#181818] tracking-tight">Enter your event</h2>
             <p className="text-[11px] text-[#6B6B6B] mt-0.5 leading-relaxed">
-              Use the Event ID and mobile number used during event registration.
+              Use the Event ID, registered mobile number, and email ID used during event registration.
             </p>
           </div>
         </div>
 
         {/* Verification Form */}
-        <form onSubmit={handleVerify} className="flex-1 flex flex-col">
+        <form onSubmit={handleVerify} noValidate className="flex-1 flex flex-col">
           <div className="space-y-3">
             <div>
               <label className="block text-[11.5px] font-semibold text-[#181818] mb-1">
@@ -329,10 +371,10 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                 <input
                   type="text"
                   value={eventId}
-                  onChange={(e) => setEventId(e.target.value)}
-                  placeholder="ICSCS26"
-                  disabled={status === 'verifying' || status === 'confirmed'}
-                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#DEDCD7] text-[13px] font-bold tracking-wider text-[#181818] focus:outline-none focus:ring-2 focus:ring-[#B51F32] focus:border-transparent transition-all shadow-sm"
+                  readOnly
+                  tabIndex={-1}
+                  aria-readonly="true"
+                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F5] border border-[#DEDCD7] text-[13px] font-bold tracking-wider text-[#181818] focus:outline-none cursor-default select-none shadow-sm"
                 />
                 <CheckCircle2 className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B51F32]" />
               </div>
@@ -340,11 +382,11 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
 
             <div>
               <label className="block text-[11.5px] font-semibold text-[#181818] mb-1">
-                Registered Mobile Number
+                Registered Mobile Number <span className="text-[#B51F32]">*</span>
               </label>
               <div className="flex rounded-lg border border-[#DEDCD7] bg-white overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-[#B51F32] focus-within:border-transparent transition-all">
                 {/* Country Code Selector */}
-                <div className="relative flex items-center justify-center bg-[#FAF9F5] border-r border-[#DEDCD7] pl-2 pr-1.5 shrink-0 hover:bg-[#F3F1EC] transition-colors">
+                <div className="relative flex items-center justify-center bg-[#FAF9F5] border-r border-[#DEDCD7] w-[45px] shrink-0 hover:bg-[#F3F1EC] transition-colors">
                   <div className="flex items-center gap-0.5 pointer-events-none text-[12px] font-bold text-[#181818]">
                     <span>{selectedCountry.code}</span>
                     <ChevronDown className="w-2.5 h-2.5 text-[#6B7280]" />
@@ -374,9 +416,38 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                     if (status === 'error') setStatus('idle');
                   }}
                   placeholder="e.g. 9876543210"
+                  required
                   disabled={status === 'verifying' || status === 'confirmed'}
                   className="w-full px-3 py-2 bg-transparent text-[13px] font-medium text-[#181818] focus:outline-none placeholder:text-[#9CA3AF]"
                   autoComplete="tel"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11.5px] font-semibold text-[#181818] mb-1">
+                Registered Email ID <span className="text-[#B51F32]">*</span>
+              </label>
+              <div className="flex rounded-lg border border-[#DEDCD7] bg-white overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-[#B51F32] focus-within:border-transparent transition-all">
+                {/* Email Icon Addon Box (matching Country Code box) */}
+                <div className="flex items-center justify-center bg-[#FAF9F5] border-r border-[#DEDCD7] w-[45px] shrink-0">
+                  <Mail className="w-3.5 h-3.5 text-[#181818]" />
+                </div>
+
+                {/* Email Input */}
+                <input
+                  ref={emailInputRef}
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status === 'error') setStatus('idle');
+                  }}
+                  placeholder="e.g. name@institution.edu"
+                  required
+                  disabled={status === 'verifying' || status === 'confirmed'}
+                  className="w-full px-3 py-2 bg-transparent text-[13px] font-medium text-[#181818] focus:outline-none placeholder:text-[#9CA3AF]"
+                  autoComplete="email"
                 />
               </div>
             </div>
@@ -388,7 +459,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
-                    onClick={() => handleQuickSelect('9876543210')}
+                    onClick={() => handleQuickSelect('9876543210', 'hari@getmyevent.com')}
                     className={`text-[11px] px-2 py-0.5 rounded-full border transition-all cursor-pointer ${
                       mobile === '9876543210'
                         ? 'bg-[#B51F32] text-white border-[#B51F32] font-semibold shadow-sm'
@@ -399,7 +470,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleQuickSelect('9876543211')}
+                    onClick={() => handleQuickSelect('9876543211', 'exhibitor@getmyevent.com')}
                     className={`text-[11px] px-2 py-0.5 rounded-full border transition-all cursor-pointer ${
                       mobile === '9876543211'
                         ? 'bg-[#B51F32] text-white border-[#B51F32] font-semibold shadow-sm'
@@ -410,7 +481,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleQuickSelect('9876543212')}
+                    onClick={() => handleQuickSelect('9876543212', 'organizer@getmyevent.com')}
                     className={`text-[11px] px-2 py-0.5 rounded-full border transition-all cursor-pointer ${
                       mobile === '9876543212'
                         ? 'bg-[#B51F32] text-white border-[#B51F32] font-semibold shadow-sm'

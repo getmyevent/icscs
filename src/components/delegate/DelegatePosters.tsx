@@ -126,6 +126,33 @@ export const DelegatePosters: React.FC = () => {
   );
 };
 
+function AuthorAvatar({
+  src,
+  alt,
+  className,
+  fallback,
+}: {
+  src?: string;
+  alt: string;
+  className: string;
+  fallback?: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return <>{fallback ?? null}</>;
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}
+
 interface PosterCardProps {
   poster: PosterRecord;
   onSelect: () => void;
@@ -152,7 +179,13 @@ function PosterCard({ poster, onSelect }: PosterCardProps) {
       {/* Bottom Area: Author Details with vertical divider & View details -> */}
       <div className="flex items-center justify-between gap-3 pt-0.5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <User className="w-4 h-4 sm:w-5 sm:h-5 text-[#6B7280] stroke-[1.8] shrink-0" />
+          <AuthorAvatar
+            key={poster.id}
+            src={poster.authorAvatar}
+            alt={poster.presentingAuthor}
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover object-top border border-[#E5E7EB] shrink-0 bg-white"
+            fallback={<User className="w-4 h-4 sm:w-5 sm:h-5 text-[#6B7280] stroke-[1.8] shrink-0" />}
+          />
           <div className="h-6 sm:h-7 w-[1px] bg-[#E5E7EB] shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="text-[12.5px] sm:text-[13px] font-bold text-[#181818] leading-tight truncate">
@@ -251,16 +284,24 @@ function PosterDetailsModal({
 
           {/* Authors Card */}
           <div className="bg-[#FAF9F5] rounded-xl p-3 border border-[#E5E7EB] space-y-1.5">
-            <div>
-              <p className="text-[9.5px] uppercase tracking-wider font-bold text-[#6B7280]">
-                Presenting Author
-              </p>
-              <p className="text-[13px] font-bold text-[#181818] mt-0.5">
-                {poster.presentingAuthor}
-              </p>
-              <p className="text-[11.5px] text-[#6B7280]">
-                {poster.institution}
-              </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-[9.5px] uppercase tracking-wider font-bold text-[#6B7280]">
+                  Presenting Author
+                </p>
+                <p className="text-[13px] font-bold text-[#181818] mt-0.5">
+                  {poster.presentingAuthor}
+                </p>
+                <p className="text-[11.5px] text-[#6B7280]">
+                  {poster.institution}
+                </p>
+              </div>
+              <AuthorAvatar
+                key={poster.id}
+                src={poster.authorAvatar}
+                alt={poster.presentingAuthor}
+                className="w-14 h-14 rounded-xl object-cover object-top border border-[#E5E7EB] shadow-2xs shrink-0 bg-white"
+              />
             </div>
 
             {poster.coAuthors.length > 0 && (
