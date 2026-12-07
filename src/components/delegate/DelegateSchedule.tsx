@@ -48,35 +48,45 @@ const parseTime = (timeRange: string) => {
 };
 
 const isBreakSession = (session: Session) => {
-  const t = (session.title + ' ' + (session.track || '')).toLowerCase();
+  const track = (session.track || '').toLowerCase();
+  if (track === 'break' || track === 'excursion' || track === 'social & dining' || track === 'community' || track === 'departure') {
+    return true;
+  }
+  const t = session.title.toLowerCase();
   return (
     t.includes('registration') ||
     t.includes('high tea') ||
-    t.includes('lunch') ||
-    t.includes('tea') ||
+    /\btea\b/.test(t) ||
     t.includes('coffee') ||
-    t.includes('break') ||
-    t.includes('cultural evening') ||
-    t.includes('gala dinner') ||
+    t.includes('lunch') ||
+    /\bbreak\b/.test(t) ||
+    t.includes('mixer') ||
+    t.includes('banquet') ||
     t.includes('dinner') ||
+    t.includes('boating') ||
+    t.includes('bird watching') ||
+    t.includes('group photo') ||
     t.includes('sightseeing') ||
     t.includes('departure') ||
-    t.includes('networking')
+    t === 'networking'
   );
 };
 
 const getBreakIcon = (title: string) => {
   const t = title.toLowerCase();
-  if (t.includes('sightseeing')) {
+  if (t.includes('sightseeing') || t.includes('boating') || t.includes('bird')) {
     return <Compass className="w-4 h-4 text-[#B45309]" />;
+  }
+  if (t.includes('group photo')) {
+    return <Sparkles className="w-4 h-4 text-[#B45309]" />;
   }
   if (t.includes('departure')) {
     return <ArrowRight className="w-4 h-4 text-[#B45309]" />;
   }
-  if (t.includes('cultural') || t.includes('dinner') || t.includes('gala')) {
+  if (t.includes('cultural') || t.includes('dinner') || t.includes('gala') || t.includes('mixer') || t.includes('banquet')) {
     return <Music className="w-4 h-4 text-[#B45309]" />;
   }
-  if (t.includes('tea') || t.includes('coffee')) {
+  if (/\btea\b/.test(t) || t.includes('coffee')) {
     return <Coffee className="w-4 h-4 text-[#B45309]" />;
   }
   return <Utensils className="w-4 h-4 text-[#B45309]" />;
@@ -104,6 +114,7 @@ export const DelegateSchedule: React.FC = () => {
   const activeTab = scheduleSubTab;
   const setActiveTab = setScheduleSubTab;
   const [activeDay, setActiveDay] = useState<number>(1);
+  const [activeHall, setActiveHall] = useState<'all' | 'hall1' | 'hall2'>('all');
   const [detailSubTab, setDetailSubTab] = useState<'overview' | 'speaker'>('overview');
 
   // Auto-switch to day with saved sessions if user opens My Schedule
@@ -212,10 +223,13 @@ export const DelegateSchedule: React.FC = () => {
   const daySavedSessions = daySessions.filter((s) => s.isBookmarked);
   const totalSavedSessions = sessions.filter((s) => s.isBookmarked);
 
-  // Filter sessions by Day and Tab
+  // Filter sessions by Day, Hall, and Tab
   const filteredSessions = sessions.filter((s) => {
     if (s.day !== activeDay) return false;
     if (activeTab === 'saved' && !s.isBookmarked) return false;
+    const track = s.track || '';
+    if (activeHall === 'hall1' && track.includes('Hall 2')) return false;
+    if (activeHall === 'hall2' && track.includes('Hall 1')) return false;
     return true;
   });
 
@@ -502,6 +516,27 @@ export const DelegateSchedule: React.FC = () => {
               <span className={`text-[10.5px] leading-tight mt-0.5 ${activeDay === d.day ? 'text-[#D92335] font-semibold' : 'text-[#94A3B8]'}`}>
                 {d.date}
               </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Parallel Track / Hall Filter Strip */}
+        <div className="flex items-center gap-1.5 py-2 border-t border-[#ECEAE4]">
+          {[
+            { id: 'all' as const, label: 'All Halls' },
+            { id: 'hall1' as const, label: 'Hall 1 (Track A)' },
+            { id: 'hall2' as const, label: 'Hall 2 (Track B)' },
+          ].map((hall) => (
+            <button
+              key={hall.id}
+              onClick={() => setActiveHall(hall.id)}
+              className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                activeHall === hall.id
+                  ? 'bg-[#181818] text-white shadow-2xs'
+                  : 'bg-white text-[#4B5563] border border-[#E5E7EB] hover:border-[#181818]/40'
+              }`}
+            >
+              {hall.label}
             </button>
           ))}
         </div>
