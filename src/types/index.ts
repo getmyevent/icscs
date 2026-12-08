@@ -52,6 +52,7 @@ export interface Person {
   department?: string;
   affiliation?: string;
   homepage?: string;
+  bioSketchUrl?: string;
   positionsHeld?: string[];
   researchInterests?: string[];
   awardsHonours?: string[];

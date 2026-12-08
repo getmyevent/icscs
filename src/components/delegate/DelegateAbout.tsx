@@ -59,9 +59,9 @@ export const DelegateAbout: React.FC = () => {
             <div className="bg-white rounded-2xl border border-[#E5E7EB] p-3 flex flex-col items-center text-center shadow-2xs hover:shadow-xs transition-shadow">
               <div className="relative w-full h-[125px] sm:h-[135px] rounded-xl overflow-hidden bg-[#F3F4F6] border border-[#E5E7EB]">
                 <img
-                  src="https://res.cloudinary.com/vc0wtqtw/image/upload/v1792450462/hari.png"
+                  src="https://res.cloudinary.com/jqqtxgl6/image/upload/v1796747889/hari-gupta.avif"
                   alt="Hari Gupta"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
                 <a
                   href="https://www.linkedin.com/in/hari-gupta-159948330"

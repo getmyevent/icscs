@@ -83,19 +83,19 @@ export const DelegateBottomNavRouted: React.FC = () => {
           <div className={`w-5 h-[2.5px] rounded-full mt-0.5 transition-all ${activeId === 'agenda' ? 'bg-[#D92335]' : 'bg-transparent'}`} />
         </button>
 
-        {/* 3. Posters */}
+        {/* 3. Abstracts */}
         <button
           onClick={() => handleNavClick('posters', '/delegate/posters')}
           className={`flex-1 flex flex-col items-center justify-end h-full transition-colors relative cursor-pointer ${
             activeId === 'posters' ? 'text-[#D92335]' : 'text-[#4B5563] hover:text-[#181818]'
           }`}
-          aria-label="Posters"
+          aria-label="Abstracts"
         >
           <div className="relative mb-0.5">
             <BookOpen className={`w-[22px] h-[22px] ${activeId === 'posters' ? 'stroke-[2.2] text-[#D92335]' : 'stroke-[1.8]'}`} />
           </div>
           <span className={`text-[10.5px] leading-tight tracking-tight ${activeId === 'posters' ? 'font-bold text-[#D92335]' : 'font-medium text-[#4B5563]'}`}>
-            Posters
+            Abstracts
           </span>
           <div className={`w-5 h-[2.5px] rounded-full mt-0.5 transition-all ${activeId === 'posters' ? 'bg-[#D92335]' : 'bg-transparent'}`} />
         </button>

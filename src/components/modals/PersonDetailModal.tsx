@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useStore } from '../../lib/store';
 import { INITIAL_ATTENDEES } from '../../lib/mockData';
-import { ALL_ORGANIZERS, INVITED_SPEAKERS, CHIEF_GUEST } from '../../lib/eventConfig';
+import { ALL_ORGANIZERS, INVITED_SPEAKERS } from '../../lib/eventConfig';
 import { Person } from '../../types';
 import { X, Mail, Phone, Linkedin, Star, Pencil, Save, FileText, ExternalLink } from 'lucide-react';
 
@@ -47,7 +47,6 @@ export const PersonDetailModal: React.FC = () => {
   // Multi-tier resolution:
   const person: Person | null =
     (INVITED_SPEAKERS.find((s) => s.id === selectedPersonId) as unknown as Person) ||
-    (CHIEF_GUEST.id === selectedPersonId ? (CHIEF_GUEST as unknown as Person) : null) ||
     attendees.find((a) => a.id === selectedPersonId) ||
     INITIAL_ATTENDEES.find((a) => a.id === selectedPersonId) ||
     (ALL_ORGANIZERS.find((o) => o.id === selectedPersonId) as unknown as Person) ||

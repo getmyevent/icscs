@@ -3,14 +3,137 @@
 import React, { useState, useMemo } from 'react';
 import { Search, User, X, Download, Calendar, Tag, ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG, DEMO_POSTERS, POSTER_CATEGORIES, PosterRecord, PosterCategory } from '../../lib/eventConfig';
+import { INITIAL_ATTENDEES } from '../../lib/mockData';
+import { useStore } from '../../lib/store';
+import { Person } from '../../types';
+
+const normalizeTitle = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+const nameTokens = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/^(Prof\.|Dr\.)\s+/i, '')
+    .trim()
+    .toLowerCase()
+    .split(/[\s.]+/)
+    .filter(Boolean);
+
+const isSamePersonName = (a: string, b: string): boolean => {
+  const ta = nameTokens(a);
+  const tb = nameTokens(b);
+  if (!ta.length || !tb.length) return false;
+
+  const lastA = ta[ta.length - 1];
+  const lastB = tb[tb.length - 1];
+  const joinedLastA = ta.length >= 2 ? ta.slice(-2).join('') : lastA;
+  const joinedLastB = tb.length >= 2 ? tb.slice(-2).join('') : lastB;
+  if (lastA !== lastB && joinedLastA !== lastB && lastA !== joinedLastB) {
+    return false;
+  }
+
+  const fa = ta[0];
+  const fb = tb[0];
+  if (fa === fb) {
+    return true;
+  }
+  if ((fa.length === 1 && fb.startsWith(fa)) || (fb.length === 1 && fa.startsWith(fb))) {
+    return true;
+  }
+  if (fa.length >= 5 && fb.length >= 5 && (fa.startsWith(fb) || fb.startsWith(fa))) {
+    return true;
+  }
+  return false;
+};
+
+const inferPosterCategory = (text: string): Exclude<PosterCategory, 'All'> => {
+  const t = text.toLowerCase();
+  if (/(hydrogen|electrocatal|battery|solar|fuel|energy|perovskite)/.test(t)) return 'Clean Energy';
+  if (/(waste|polystyrene|plastic|upcycl|recycl)/.test(t)) return 'Circular Economy';
+  if (/(water|microdroplet|environment|pollut)/.test(t)) return 'Environmental Chemistry';
+  if (/(polymer|material|cluster|nanocrystal|framework)/.test(t)) return 'Renewable Materials';
+  if (/(bio|medicinal|drug|natural product|peptide|enzyme)/.test(t)) return 'Bioresources';
+  if (/(cataly|photocatal|radical|coupling|superbase|cycloprop|functionalization)/.test(t)) return 'Sustainable Catalysis';
+  return 'Green Chemistry';
+};
 
 export const DelegatePosters: React.FC = () => {
+  const { sessions, attendees } = useStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<PosterCategory>('All');
   const [selectedPoster, setSelectedPoster] = useState<PosterRecord | null>(null);
 
+  const allAbstracts = useMemo(() => {
+    const pool: Person[] = [...attendees, ...INITIAL_ATTENDEES];
+    const usedPosterIds = new Set<string>();
+    const talkEntries: { order: number; record: PosterRecord }[] = [];
+
+    for (const s of sessions) {
+      const m = s.title.match(/^(PL|IL|FT)-(\d+):\s*(.*)$/);
+      if (!m) continue;
+      const prefix = m[1];
+      const num = parseInt(m[2], 10);
+      const code = `${prefix}-${m[2]}`;
+      const spkId = s.speakerId || (s.speakerIds && s.speakerIds[0]) || '';
+      const spk =
+        (spkId ? pool.find((p) => p.id === spkId) : undefined) ||
+        pool.find((p) => p.name.toLowerCase() === s.speakerName.toLowerCase());
+
+      const talkTitle = spk?.talkTitle?.trim() || m[3].trim();
+      const normTalkTitle = normalizeTitle(talkTitle);
+
+      const matchedPoster =
+        DEMO_POSTERS.find((p) => normalizeTitle(p.title) === normTalkTitle) ||
+        DEMO_POSTERS.find(
+          (p) =>
+            (spk && isSamePersonName(spk.name, p.presentingAuthor)) ||
+            isSamePersonName(s.speakerName, p.presentingAuthor)
+        );
+
+      if (matchedPoster) {
+        usedPosterIds.add(matchedPoster.id);
+      }
+
+      const abstractText = spk?.abstract?.trim() || matchedPoster?.abstract?.trim() || '';
+      if (!abstractText) continue;
+
+      const resolvedTitle = matchedPoster?.title || talkTitle;
+      const resolvedAuthor = spk?.name || matchedPoster?.presentingAuthor || s.speakerName;
+      const resolvedInstitution =
+        s.speakerCompany || spk?.company || spk?.affiliation || matchedPoster?.institution || '';
+      const resolvedPdfUrl = spk?.bioSketchUrl || matchedPoster?.pdfUrl || '';
+      const resolvedAvatar = spk?.avatar || matchedPoster?.authorAvatar;
+      const resolvedCategory =
+        matchedPoster?.category ||
+        inferPosterCategory(`${resolvedTitle} ${abstractText} ${(spk?.interests || []).join(' ')}`);
+
+      const prefixRank = prefix === 'PL' ? 0 : prefix === 'IL' ? 10000 : 20000;
+      talkEntries.push({
+        order: prefixRank + num,
+        record: {
+          id: matchedPoster ? `${matchedPoster.id}-${code}` : `abstract-${s.id}`,
+          posterId: code,
+          title: resolvedTitle,
+          presentingAuthor: resolvedAuthor,
+          authorAvatar: resolvedAvatar,
+          coAuthors: matchedPoster?.coAuthors || [],
+          institution: resolvedInstitution,
+          category: resolvedCategory,
+          pdfUrl: resolvedPdfUrl,
+          sessionInfo: `Day ${s.day} · ${s.timeRange} · ${s.room}`,
+          abstract: abstractText,
+        },
+      });
+    }
+
+    talkEntries.sort((a, b) => a.order - b.order);
+    const remainingPosters = DEMO_POSTERS.filter((p) => !usedPosterIds.has(p.id));
+    return [...talkEntries.map((e) => e.record), ...remainingPosters];
+  }, [sessions, attendees]);
+
   const filteredPosters = useMemo(() => {
-    let results = [...DEMO_POSTERS];
+    let results = allAbstracts;
 
     if (activeCategory !== 'All') {
       results = results.filter((p) => p.category === activeCategory);
@@ -22,12 +145,13 @@ export const DelegatePosters: React.FC = () => {
         (p) =>
           p.title.toLowerCase().includes(q) ||
           p.presentingAuthor.toLowerCase().includes(q) ||
-          p.institution.toLowerCase().includes(q)
+          p.institution.toLowerCase().includes(q) ||
+          p.posterId.toLowerCase().includes(q)
       );
     }
 
     return results;
-  }, [searchQuery, activeCategory]);
+  }, [allAbstracts, searchQuery, activeCategory]);
 
   return (
     <div className="flex-1 bg-[#F8F7F4] flex flex-col h-full overflow-hidden select-none">
@@ -38,7 +162,7 @@ export const DelegatePosters: React.FC = () => {
             {EVENT_CONFIG.shortName} · DIRECTORY
           </p>
           <h1 className="text-[29px] font-sans font-semibold text-[#181818] tracking-tight leading-none">
-            Posters
+            Abstracts
           </h1>
         </div>
 
@@ -86,7 +210,7 @@ export const DelegatePosters: React.FC = () => {
         {/* Count row */}
         <div className="pt-3 pb-2.5 px-0.5">
           <p className="text-[13.5px] font-bold text-[#181818]">
-            {filteredPosters.length} Poster{filteredPosters.length !== 1 ? 's' : ''}
+            {filteredPosters.length} Abstract{filteredPosters.length !== 1 ? 's' : ''}
           </p>
         </div>
 
@@ -95,11 +219,11 @@ export const DelegatePosters: React.FC = () => {
             <div className="w-14 h-14 rounded-full bg-[#F3F4F6] flex items-center justify-center mb-3">
               <Search className="w-7 h-7 text-[#9CA3AF]" />
             </div>
-            <p className="text-[14px] font-bold text-[#374151]">No posters found</p>
+            <p className="text-[14px] font-bold text-[#374151]">No abstracts found</p>
             <p className="text-[12px] text-[#6B7280] mt-1 max-w-[240px]">
               {searchQuery
-                ? `No posters matching "${searchQuery}"`
-                : `No posters listed under the "${activeCategory}" category.`}
+                ? `No abstracts matching "${searchQuery}"`
+                : `No abstracts listed under the "${activeCategory}" category.`}
             </p>
           </div>
         ) : (
@@ -267,7 +391,7 @@ function PosterDetailsModal({
           <button
             onClick={onClose}
             className="w-7 h-7 rounded-full bg-white border border-[#E5E7EB] text-[#6B7280] hover:text-[#181818] flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Close poster details"
+            aria-label="Close abstract details"
           >
             <X className="w-3.5 h-3.5" />
           </button>

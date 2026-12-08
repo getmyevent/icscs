@@ -203,10 +203,10 @@ export const OrganizerOverview: React.FC = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="text-[13.5px] font-bold text-[#172033] truncate">
-                  Inaugural Ceremony & Chief Guest Address
+                  Inaugural Address by Patrons
                 </h3>
                 <p className="text-[11.5px] text-[#64748B] mt-0.5">
-                  Prof. Manish R. Joshi · Main Auditorium
+                  Prof. Suhas S. Joshi &amp; Prof. Sunil K. Khare · Hall 1
                 </p>
               </div>
             </div>

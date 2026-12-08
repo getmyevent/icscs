@@ -3,8 +3,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../../lib/store';
-import { RECOMMENDED_PEOPLE_IDS } from '../../lib/mockData';
-import { Person } from '../../types';
 import {
   Calendar,
   MapPin,
@@ -77,13 +75,9 @@ export const DelegateHome: React.FC = () => {
   const {
     currentUser,
     event,
-    attendees,
-    connections,
-    connectWith,
     setActiveDelegateTab,
     setSelectedSessionId,
     setSessionBackTab,
-    setSelectedPersonId,
     sessions,
     toggleBookmarkSession,
     showToast,
@@ -99,13 +93,6 @@ export const DelegateHome: React.FC = () => {
   const isFeaturedBookmarked = featuredSession
     ? sessions.some((s) => s.id === featuredSession.id && s.isBookmarked)
     : false;
-
-  // Recommended speakers for the horizontal scroll
-  const recommendedPeople = useMemo(() => {
-    return RECOMMENDED_PEOPLE_IDS
-      .map((id) => attendees.find((a) => a.id === id))
-      .filter(Boolean) as Person[];
-  }, [attendees]);
 
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = 3;
@@ -131,11 +118,6 @@ export const DelegateHome: React.FC = () => {
     if (distance > 50) setActiveSlide((prev) => (prev + 1) % totalSlides);
     else if (distance < -50) setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
-
-  const isConnected = (personId: string) =>
-    connections.some((c) => c.personId === personId && c.status === 'connected');
-  const isPending = (personId: string) =>
-    connections.some((c) => c.personId === personId && c.status === 'pending');
 
   return (
     <div className="flex-1 min-h-0 h-full px-3 pt-0 pb-2 space-y-3 bg-[#F8F7F4] overflow-y-auto select-none">
@@ -278,8 +260,8 @@ export const DelegateHome: React.FC = () => {
           </div>
 
           {/* Slide 3: Organised & Supported By */}
-          <div className="w-full flex-shrink-0 px-4 py-3 relative min-h-[163px] bg-gradient-to-br from-[#060D19] via-[#091527] to-[#0D1D3A] flex flex-col justify-between select-none overflow-hidden">
-            <div className="text-center pt-0.5">
+          <div className="w-full flex-shrink-0 px-4 py-3 relative min-h-[163px] bg-gradient-to-br from-[#060D19] via-[#091527] to-[#0D1D3A] flex flex-col justify-center gap-3 select-none overflow-hidden">
+            <div className="text-center">
               <div className="flex items-center justify-center gap-1.5">
                 <span className="w-4 h-[1.5px] bg-[#38BDF8]" />
                 <span className="text-[9px] font-extrabold tracking-[0.2em] text-[#38BDF8] uppercase">
@@ -289,7 +271,7 @@ export const DelegateHome: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2.5 max-w-[280px] mx-auto w-full my-auto py-1">
+            <div className="grid grid-cols-4 gap-2.5 max-w-[280px] mx-auto w-full py-1">
               {SCIV26_SUPPORTERS.map((s) => (
                 <div key={s.shortName} className="flex flex-col items-center gap-1">
                   <div className="w-[42px] h-[42px] rounded-xl bg-white/95 border border-white/20 flex items-center justify-center overflow-hidden shadow-xs p-1.5">
@@ -308,10 +290,6 @@ export const DelegateHome: React.FC = () => {
                 </div>
               ))}
             </div>
-
-            <p className="text-center text-[8px] text-slate-300 font-medium pb-0.5">
-              Funded by UGC & ANRF-PAIR-SAKSHAM · IIT Indore & IISER Kolkata
-            </p>
           </div>
         </div>
 
@@ -439,69 +417,6 @@ export const DelegateHome: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {/* People you should meet */}
-      {recommendedPeople.length > 0 && (
-        <div className="space-y-2 pt-1">
-          <div className="flex items-center justify-between px-0.5">
-            <h3
-              onClick={() => router.push('/delegate/people')}
-              className="text-[17px] font-bold text-[#111827] tracking-tight cursor-pointer hover:text-[#D92335] transition-colors"
-            >
-              People you should meet
-            </h3>
-            <button
-              onClick={() => router.push('/delegate/people')}
-              className="text-[13px] font-semibold text-[#111827] flex items-center gap-0.5 hover:underline shrink-0"
-            >
-              <span>View all</span>
-              <ChevronRight className="w-4 h-4 stroke-[2]" />
-            </button>
-          </div>
-
-          <div className="overflow-x-auto no-scrollbar -mx-3 px-3 pb-1 pt-1">
-            <div className="flex gap-3 w-max">
-              {recommendedPeople.map((person) => (
-                <div
-                  key={person.id}
-                  onClick={() => setSelectedPersonId(person.id)}
-                  className="bg-white p-3 rounded-[16px] border border-[#E5E7EB] flex-shrink-0 w-[185px] flex flex-col justify-between gap-2.5 cursor-pointer shadow-xs hover:border-[#D92335]/40 hover:shadow-sm transition-all"
-                >
-                  <div className="flex items-center gap-2.5">
-                    {person.avatar ? (
-                      <img
-                        src={person.avatar}
-                        alt={person.name}
-                        className="w-10 h-10 rounded-full object-cover object-top flex-shrink-0 border border-slate-200"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <div className="w-10 h-10 rounded-full bg-[#EFEBE5] flex items-center justify-center font-bold text-xs text-[#181818] flex-shrink-0 border border-[#DEDCD7]">
-                        {person.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
-                      </div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <h4 className="text-[13px] font-bold text-[#111827] truncate leading-tight">
-                        {person.name}
-                      </h4>
-                      <p className="text-[11px] text-[#6B7280] truncate mt-0.5">
-                        {person.company || person.designation}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-center gap-1 text-[11.5px] font-semibold text-[#111827] border-t border-gray-100 text-center">
-                    <span>View profile</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Organised & Supported By – Styled exactly like Partners section in reference mockup */}
       <OrganisedAndSupportedSection />

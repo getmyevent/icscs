@@ -2,27 +2,48 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, CalendarCheck, Building2, Headset, Clock } from 'lucide-react';
+import { ChevronLeft, CalendarCheck, Building2, Headset, Clock, Phone } from 'lucide-react';
 import { EVENT_CONFIG } from '../../lib/eventConfig';
 
-const ASSISTANCE_DESKS = [
+interface AssistanceContact {
+  name: string;
+  phone: string;
+}
+
+interface AssistanceDesk {
+  id: string;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  iconBoxClass: string;
+  contacts: AssistanceContact[];
+}
+
+const ASSISTANCE_DESKS: AssistanceDesk[] = [
   {
     id: 'conference',
     title: 'Conference Assistance',
     icon: CalendarCheck,
     iconBoxClass: 'bg-[#FFF0F2] text-[#D92335]',
+    contacts: [
+      { name: 'Harsha Upadhyay', phone: '+91 98930 32685' },
+    ],
   },
   {
     id: 'resort',
     title: 'Resort Assistance',
     icon: Building2,
     iconBoxClass: 'bg-[#EFF6FF] text-[#2563EB]',
+    contacts: [],
   },
   {
     id: 'technical',
     title: 'Technical Assistance',
     icon: Headset,
     iconBoxClass: 'bg-[#F5F3FF] text-[#7C3AED]',
+    contacts: [
+      { name: 'Pushpit Upadhyay', phone: '+91 84638 65310' },
+      { name: 'Hari Gupta', phone: '+91 70891 57046' },
+    ],
   },
 ];
 
@@ -83,10 +104,32 @@ export const DelegateSupport: React.FC = () => {
                       {desk.title}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#92400E] bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-1 rounded-lg font-medium">
-                    <Clock className="w-3 h-3 shrink-0 text-[#B45309]" />
-                    <span>Details not available now</span>
-                  </div>
+                  {desk.contacts.length > 0 ? (
+                    <div className="space-y-1.5">
+                      {desk.contacts.map((contact) => (
+                        <div
+                          key={`${desk.id}-${contact.phone}`}
+                          className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-white border border-[#E5E7EB]"
+                        >
+                          <span className="text-[12px] font-semibold text-[#181818]">
+                            {contact.name}
+                          </span>
+                          <a
+                            href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#D92335] bg-[#FFF0F2] hover:bg-[#FFE4E8] border border-[#FCE8E8] px-2.5 py-1 rounded-full transition-colors shrink-0"
+                          >
+                            <Phone className="w-3 h-3" />
+                            <span>{contact.phone}</span>
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#92400E] bg-[#FEF3C7] border border-[#FDE68A] px-2.5 py-1 rounded-lg font-medium">
+                      <Clock className="w-3 h-3 shrink-0 text-[#B45309]" />
+                      <span>Details not available now</span>
+                    </div>
+                  )}
                 </div>
               );
             })}

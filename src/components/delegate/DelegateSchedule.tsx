@@ -20,8 +20,8 @@ import {
 } from 'lucide-react';
 
 import { useStore } from '../../lib/store';
-import { INITIAL_ATTENDEES } from '../../lib/mockData';
-import { EVENT_CONFIG, INVITED_SPEAKERS, CHIEF_GUEST, DEMO_POSTERS } from '../../lib/eventConfig';
+import { INITIAL_ATTENDEES, INITIAL_SESSIONS } from '../../lib/mockData';
+import { EVENT_CONFIG, INVITED_SPEAKERS, ALL_ORGANIZERS, DEMO_POSTERS } from '../../lib/eventConfig';
 import { Session, Person } from '../../types';
 
 const getSessionImage = (session: Session) => {
@@ -144,8 +144,13 @@ export const DelegateSchedule: React.FC = () => {
   const resolveSessionSpeakers = (session: Session): Person[] => {
     if (!session) return [];
 
-    const configSpeakers = [CHIEF_GUEST, ...INVITED_SPEAKERS] as unknown as Person[];
-    const speakerPool = [...attendees, ...INITIAL_ATTENDEES, ...configSpeakers];
+    const configSpeakers = [...INVITED_SPEAKERS] as unknown as Person[];
+    const speakerPool = [
+      ...attendees,
+      ...INITIAL_ATTENDEES,
+      ...configSpeakers,
+      ...(ALL_ORGANIZERS as unknown as Person[]),
+    ];
 
     const enrichSpeaker = (spk: Person): Person => {
       const cfgMatch = configSpeakers.find(
@@ -167,16 +172,23 @@ export const DelegateSchedule: React.FC = () => {
       };
     };
 
-    if (session.speakerIds && session.speakerIds.length > 0) {
-      const matched = session.speakerIds
+    const baseSession = INITIAL_SESSIONS.find((s) => s.id === session.id);
+    const effectiveSpeakerIds =
+      session.speakerIds && session.speakerIds.length > 0
+        ? session.speakerIds
+        : baseSession?.speakerIds;
+    const effectiveSpeakerId = session.speakerId || baseSession?.speakerId;
+
+    if (effectiveSpeakerIds && effectiveSpeakerIds.length > 0) {
+      const matched = effectiveSpeakerIds
         .map((id) => speakerPool.find((a) => a.id === id))
         .filter(Boolean)
         .map((s) => enrichSpeaker(s as Person));
       if (matched.length > 0) return matched;
     }
 
-    if (session.speakerId) {
-      const single = speakerPool.find((a) => a.id === session.speakerId);
+    if (effectiveSpeakerId) {
+      const single = speakerPool.find((a) => a.id === effectiveSpeakerId);
       if (single) return [enrichSpeaker(single)];
     }
 
@@ -189,7 +201,10 @@ export const DelegateSchedule: React.FC = () => {
             n.length > 1 &&
             !n.toLowerCase().includes('committee') &&
             !n.toLowerCase().includes('panel') &&
-            !n.toLowerCase().includes('ensemble')
+            !n.toLowerCase().includes('ensemble') &&
+            !n.toLowerCase().includes('all delegates') &&
+            !n.toLowerCase().includes('all dignitaries') &&
+            !n.toLowerCase().includes('conveners & chairs')
         );
 
       const found: Person[] = [];
@@ -203,39 +218,35 @@ export const DelegateSchedule: React.FC = () => {
         );
         if (match && !found.some((f) => f.id === match.id)) {
           found.push(enrichSpeaker(match));
-        }
-      }
-      if (found.length > 0) return found;
-
-      if (
-        !session.speakerName.toLowerCase().includes('committee') &&
-        !session.speakerName.toLowerCase().includes('ensemble')
-      ) {
-        return [
-          {
-            id: session.speakerId || `spk-${session.id}`,
-            name: session.speakerName,
+        } else if (!match) {
+          // Always create an individual speaker card per name rather than combining speakers
+          const slug = norm.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          found.push({
+            id: `spk-${slug}`,
+            name,
             designation: session.speakerDesignation || 'Speaker',
-            company: session.speakerCompany || 'IIT Indore',
+            company: session.speakerCompany || 'ICSCS 2026',
             role: 'speaker',
-            bio: 'Distinguished researcher presenting at Sustainable Chemistry-IV 2026, Department of Chemistry, IIT Indore.',
+            avatar: '',
+            bio: `${name} is a speaker at ICSCS 2026.`,
             interests: ['Sustainable Chemistry', 'Green Chemistry'],
             skills: [],
             email: '',
             mobile: '',
             privacy: {
               preset: 'Connections Only',
-              shareEmail: true,
-              sharePhone: true,
+              shareEmail: false,
+              sharePhone: false,
               shareLinkedIn: true,
               shareTwitter: false,
             },
-            checkedIn: true,
+            checkedIn: false,
             ticketType: 'Speaker',
-            registrationId: session.speakerId ? `#SPK-${session.speakerId.slice(-4).toUpperCase()}` : `#SPK-${session.id.slice(-3).toUpperCase()}`,
-          } as Person,
-        ];
+            registrationId: `#SPK-${slug.slice(0, 4).toUpperCase()}`,
+          } as Person);
+        }
       }
+      if (found.length > 0) return found;
     }
 
     return [];
@@ -586,7 +597,7 @@ export const DelegateSchedule: React.FC = () => {
                         <img
                           src={spk.avatar}
                           alt={spk.name}
-                          className="w-12 h-12 rounded-full object-cover border border-[#E5E7EB] flex-shrink-0 shadow-xs group-hover:ring-2 group-hover:ring-[#DC2626]/20 transition-all"
+                          className="w-12 h-12 rounded-full object-cover object-top border border-[#E5E7EB] flex-shrink-0 shadow-xs group-hover:ring-2 group-hover:ring-[#DC2626]/20 transition-all"
                         />
                       ) : (
                         <div className="w-12 h-12 rounded-full bg-[#FEE2E2] border border-[#FECACA] flex items-center justify-center font-bold text-[14px] text-[#DC2626] flex-shrink-0">
@@ -599,14 +610,9 @@ export const DelegateSchedule: React.FC = () => {
                       )}
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-[13.5px] sm:text-[14px] font-bold text-[#111827] group-hover:text-[#DC2626] transition-colors truncate">
-                            {spk.name}
-                          </h3>
-                          <span className="inline-block text-[9.5px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FEE2E2] px-1.5 py-0.5 rounded-md flex-shrink-0">
-                            {sessionSpeakers.length > 1 ? 'Panelist' : 'Keynote Speaker'}
-                          </span>
-                        </div>
+                        <h3 className="text-[13.5px] sm:text-[14px] font-bold text-[#111827] group-hover:text-[#DC2626] transition-colors truncate">
+                          {spk.name}
+                        </h3>
 
                         <p className="text-[11.5px] sm:text-[12px] text-[#4B5563] mt-0.5 truncate">
                           {spk.designation} · <strong className="text-[#111827]">{spk.company}</strong>
@@ -847,21 +853,26 @@ export const DelegateSchedule: React.FC = () => {
                           {session.title}
                         </h3>
 
-                        {/* Speaker Name & Photo */}
+                        {/* Speaker Name & Photos */}
                         {session.speakerName && (() => {
                           const resolved = resolveSessionSpeakers(session);
-                          const avatarUrl = resolved.find((s) => s.avatar)?.avatar;
+                          const avatars = resolved.filter((s) => s.avatar).slice(0, 4);
                           return (
                             <div className="flex items-center gap-2 mb-1.5">
-                              {avatarUrl && (
-                                <img
-                                  src={avatarUrl}
-                                  alt={session.speakerName}
-                                  className="w-6 h-6 rounded-full object-cover object-top border border-[#E5E7EB] flex-shrink-0"
-                                  onError={(e) => {
-                                    e.currentTarget.style.display = 'none';
-                                  }}
-                                />
+                              {avatars.length > 0 && (
+                                <div className="flex items-center -space-x-1.5 flex-shrink-0">
+                                  {avatars.map((s) => (
+                                    <img
+                                      key={s.id}
+                                      src={s.avatar}
+                                      alt={s.name}
+                                      className="w-6 h-6 rounded-full object-cover object-top border border-white ring-1 ring-[#E5E7EB] flex-shrink-0"
+                                      onError={(e) => {
+                                        e.currentTarget.style.display = 'none';
+                                      }}
+                                    />
+                                  ))}
+                                </div>
                               )}
                               <p className="text-[11.5px] sm:text-[12px] text-[#4B5563] font-medium leading-snug truncate">
                                 {session.speakerName}

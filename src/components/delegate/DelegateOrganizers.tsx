@@ -137,12 +137,23 @@ export const DelegateOrganizers: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const patrons = useMemo(() => ALL_ORGANIZERS.filter((o) => o.category === 'Patron'), []);
-  const conferenceChairs = useMemo(() => ALL_ORGANIZERS.filter((o) => o.category === 'Conference Chair'), []);
   const conveners = useMemo(() => ALL_ORGANIZERS.filter((o) => o.category === 'Convener'), []);
+  const coConvenors = useMemo(
+    () => ALL_ORGANIZERS.filter((o) => o.category === 'Joint Co-convenor'),
+    []
+  );
+  const organizingSecretaries = useMemo(
+    () => ALL_ORGANIZERS.filter((o) => o.category === 'Organizing Secretary'),
+    []
+  );
   const committeeMembers = useMemo(
     () =>
       ALL_ORGANIZERS.filter(
-        (o) => o.category !== 'Patron' && o.category !== 'Conference Chair' && o.category !== 'Convener'
+        (o) =>
+          o.category !== 'Patron' &&
+          o.category !== 'Convener' &&
+          o.category !== 'Joint Co-convenor' &&
+          o.category !== 'Organizing Secretary'
       ),
     []
   );
@@ -151,13 +162,17 @@ export const DelegateOrganizers: React.FC = () => {
     () => patrons.filter((m) => matchesSearch(m, searchQuery)),
     [searchQuery, patrons]
   );
-  const filteredChairs = useMemo(
-    () => conferenceChairs.filter((m) => matchesSearch(m, searchQuery)),
-    [searchQuery, conferenceChairs]
-  );
   const filteredConveners = useMemo(
     () => conveners.filter((m) => matchesSearch(m, searchQuery)),
     [searchQuery, conveners]
+  );
+  const filteredCoConvenors = useMemo(
+    () => coConvenors.filter((m) => matchesSearch(m, searchQuery)),
+    [searchQuery, coConvenors]
+  );
+  const filteredSecretaries = useMemo(
+    () => organizingSecretaries.filter((m) => matchesSearch(m, searchQuery)),
+    [searchQuery, organizingSecretaries]
   );
   const filteredMembers = useMemo(
     () => committeeMembers.filter((m) => matchesSearch(m, searchQuery)),
@@ -166,8 +181,9 @@ export const DelegateOrganizers: React.FC = () => {
 
   const totalCount =
     filteredPatrons.length +
-    filteredChairs.length +
     filteredConveners.length +
+    filteredCoConvenors.length +
+    filteredSecretaries.length +
     filteredMembers.length;
 
   return (
@@ -259,34 +275,7 @@ export const DelegateOrganizers: React.FC = () => {
               </div>
             )}
 
-            {/* 2. Conference Chairs Section */}
-            {filteredChairs.length > 0 && (
-              <div className="space-y-2 pt-1">
-                <div className="px-0.5 flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#DC2626]">
-                    Conference Chairs
-                  </span>
-                  <span className="text-[10px] text-[#64748B]">
-                    {filteredChairs.length} Chairs
-                  </span>
-                </div>
-                <div className={`grid ${filteredChairs.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5`}>
-                  {filteredChairs.map((chair) => (
-                    <OrganizerCard
-                      key={chair.id}
-                      member={chair}
-                      isSaved={savedPeopleIds.includes(chair.id)}
-                      onSelect={setSelectedPersonId}
-                      onToggleSave={toggleSavePerson}
-                      imageHeightClass="h-[108px]"
-                      subtitle={chair.company}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 3. Conveners Section */}
+            {/* 2. Conveners Section */}
             {filteredConveners.length > 0 && (
               <div className="space-y-2 pt-1">
                 <div className="px-0.5 flex items-center justify-between">
@@ -313,12 +302,66 @@ export const DelegateOrganizers: React.FC = () => {
               </div>
             )}
 
-            {/* 4. Organizing Committee Grid */}
+            {/* 3. Co-convenors Section */}
+            {filteredCoConvenors.length > 0 && (
+              <div className="space-y-2 pt-1">
+                <div className="px-0.5 flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+                    Co-convenors
+                  </span>
+                  <span className="text-[10px] text-[#64748B]">
+                    {filteredCoConvenors.length} Co-convenors
+                  </span>
+                </div>
+                <div className={`grid ${filteredCoConvenors.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5`}>
+                  {filteredCoConvenors.map((coConvener) => (
+                    <OrganizerCard
+                      key={coConvener.id}
+                      member={coConvener}
+                      isSaved={savedPeopleIds.includes(coConvener.id)}
+                      onSelect={setSelectedPersonId}
+                      onToggleSave={toggleSavePerson}
+                      imageHeightClass="h-[108px]"
+                      subtitle={coConvener.company}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 4. Organizing Secretaries Section */}
+            {filteredSecretaries.length > 0 && (
+              <div className="space-y-2 pt-1">
+                <div className="px-0.5 flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+                    Organizing Secretaries
+                  </span>
+                  <span className="text-[10px] text-[#64748B]">
+                    {filteredSecretaries.length} Secretaries
+                  </span>
+                </div>
+                <div className={`grid ${filteredSecretaries.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5`}>
+                  {filteredSecretaries.map((sec) => (
+                    <OrganizerCard
+                      key={sec.id}
+                      member={sec}
+                      isSaved={savedPeopleIds.includes(sec.id)}
+                      onSelect={setSelectedPersonId}
+                      onToggleSave={toggleSavePerson}
+                      imageHeightClass="h-[108px]"
+                      subtitle={sec.company}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 5. Organizing Committee Grid */}
             {filteredMembers.length > 0 && (
               <div className="space-y-2 pt-1">
                 <div className="px-0.5 flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#181818]">
-                    Organizing Committee & Team
+                    Organizing Committee
                   </span>
                   <span className="text-[10px] text-[#64748B]">
                     {filteredMembers.length} Members
