@@ -82,7 +82,7 @@ export const SCIV26_SPONSORS = [
     name: 'Department of Chemical Sciences, IISER Kolkata',
     shortName: 'IISER Kolkata',
     tier: 'Joint Host Institution',
-    logo: 'https://iitichemcon.iiti.ac.in/logo/ntnu.png',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/IISERKLogo.png',
     url: 'https://www.iiserkol.ac.in/',
   },
   {

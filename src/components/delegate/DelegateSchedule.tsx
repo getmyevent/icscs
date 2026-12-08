@@ -109,6 +109,10 @@ export const DelegateSchedule: React.FC = () => {
     currentUser,
     scheduleSubTab,
     setScheduleSubTab,
+    scheduleActiveDay,
+    setScheduleActiveDay,
+    scheduleActiveHall,
+    setScheduleActiveHall,
     setActiveDelegateTab,
     sessionBackTab,
     setSessionBackTab,
@@ -116,28 +120,25 @@ export const DelegateSchedule: React.FC = () => {
 
   const activeTab = scheduleSubTab;
   const setActiveTab = setScheduleSubTab;
-  const [activeDay, setActiveDay] = useState<number>(1);
-  const [activeHall, setActiveHall] = useState<'all' | 'hall1' | 'hall2'>('all');
+  const activeDay = scheduleActiveDay;
+  const setActiveDay = setScheduleActiveDay;
+  const activeHall = scheduleActiveHall;
+  const setActiveHall = setScheduleActiveHall;
   const [detailSubTab, setDetailSubTab] = useState<'overview' | 'speaker'>('overview');
 
-  // Auto-switch to day with saved sessions if user opens My Schedule
+  // Auto-switch to day with saved sessions only if current day has none saved
   useEffect(() => {
     if (activeTab === 'saved') {
-      const day1Saved = sessions.some((s) => s.day === 1 && s.isBookmarked);
-      const day2Saved = sessions.some((s) => s.day === 2 && s.isBookmarked);
-      const day3Saved = sessions.some((s) => s.day === 3 && s.isBookmarked);
-      const day4Saved = sessions.some((s) => s.day === 4 && s.isBookmarked);
-      if (!day1Saved && day2Saved) {
-        setActiveDay(2);
-      } else if (!day1Saved && !day2Saved && day3Saved) {
-        setActiveDay(3);
-      } else if (!day1Saved && !day2Saved && !day3Saved && day4Saved) {
-        setActiveDay(4);
-      } else if (day1Saved) {
-        setActiveDay(1);
+      const currentDayHasSaved = sessions.some((s) => s.day === activeDay && s.isBookmarked);
+      if (currentDayHasSaved) return;
+      const firstSavedDay = [1, 2, 3, 4].find((d) =>
+        sessions.some((s) => s.day === d && s.isBookmarked)
+      );
+      if (firstSavedDay) {
+        setActiveDay(firstSavedDay);
       }
     }
-  }, [activeTab, sessions]);
+  }, [activeTab, activeDay, sessions, setActiveDay]);
 
   // Helper to resolve all distinct speaker profiles for a session
   const resolveSessionSpeakers = (session: Session): Person[] => {
@@ -320,13 +321,14 @@ export const DelegateSchedule: React.FC = () => {
             </div>
           </div>
 
-          {/* Bottom Title & Metadata */}
-          <div className="relative z-10 pt-2">
-            <p className="text-[12.5px] font-medium text-white/85 tracking-wide">
-              {activeSession.timeRange} · {activeSession.room || 'Main Hall'} · {activeSession.track || 'Keynote'}
+          {/* Bottom Time & Hall Location only */}
+          <div className="relative z-10 pt-2 space-y-1">
+            <p className="text-[13px] font-semibold text-white/90 tracking-wide">
+              {activeSession.timeRange}
             </p>
-            <h1 className="text-[20px] font-serif font-bold text-white tracking-tight leading-tight mt-1">
-              {activeSession.title}
+            <h1 className="text-[19px] font-serif font-bold text-white tracking-tight leading-snug flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
+              <span>{activeSession.room || 'Main Hall'}</span>
             </h1>
           </div>
         </div>
@@ -363,10 +365,21 @@ export const DelegateSchedule: React.FC = () => {
 
         {/* Tab Content Body */}
         <div className="px-3 pt-3 space-y-3">
-          {/* TAB 1: OVERVIEW (SESSION SUMMARY + FULL RESEARCH ABSTRACT + SPEAKER DETAILS) */}
+          {/* TAB 1: OVERVIEW (SESSION TITLE + SUMMARY + FULL RESEARCH ABSTRACT + SPEAKER DETAILS) */}
           {detailSubTab === 'overview' && (
             <div className="space-y-3 text-xs">
               <div className="bg-white p-3.5 rounded-[16px] border border-[#E5E7EB] space-y-3 shadow-xs">
+                <div className="pb-2.5 border-b border-[#E5E7EB]">
+                  {activeSession.track && (
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#DC2626] mb-1">
+                      {activeSession.track}
+                    </p>
+                  )}
+                  <h2 className="text-[15.5px] font-serif font-bold text-[#111827] leading-snug">
+                    {activeSession.title}
+                  </h2>
+                </div>
+
                 <div>
                   <h3 className="font-bold text-[#111827] mb-1.5 uppercase tracking-wider text-[11px]">
                     Session Overview

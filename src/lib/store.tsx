@@ -77,6 +77,10 @@ interface StoreContextType {
   setViewSavedCompaniesOnly: (v: boolean) => void;
   scheduleSubTab: 'all' | 'saved';
   setScheduleSubTab: (tab: 'all' | 'saved') => void;
+  scheduleActiveDay: number;
+  setScheduleActiveDay: (day: number) => void;
+  scheduleActiveHall: 'all' | 'hall1' | 'hall2';
+  setScheduleActiveHall: (hall: 'all' | 'hall1' | 'hall2') => void;
   savedCompanyIds: string[];
   savedPeopleIds: string[];
   toggleSavePerson: (id: string) => void;
@@ -179,6 +183,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [viewSavedPeopleOnly, setViewSavedPeopleOnly] = useState<boolean>(false);
   const [viewSavedCompaniesOnly, setViewSavedCompaniesOnly] = useState<boolean>(false);
   const [scheduleSubTab, setScheduleSubTab] = useState<'all' | 'saved'>('all');
+  const [scheduleActiveDay, setScheduleActiveDay] = useState<number>(1);
+  const [scheduleActiveHall, setScheduleActiveHall] = useState<'all' | 'hall1' | 'hall2'>('all');
   const [activeExhibitorTab, setActiveExhibitorTab] = useState<'home' | 'leads' | 'scan' | 'products' | 'more'>('home');
   const [activeOrganizerTab, setActiveOrganizerTab] = useState<'overview' | 'attendees' | 'scanner' | 'exhibitors' | 'sessions' | 'reports' | 'settings'>('overview');
   const [viewMode, setViewMode] = useState<'frame' | 'responsive'>('frame');
@@ -283,6 +289,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setViewSavedPeopleOnly(false);
     setViewSavedCompaniesOnly(false);
     setScheduleSubTab('all');
+    setScheduleActiveDay(1);
+    setScheduleActiveHall('all');
     setActiveDelegateTab('home');
     setRoleState('delegate');
     setSessions((prev) => prev.map((s) => ({ ...s, isBookmarked: false })));
@@ -1925,6 +1933,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setViewSavedCompaniesOnly,
     scheduleSubTab,
     setScheduleSubTab,
+    scheduleActiveDay,
+    setScheduleActiveDay,
+    scheduleActiveHall,
+    setScheduleActiveHall,
     savedCompanyIds,
     savedPeopleIds,
     toggleSavePerson,
@@ -2008,6 +2020,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     viewSavedPeopleOnly,
     viewSavedCompaniesOnly,
     scheduleSubTab,
+    scheduleActiveDay,
+    scheduleActiveHall,
     savedCompanyIds,
     savedPeopleIds,
     toggleSavePerson,

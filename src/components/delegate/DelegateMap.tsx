@@ -1,22 +1,10 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
-import { MapPin, Navigation, ExternalLink, Info } from 'lucide-react';
+import { MapPin, Navigation, ExternalLink } from 'lucide-react';
 import { EVENT_CONFIG } from '../../lib/eventConfig';
 
-const CAMPUS_LOCATIONS = [
-  { id: 'main-hall', label: 'Main Auditorium', description: 'Inaugural ceremony & keynote lectures', color: 'bg-[#D92335]', textColor: 'text-white' },
-  { id: 'lecture-hall', label: 'Conference Hall 1', description: 'Oral presentations & technical symposiums', color: 'bg-[#2563EB]', textColor: 'text-white' },
-  { id: 'conference-hall', label: 'Exhibition Hall', description: 'Poster presentations & research exhibitions', color: 'bg-[#059669]', textColor: 'text-white' },
-  { id: 'registration', label: 'Registration Desk', description: 'Delegate check-in, badges & conference kits', color: 'bg-[#FBBF24]', textColor: 'text-[#111827]' },
-  { id: 'dining', label: 'Dining Hall', description: 'Breakfast, buffet lunch, tea breaks & banquet dinner', color: 'bg-[#8B5CF6]', textColor: 'text-white' },
-  { id: 'resort-reception', label: 'Resort Reception', description: 'Main arrival lobby, transport & concierge desk', color: 'bg-[#6B7280]', textColor: 'text-white' },
-];
-
 export const DelegateMap: React.FC = () => {
-  const router = useRouter();
-
   return (
     <div className="flex-1 min-h-0 bg-[#F8F7F4] flex flex-col h-full overflow-hidden select-none">
       {/* Top Fixed Header */}
@@ -60,14 +48,6 @@ export const DelegateMap: React.FC = () => {
           </a>
         </div>
 
-        {/* Pending map notice */}
-        <div className="bg-[#FFF7ED] border border-[#FED7AA] rounded-[14px] px-4 py-3 flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#C2410C] flex-shrink-0 mt-0.5" />
-          <p className="text-[11.5px] font-medium text-[#9A3412] leading-snug">
-            Detailed hall allocations and room assignments will be updated here once confirmed by the organizing committee.
-          </p>
-        </div>
-
         {/* Direct Navigation Box */}
         <a
           href="https://maps.google.com/?q=Swosti+Chilika+Resort+Odisha"
@@ -91,46 +71,6 @@ export const DelegateMap: React.FC = () => {
             <ExternalLink className="w-3.5 h-3.5" />
           </div>
         </a>
-
-        {/* Key locations */}
-        <div>
-          <h3 className="text-[14px] font-bold text-[#111827] mb-2.5 px-0.5">
-            Key Conference Locations
-          </h3>
-          <div className="space-y-2">
-            {CAMPUS_LOCATIONS.map((loc) => (
-              <div
-                key={loc.id}
-                className="bg-white rounded-[12px] border border-[#E5E7EB] shadow-xs p-3 flex items-center gap-3"
-              >
-                <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${loc.color}`} />
-                <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-bold text-[#111827] truncate">{loc.label}</p>
-                  <p className="text-[11.5px] text-[#6B7280] mt-0.5 leading-snug">{loc.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Getting there */}
-        <div className="bg-white rounded-[16px] border border-[#E5E7EB] shadow-xs p-4">
-          <h3 className="text-[13.5px] font-bold text-[#111827] mb-2.5">Getting There</h3>
-          <div className="space-y-2.5 text-[12px] text-[#374151]">
-            <div>
-              <p className="font-semibold text-[#111827]">✈ By Air</p>
-              <p className="text-[#6B7280] mt-0.5">Biju Patnaik International Airport (BBI), Bhubaneswar · ~110 km via NH-16</p>
-            </div>
-            <div>
-              <p className="font-semibold text-[#111827]">🚆 By Train</p>
-              <p className="text-[#6B7280] mt-0.5">Balugaon Railway Station (BALU) · ~18 km / ~25 min to resort</p>
-            </div>
-            <div>
-              <p className="font-semibold text-[#111827]">🚗 By Road</p>
-              <p className="text-[#6B7280] mt-0.5">NH-16, Odagaon, Chilika. Resort entrance is scenic and well-signposted.</p>
-            </div>
-          </div>
-        </div>
 
       </div>
     </div>

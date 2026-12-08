@@ -16,7 +16,7 @@ import {
   Map,
   Bookmark,
   BookmarkCheck,
-  BarChart2,
+  BedDouble,
   Award,
   FlaskConical,
   Leaf,
@@ -55,12 +55,12 @@ const SCIV26_SUPPORTERS: SupporterItem[] = [
     description: 'Premier national institute of science & technology, host and organizer of Sustainable Chemistry - IV 2026.',
   },
   {
-    name: 'ANRF-PAIR SAKSHAM',
-    shortName: 'ANRF-PAIR',
-    type: 'Funding Agency',
-    logo: 'https://iitichemcon.iiti.ac.in/logo/SAKSHAM.png',
-    url: 'https://anrf.gov.in/',
-    description: 'Anusandhan National Research Foundation initiative fostering high-impact collaborative research partnerships.',
+    name: 'Indian Institute of Science Education & Research Kolkata',
+    shortName: 'IISER Kolkata',
+    type: 'Joint Host',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/IISERKLogo.png',
+    url: 'https://www.iiserkol.ac.in/',
+    description: 'Premier autonomous national institute of basic sciences research and education, joint organizer of ICSCS 2026.',
   },
   {
     name: 'Norwegian Univ. of Science & Technology',
@@ -138,7 +138,7 @@ export const DelegateHome: React.FC = () => {
     connections.some((c) => c.personId === personId && c.status === 'pending');
 
   return (
-    <div className="flex-1 min-h-0 h-full px-3 pt-0 pb-3 space-y-3 bg-[#F8F7F4] overflow-y-auto select-none">
+    <div className="flex-1 min-h-0 h-full px-3 pt-0 pb-2 space-y-3 bg-[#F8F7F4] overflow-y-auto select-none">
 
       {/* Top Greeting & Attendee Identity Header */}
       <div className="pt-4 pb-1">
@@ -419,7 +419,7 @@ export const DelegateHome: React.FC = () => {
         <div className="grid grid-cols-4 gap-2">
           {[
             { id: 'speakers', label: 'Speakers', icon: Users, path: '/delegate/speakers' },
-            { id: 'polls', label: 'Poll', icon: BarChart2, path: '/delegate/polls' },
+            { id: 'accommodation', label: 'Stay Info', icon: BedDouble, path: '/delegate/profile/accommodation' },
             { id: 'map', label: 'Map', icon: Map, path: '/delegate/map' },
             { id: 'organizers', label: 'Organizers', icon: Award, path: '/delegate/organizers' },
           ].map((item) => (
@@ -912,7 +912,7 @@ function AboutGetMyEventCard() {
   const router = useRouter();
 
   return (
-    <div className="pt-1 pb-7 px-0.5">
+    <div className="pt-1 pb-0 px-0.5">
       <div
         onClick={() => router.push('/delegate/about')}
         className="bg-white rounded-2xl border border-[#E5E7EB] p-3.5 flex items-center justify-between shadow-2xs hover:shadow-xs transition-all cursor-pointer group active:scale-[0.99]"
