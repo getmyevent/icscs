@@ -301,7 +301,11 @@ export const PersonDetailModal: React.FC = () => {
                   {person.name}
                 </h2>
                 <p className="text-[12.5px] text-[#6B6B6B] mt-0.5 leading-snug">
-                  {[person.designation, person.company].filter(Boolean).join(' · ') || 'Attendee'}
+                  {(person.company &&
+                  person.designation?.toLowerCase().includes(person.company.toLowerCase())
+                    ? person.designation
+                    : [person.designation, person.company].filter(Boolean).join(' · ')) ||
+                    'Attendee'}
                 </p>
                 <div className="mt-1.5">
                   <span className="inline-block text-[11px] font-medium text-[#4B5563] bg-[#F3F4F6] px-2.5 py-0.5 rounded-md">

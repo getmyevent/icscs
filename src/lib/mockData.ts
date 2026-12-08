@@ -3569,7 +3569,7 @@ export const INITIAL_ATTENDEES: Person[] = [
   {
     id: 'oc-suhas-joshi',
     name: 'Prof. Suhas S. Joshi',
-    designation: 'Director, IIT Indore',
+    designation: 'Director',
     company: 'IIT Indore',
     role: 'vip',
     ticketType: 'Patron',
@@ -3623,7 +3623,7 @@ export const INITIAL_ATTENDEES: Person[] = [
   {
     id: 'oc-abhirup-datta',
     name: 'Prof. Abhirup Datta',
-    designation: 'Professor, DAASE, IIT Indore',
+    designation: 'Professor, DAASE',
     company: 'IIT Indore',
     role: 'organizer_staff',
     ticketType: 'Co-Convenor',

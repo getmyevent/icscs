@@ -25,25 +25,6 @@ const matchesSearch = (member: OrganizerRecord, query: string): boolean => {
   );
 };
 
-const getRoleBadgeClasses = (category: string): string => {
-  if (category === 'Patron') {
-    return 'bg-[#FEF2F2] text-[#DC2626] border border-[#FEE2E2]';
-  }
-  if (category === 'Conference Chair' || category === 'Chairperson') {
-    return 'bg-[#FEF2F2] text-[#DC2626] border border-[#FEE2E2]';
-  }
-  if (category.includes('Convener') || category.includes('Convenor')) {
-    return 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]';
-  }
-  if (category.includes('Secretary')) {
-    return 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]';
-  }
-  if (category.includes('Member')) {
-    return 'bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]';
-  }
-  return 'bg-[#F1F5F9] text-[#475569]';
-};
-
 interface OrganizerCardProps {
   member: OrganizerRecord;
   isSaved: boolean;
@@ -58,19 +39,24 @@ const OrganizerCard: React.FC<OrganizerCardProps> = ({
   isSaved,
   onSelect,
   onToggleSave,
-  imageHeightClass = 'h-[112px]',
+  imageHeightClass = 'h-[106px]',
   subtitle,
 }) => {
   const displaySubtitle =
-    subtitle ?? ([member.designation, member.company].filter(Boolean).join(' · ') || member.company);
+    subtitle ??
+    ((member.company &&
+    member.designation?.toLowerCase().includes(member.company.toLowerCase())
+      ? member.designation
+      : [member.designation, member.company].filter(Boolean).join(' · ')) ||
+      member.company);
 
   return (
     <div
       onClick={() => onSelect(member.id)}
-      className="bg-white rounded-[18px] border border-[#E5E7EB] p-2.5 shadow-xs hover:border-[#CBD5E1] transition-all cursor-pointer flex flex-col justify-between group active:scale-[0.99]"
+      className="bg-white rounded-[16px] border border-[#E5E7EB] p-2 shadow-xs hover:border-[#CBD5E1] transition-all cursor-pointer flex flex-col justify-between group active:scale-[0.99]"
     >
       <div>
-        <div className={`relative w-full ${imageHeightClass} rounded-[14px] overflow-hidden bg-[#F8FAFC] border border-slate-100 flex items-center justify-center`}>
+        <div className={`relative w-full ${imageHeightClass} rounded-[12px] overflow-hidden bg-[#F8FAFC] border border-slate-100 flex items-center justify-center`}>
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -111,22 +97,18 @@ const OrganizerCard: React.FC<OrganizerCardProps> = ({
           )}
         </div>
 
-        <div className="mt-2 px-0.5 min-w-0">
-          <h4 className="text-[12.5px] sm:text-[13px] font-bold text-[#181818] leading-tight line-clamp-2 group-hover:text-[#D92335] transition-colors">
+        <div className="mt-1.5 px-0.5 min-w-0">
+          <h4 className="text-[12px] font-bold text-[#181818] leading-tight line-clamp-2 group-hover:text-[#D92335] transition-colors">
             {member.name}
           </h4>
-          <p className="text-[11px] text-[#6B6B6B] line-clamp-2 mt-0.5 leading-snug">
+          <p className="text-[10px] sm:text-[10.5px] text-[#6B6B6B] truncate mt-0.5 leading-tight" title={displaySubtitle}>
             {displaySubtitle}
           </p>
         </div>
       </div>
 
-      <div className="mt-2 px-0.5 flex items-center justify-between gap-1.5 flex-wrap">
-        <span className={`inline-block text-[9px] font-semibold px-2 py-0.5 rounded-md truncate max-w-full ${getRoleBadgeClasses(member.category)}`}>
-          {member.category}
-        </span>
-
-        {member.bioSketchUrl && (
+      {member.bioSketchUrl && (
+        <div className="mt-1.5 px-0.5 flex items-center">
           <a
             href={member.bioSketchUrl}
             target="_blank"
@@ -138,8 +120,8 @@ const OrganizerCard: React.FC<OrganizerCardProps> = ({
             <span>Bio-sketch</span>
             <ExternalLink className="w-2.5 h-2.5" />
           </a>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -270,7 +252,7 @@ export const DelegateOrganizers: React.FC = () => {
                       isSaved={savedPeopleIds.includes(patron.id)}
                       onSelect={setSelectedPersonId}
                       onToggleSave={toggleSavePerson}
-                      imageHeightClass="h-[124px]"
+                      imageHeightClass="h-[108px]"
                     />
                   ))}
                 </div>
@@ -296,7 +278,7 @@ export const DelegateOrganizers: React.FC = () => {
                       isSaved={savedPeopleIds.includes(chair.id)}
                       onSelect={setSelectedPersonId}
                       onToggleSave={toggleSavePerson}
-                      imageHeightClass="h-[118px]"
+                      imageHeightClass="h-[108px]"
                       subtitle={chair.company}
                     />
                   ))}
@@ -323,7 +305,7 @@ export const DelegateOrganizers: React.FC = () => {
                       isSaved={savedPeopleIds.includes(convener.id)}
                       onSelect={setSelectedPersonId}
                       onToggleSave={toggleSavePerson}
-                      imageHeightClass="h-[118px]"
+                      imageHeightClass="h-[108px]"
                       subtitle={convener.company}
                     />
                   ))}
@@ -351,7 +333,7 @@ export const DelegateOrganizers: React.FC = () => {
                       isSaved={savedPeopleIds.includes(member.id)}
                       onSelect={setSelectedPersonId}
                       onToggleSave={toggleSavePerson}
-                      imageHeightClass="h-[105px]"
+                      imageHeightClass="h-[100px]"
                     />
                   ))}
                 </div>

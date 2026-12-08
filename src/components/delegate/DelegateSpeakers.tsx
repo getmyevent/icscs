@@ -1,15 +1,13 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
-import { Search, Users } from 'lucide-react';
+import { Search, Star, Users } from 'lucide-react';
 import { useStore } from '../../lib/store';
 import { EVENT_CONFIG, CHIEF_GUEST, INVITED_SPEAKERS } from '../../lib/eventConfig';
 import { Person } from '../../types';
 
 export const DelegateSpeakers: React.FC = () => {
-  const router = useRouter();
-  const { setSelectedPersonId } = useStore();
+  const { setSelectedPersonId, savedPeopleIds, toggleSavePerson } = useStore();
 
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -68,8 +66,8 @@ export const DelegateSpeakers: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Content matching reference mockup */}
-      <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-6 pt-2.5 space-y-3 no-scrollbar">
+      {/* Main Content matching Organizers layout */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-6 pt-2.5 space-y-2.5 no-scrollbar">
         {/* Count & Conference Pill Row */}
         <div className="flex items-center justify-between px-0.5">
           <div className="leading-tight">
@@ -98,56 +96,84 @@ export const DelegateSpeakers: React.FC = () => {
             </p>
           </div>
         ) : (
-          /* Uniform 2-Column Grid matching reference mockup */
-          <div className="grid grid-cols-2 gap-3 pt-0.5">
-            {filteredSpeakers.map((speaker) => (
-              <div
-                key={speaker.id}
-                onClick={() => setSelectedPersonId(speaker.id)}
-                className="bg-white rounded-[20px] border border-[#E5E7EB] p-2.5 shadow-xs hover:border-[#CBD5E1] transition-all cursor-pointer flex flex-col justify-between group active:scale-[0.99]"
-              >
-                <div>
-                  {/* Photo Container */}
-                  <div className="relative w-full aspect-[4/4.5] rounded-[16px] overflow-hidden bg-[#F1F5F9] border border-slate-100 flex items-center justify-center">
-                    {/* LinkedIn badge on top right */}
-                    <div className="absolute top-2 right-2 w-5 h-5 rounded-[5px] bg-[#0077B5] text-white flex items-center justify-center shadow-xs z-10">
-                      <span className="text-[10px] font-bold font-sans leading-none tracking-tighter">in</span>
+          /* Uniform 2-Column Grid matching Organizers cards */
+          <div className="grid grid-cols-2 gap-2.5 pt-0.5">
+            {filteredSpeakers.map((speaker) => {
+              const isSaved = savedPeopleIds.includes(speaker.id);
+              const displaySubtitle =
+                speaker.company &&
+                speaker.designation?.toLowerCase().includes(speaker.company.toLowerCase())
+                  ? speaker.designation
+                  : [speaker.designation, speaker.company].filter(Boolean).join(' · ') ||
+                    speaker.company;
+
+              return (
+                <div
+                  key={speaker.id}
+                  onClick={() => setSelectedPersonId(speaker.id)}
+                  className="bg-white rounded-[16px] border border-[#E5E7EB] p-2 shadow-xs hover:border-[#CBD5E1] transition-all cursor-pointer flex flex-col justify-between group active:scale-[0.99]"
+                >
+                  <div>
+                    {/* Photo Container matching OrganizerCard */}
+                    <div className="relative w-full h-[108px] rounded-[12px] overflow-hidden bg-[#F8FAFC] border border-slate-100 flex items-center justify-center">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleSavePerson(speaker.id);
+                        }}
+                        className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-white/90 backdrop-blur-2xs shadow-xs border border-gray-100 flex items-center justify-center transition-transform active:scale-90 z-10 cursor-pointer"
+                        title="Save Speaker"
+                      >
+                        <Star
+                          className={`w-3 h-3 ${
+                            isSaved ? 'fill-amber-400 text-amber-500' : 'text-[#9CA3AF]'
+                          }`}
+                        />
+                      </button>
+
+                      {speaker.avatar ? (
+                        <img
+                          src={speaker.avatar}
+                          alt={speaker.name}
+                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F8FAFC] to-[#EDF2F7] text-[#1E293B]">
+                          <span className="font-bold text-[15px] tracking-tight text-[#0F172A]">
+                            {speaker.name
+                              .replace(/^(Prof\.|Dr\.)\s+/i, '')
+                              .split(' ')
+                              .filter(Boolean)
+                              .map((n) => n[0])
+                              .join('')
+                              .slice(0, 2)}
+                          </span>
+                          <span className="text-[9px] font-medium text-slate-500 mt-0.5 truncate max-w-full px-1">
+                            {speaker.company}
+                          </span>
+                        </div>
+                      )}
                     </div>
 
-                    {speaker.avatar ? (
-                      <img
-                        src={speaker.avatar}
-                        alt={speaker.name}
-                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#F1F5F9] font-bold text-xl text-[#111827]">
-                        {speaker.name
-                          .replace(/^(Prof\.|Dr\.)\s+/i, '')
-                          .split(' ')
-                          .filter(Boolean)
-                          .map((n) => n[0])
-                          .join('')
-                          .slice(0, 2)}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Speaker Name & Subtitle */}
-                  <div className="mt-2.5 px-0.5 min-w-0">
-                    <h3 className="text-[13px] sm:text-[13.5px] font-bold text-[#181818] leading-tight truncate group-hover:text-[#D92335] transition-colors">
-                      {speaker.name}
-                    </h3>
-                    <p className="text-[11px] sm:text-[11.5px] text-[#6B7280] truncate mt-0.5 leading-snug">
-                      {[speaker.designation, speaker.company].filter(Boolean).join(' · ')}
-                    </p>
+                    {/* Speaker Name & Subtitle */}
+                    <div className="mt-1.5 px-0.5 min-w-0">
+                      <h4 className="text-[12px] font-bold text-[#181818] leading-tight line-clamp-2 group-hover:text-[#D92335] transition-colors">
+                        {speaker.name}
+                      </h4>
+                      <p
+                        className="text-[10px] sm:text-[10.5px] text-[#6B6B6B] truncate mt-0.5 leading-tight"
+                        title={displaySubtitle}
+                      >
+                        {displaySubtitle}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
