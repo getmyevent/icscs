@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useStore } from '../../lib/store';
-import { CURRENT_USER, INITIAL_ATTENDEES } from '../../lib/mockData';
+import { INITIAL_ATTENDEES } from '../../lib/mockData';
 import { api } from '../../lib/api';
 import { ShieldCheck, CheckCircle2, AlertCircle, ArrowRight, Loader2, Lock, ChevronDown, Mail } from 'lucide-react';
 
@@ -135,10 +135,10 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
 
     setStatus('verifying');
 
-    if (num) {
+    if (num && rawEmail) {
       try {
-        // 1. Authenticate against the live Spring Boot backend
-        const res = await api.auth.login(eventId || 'ICSCS26', num);
+        // 1. Authenticate against the live Spring Boot backend (requires matching mobile + email)
+        const res = await api.auth.login(eventId || 'ICSCS26', num, rawEmail);
         if (res && res.token && res.user) {
           // Reset previous user's in-memory data before hydrating new user
           resetUserState();
@@ -248,69 +248,56 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
         }
       } catch (err: any) {
         const isClientRejection = typeof err?.status === 'number' && err.status >= 400 && err.status < 500;
-        if (
-          isClientRejection ||
-          (err?.message && (
-            err.message.includes('No registration found') ||
-            err.message.includes('not registered') ||
-            err.message.includes('Rate limit') ||
-            err.message.includes('Delegate access only') ||
-            err.message.includes('400')
-          ))
-        ) {
+        const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
+        if (!isDemoMode || isClientRejection) {
           setStatus('error');
-          setErrorMessage(err.message || 'Verification failed. Please check your registered mobile number.');
+          setErrorMessage(
+            err?.message ||
+              'Unable to verify your registration with the server. Please check your mobile number and email ID and try again.'
+          );
           return;
         }
-        console.warn('Backend unavailable, using fallback:', err);
+        console.warn('Backend unavailable in demo mode, using fallback:', err);
       }
     }
 
-    // Graceful offline / demo fallback (or email-only match)
+    // Demo-only offline fallback (strictly requires NEXT_PUBLIC_DEMO_MODE === 'true' and matching mobile + email)
+    if (process.env.NEXT_PUBLIC_DEMO_MODE !== 'true') {
+      setStatus('error');
+      setErrorMessage('Registration could not be verified. Please try again.');
+      return;
+    }
+
+    const demoPool = [...(attendees || []), ...INITIAL_ATTENDEES];
+    const matched = demoPool.find(
+      (a) =>
+        a.mobile &&
+        a.mobile.replace(/\D/g, '').endsWith(num) &&
+        a.email &&
+        a.email.trim().toLowerCase() === rawEmail
+    );
+
+    if (!matched) {
+      setStatus('error');
+      setErrorMessage('Mobile number and email ID do not match our registration records.');
+      return;
+    }
+
     resetUserState();
 
     let detectedRole: 'delegate' | 'exhibitor' | 'organizer' = 'delegate';
-    if (num && (num === '9876543212' || num.endsWith('43212') || num.endsWith('3212'))) {
+    if (num === '9876543212' || num.endsWith('43212') || num.endsWith('3212')) {
       detectedRole = 'organizer';
-    } else if (num && (num === '9876543211' || num.endsWith('43211') || num.endsWith('3211'))) {
+    } else if (num === '9876543211' || num.endsWith('43211') || num.endsWith('3211')) {
       detectedRole = 'exhibitor';
-    } else {
-      detectedRole = 'delegate';
     }
 
     setRole(detectedRole);
-
-    const matched =
-      (num
-        ? (attendees || []).find((a) => a.mobile && a.mobile.replace(/\D/g, '').endsWith(num)) ||
-          INITIAL_ATTENDEES.find((a) => a.mobile && a.mobile.replace(/\D/g, '').endsWith(num))
-        : undefined) ||
-      (rawEmail
-        ? (attendees || []).find((a) => a.email && a.email.toLowerCase() === rawEmail) ||
-          INITIAL_ATTENDEES.find((a) => a.email && a.email.toLowerCase() === rawEmail)
-        : undefined);
-
-    if (matched) {
-      setCurrentUser({
-        ...matched,
-        email: matched.email || rawEmail || '',
-        mobile: matched.mobile || (num ? `${countryCode} ${num}` : ''),
-      });
-    } else if (detectedRole === 'delegate') {
-      setCurrentUser({
-        ...CURRENT_USER,
-        email: rawEmail || CURRENT_USER.email,
-        mobile: num ? `${countryCode} ${num}` : CURRENT_USER.mobile,
-      });
-    } else {
-      setCurrentUser({
-        ...CURRENT_USER,
-        role: detectedRole === 'organizer' ? 'organizer_staff' : 'exhibitor_staff',
-        designation: detectedRole === 'organizer' ? 'Organizer' : 'Exhibitor Staff',
-        email: rawEmail || CURRENT_USER.email,
-        mobile: num ? `${countryCode} ${num}` : CURRENT_USER.mobile,
-      });
-    }
+    setCurrentUser({
+      ...matched,
+      email: matched.email || rawEmail,
+      mobile: matched.mobile || `${countryCode} ${num}`,
+    });
 
     setStatus('confirmed');
     setTimeout(() => {
