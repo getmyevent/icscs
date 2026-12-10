@@ -663,71 +663,34 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [hasAccessConfirmed]);
 
-  // Sync live posters from Spring Boot backend
-  useEffect(() => {
-    if (hasAccessConfirmed && api.getToken()) {
-      api.posters.getAll()
-        .then((backendPosters) => {
-          if (Array.isArray(backendPosters) && backendPosters.length > 0) {
-            setPosters((prev) => {
-              const byCode = new Map<string, PosterRecord>();
-              prev.forEach((p) => byCode.set(p.posterId, p));
-              backendPosters.forEach((b: any) => {
-                const code = b.posterId || b.id;
-                const existing = byCode.get(code);
-                byCode.set(code, {
-                  id: b.id || existing?.id || code,
-                  posterId: code,
-                  title: b.title || existing?.title || '',
-                  presentingAuthor: b.presentingAuthor || existing?.presentingAuthor || '',
-                  authorAvatar: existing?.authorAvatar,
-                  coAuthors: Array.isArray(b.coAuthors) ? b.coAuthors : (existing?.coAuthors || []),
-                  institution: b.institution || existing?.institution || '',
-                  category: (b.category as any) || existing?.category || 'Green Chemistry',
-                  sessionInfo: b.sessionInfo || existing?.sessionInfo,
-                  pdfUrl: b.pdfUrl || existing?.pdfUrl,
-                  abstract: b.abstractText || b.abstract || existing?.abstract || '',
-                });
-              });
-              return Array.from(byCode.values());
-            });
-          }
-        })
-        .catch((err) => {
-          console.warn('Backend posters fetch skipped:', err);
-        });
-    }
-  }, [hasAccessConfirmed]);
-
-  // Sync live sessions & bookmarks from MySQL backend
+  // Agenda / sessions, abstracts (posters), speaker/dignitary profiles, and Cloudinary links
+  // are stored strictly in the frontend (`INITIAL_SESSIONS`, `DEMO_POSTERS`, `INITIAL_ATTENDEES`).
+  // Sync only user bookmarks and live session counts from backend without replacing frontend agenda.
   useEffect(() => {
     if (hasAccessConfirmed && api.getToken()) {
       api.sessions.getAll()
         .then((backendSessions) => {
           if (backendSessions && Array.isArray(backendSessions) && backendSessions.length > 0) {
-            setSessions(backendSessions.map((b: any) => ({
-              id: b.id,
-              title: b.title,
-              track: b.track,
-              day: b.day || 1,
-              timeRange: b.timeRange,
-              room: b.room,
-              speakerName: b.speakerName || '',
-              speakerDesignation: b.speakerDesignation || '',
-              speakerCompany: b.speakerCompany || '',
-              speakerId: b.speakerId || (b.speakerIds && b.speakerIds[0]) || '',
-              speakerIds: b.speakerIds || [],
-              description: b.description || '',
-              takeaways: b.takeaways || [],
-              status: b.status || 'upcoming',
-              attendanceCount: typeof b.attendanceCount === 'number' ? b.attendanceCount : 0,
-              isBookmarked: Boolean(b.isBookmarked),
-              questionsCount: typeof b.questionsCount === 'number' ? b.questionsCount : 0,
-            })));
+            const liveById = new Map<string, any>();
+            backendSessions.forEach((b: any) => {
+              if (b?.id) liveById.set(b.id, b);
+            });
+            setSessions((prev) =>
+              prev.map((s) => {
+                const b = liveById.get(s.id);
+                if (!b) return s;
+                return {
+                  ...s,
+                  isBookmarked: Boolean(b.isBookmarked),
+                  attendanceCount: typeof b.attendanceCount === 'number' ? b.attendanceCount : s.attendanceCount,
+                  questionsCount: typeof b.questionsCount === 'number' ? b.questionsCount : s.questionsCount,
+                };
+              })
+            );
           }
         })
         .catch((err) => {
-          console.warn('Backend sessions fetch skipped:', err);
+          console.warn('Backend session bookmark sync skipped:', err);
         });
     }
   }, [role, hasAccessConfirmed]);
@@ -789,27 +752,29 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [role, hasAccessConfirmed]);
 
-  // Sync live attendees, speakers, and organizers directory from MySQL backend
+  // Speaker/dignitary/organizer profiles, Cloudinary links, and abstracts remain 100% frontend-only.
+  // Only append non-speaker registered delegate accounts from backend when not already present in frontend data.
   useEffect(() => {
     if (hasAccessConfirmed && api.getToken()) {
-      Promise.allSettled([
-        api.attendees.getAll(),
-        api.directory.getSpeakers(),
-        api.directory.getOrganizers(),
-      ])
-        .then((results) => {
-          const combined: any[] = [];
-          for (const res of results) {
-            if (res.status === 'fulfilled' && Array.isArray(res.value)) {
-              combined.push(...res.value);
-            }
-          }
-          if (combined.length > 0) {
-            setAttendees((prev) => mergePeopleList(prev, combined));
-          }
+      api.attendees.getAll()
+        .then((backendAttendees) => {
+          if (!Array.isArray(backendAttendees) || backendAttendees.length === 0) return;
+          setAttendees((prev) => {
+            const existingIds = new Set(prev.map((p) => p.id));
+            const newDelegates = backendAttendees
+              .filter(
+                (b: any) =>
+                  b?.id &&
+                  !existingIds.has(b.id) &&
+                  !/^(speaker-|spk-|oc-)/.test(String(b.id)) &&
+                  mapBackendRole(b.role, b.category) === 'delegate'
+              )
+              .map((b: any) => mergeBackendPerson(undefined, b));
+            return newDelegates.length > 0 ? [...prev, ...newDelegates] : prev;
+          });
         })
         .catch((err) => {
-          console.warn('Backend directory sync skipped:', err);
+          console.warn('Backend attendees sync skipped:', err);
         });
     }
   }, [role, hasAccessConfirmed]);
@@ -1986,6 +1951,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setLeads(INITIAL_LEADS);
     setProducts(INITIAL_PRODUCTS);
     setSessions(INITIAL_SESSIONS);
+    setPosters(DEMO_POSTERS);
     setQuestions(INITIAL_QUESTIONS);
     setPoll(INITIAL_POLL);
     setExhibitors(INITIAL_EXHIBITORS);

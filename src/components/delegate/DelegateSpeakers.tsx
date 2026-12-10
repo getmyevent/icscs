@@ -353,10 +353,10 @@ export const DelegateSpeakers: React.FC = () => {
 
   const speakerPool = useMemo(
     () => [
-      ...attendees,
       ...INITIAL_ATTENDEES,
       ...(INVITED_SPEAKERS as unknown as Person[]),
       ...(ALL_ORGANIZERS as unknown as Person[]),
+      ...attendees,
     ],
     [attendees]
   );

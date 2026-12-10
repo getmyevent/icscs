@@ -44,18 +44,18 @@ export const PersonDetailModal: React.FC = () => {
 
   const normalizedSearch = (selectedPersonId || '').toLowerCase().trim();
 
-  // Multi-tier resolution:
+  // Multi-tier resolution (frontend speaker/organizer profiles take priority):
   const person: Person | null =
     (INVITED_SPEAKERS.find((s) => s.id === selectedPersonId) as unknown as Person) ||
-    attendees.find((a) => a.id === selectedPersonId) ||
     INITIAL_ATTENDEES.find((a) => a.id === selectedPersonId) ||
     (ALL_ORGANIZERS.find((o) => o.id === selectedPersonId) as unknown as Person) ||
+    attendees.find((a) => a.id === selectedPersonId) ||
     (INVITED_SPEAKERS.find((s) => s.name.toLowerCase() === normalizedSearch) as unknown as Person) ||
-    attendees.find((a) => a.name.toLowerCase() === normalizedSearch) ||
     INITIAL_ATTENDEES.find((a) => a.name.toLowerCase() === normalizedSearch) ||
     (ALL_ORGANIZERS.find((o) => o.name.toLowerCase() === normalizedSearch) as unknown as Person) ||
-    attendees.find((a) => a.id.toLowerCase().includes(normalizedSearch)) ||
+    attendees.find((a) => a.name.toLowerCase() === normalizedSearch) ||
     INITIAL_ATTENDEES.find((a) => a.id.toLowerCase().includes(normalizedSearch)) ||
+    attendees.find((a) => a.id.toLowerCase().includes(normalizedSearch)) ||
     (() => {
       // Find matching session
       for (const s of (sessions || [])) {

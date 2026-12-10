@@ -65,7 +65,7 @@ export const DelegatePosters: React.FC = () => {
   const [selectedPoster, setSelectedPoster] = useState<PosterRecord | null>(null);
 
   const allAbstracts = useMemo(() => {
-    const pool: Person[] = [...attendees, ...INITIAL_ATTENDEES];
+    const pool: Person[] = [...INITIAL_ATTENDEES, ...attendees];
     const usedPosterIds = new Set<string>();
     const talkEntries: { order: number; record: PosterRecord }[] = [];
 

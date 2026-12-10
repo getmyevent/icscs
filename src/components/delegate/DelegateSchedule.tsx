@@ -146,10 +146,10 @@ export const DelegateSchedule: React.FC = () => {
 
     const configSpeakers = [...INVITED_SPEAKERS] as unknown as Person[];
     const speakerPool = [
-      ...attendees,
       ...INITIAL_ATTENDEES,
       ...configSpeakers,
       ...(ALL_ORGANIZERS as unknown as Person[]),
+      ...attendees,
     ];
 
     const enrichSpeaker = (spk: Person): Person => {
