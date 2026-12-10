@@ -57,6 +57,14 @@ export interface Person {
   researchInterests?: string[];
   awardsHonours?: string[];
   otherInfo?: string;
+  accommodation?: {
+    allotmentStatus?: string;
+    hotelName?: string;
+    roomNumber?: string | null;
+    checkInDate?: string;
+    checkOutDate?: string;
+    notes?: string;
+  };
 }
 
 export interface Connection {

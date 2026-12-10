@@ -12,6 +12,9 @@ import { EVENT_CONFIG } from '../../lib/eventConfig';
 export const DelegateAccommodation: React.FC = () => {
   const router = useRouter();
   const { currentUser } = useStore();
+  const acc = currentUser.accommodation;
+  const allotmentStatus = acc?.allotmentStatus || 'PENDING';
+  const isAllotted = allotmentStatus === 'ALLOTTED' || allotmentStatus === 'CONFIRMED';
 
   return (
     <div className="flex-1 bg-[#F8F7F4] flex flex-col h-full overflow-hidden select-none">
@@ -61,8 +64,12 @@ export const DelegateAccommodation: React.FC = () => {
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
-              Not Allotted
+            <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+              isAllotted
+                ? 'bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]'
+                : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
+            }`}>
+              {isAllotted ? allotmentStatus : 'Not Allotted'}
             </span>
           </div>
 
@@ -88,11 +95,16 @@ export const DelegateAccommodation: React.FC = () => {
             </div>
             <div className="bg-[#FAF9F5] p-2.5 rounded-xl border border-[#E5E7EB]">
               <span className="text-[#6B7280] block text-[10px] uppercase font-semibold">Room Number</span>
-              <span className="font-medium text-[#9CA3AF] italic block mt-0.5">
-                To be allotted
+              <span className={`block mt-0.5 ${acc?.roomNumber ? 'font-bold text-[#181818]' : 'font-medium text-[#9CA3AF] italic'}`}>
+                {acc?.roomNumber || 'To be allotted'}
               </span>
             </div>
           </div>
+          {acc?.notes && (
+            <p className="text-[11px] text-[#4B5563] bg-[#FAF9F5] px-3 py-2 rounded-xl border border-[#E5E7EB]">
+              {acc.notes}
+            </p>
+          )}
         </div>
       </div>
     </div>

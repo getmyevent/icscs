@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Search, User, X, Download, Calendar, Tag, ArrowRight } from 'lucide-react';
-import { EVENT_CONFIG, DEMO_POSTERS, POSTER_CATEGORIES, PosterRecord, PosterCategory } from '../../lib/eventConfig';
+import { EVENT_CONFIG, POSTER_CATEGORIES, PosterRecord, PosterCategory } from '../../lib/eventConfig';
 import { INITIAL_ATTENDEES } from '../../lib/mockData';
 import { useStore } from '../../lib/store';
 import { Person } from '../../types';
@@ -59,7 +59,7 @@ const inferPosterCategory = (text: string): Exclude<PosterCategory, 'All'> => {
 };
 
 export const DelegatePosters: React.FC = () => {
-  const { sessions, attendees } = useStore();
+  const { sessions, attendees, posters } = useStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<PosterCategory>('All');
   const [selectedPoster, setSelectedPoster] = useState<PosterRecord | null>(null);
@@ -70,7 +70,7 @@ export const DelegatePosters: React.FC = () => {
     const talkEntries: { order: number; record: PosterRecord }[] = [];
 
     for (const s of sessions) {
-      const m = s.title.match(/^(PL|IL|FT)-(\d+):\s*(.*)$/);
+      const m = s.title.match(/^(PL|IL|FT)[-\s](\d+):\s*(.*)$/);
       if (!m) continue;
       const prefix = m[1];
       const num = parseInt(m[2], 10);
@@ -84,8 +84,8 @@ export const DelegatePosters: React.FC = () => {
       const normTalkTitle = normalizeTitle(talkTitle);
 
       const matchedPoster =
-        DEMO_POSTERS.find((p) => normalizeTitle(p.title) === normTalkTitle) ||
-        DEMO_POSTERS.find(
+        posters.find((p) => normalizeTitle(p.title) === normTalkTitle) ||
+        posters.find(
           (p) =>
             (spk && isSamePersonName(spk.name, p.presentingAuthor)) ||
             isSamePersonName(s.speakerName, p.presentingAuthor)
@@ -128,9 +128,9 @@ export const DelegatePosters: React.FC = () => {
     }
 
     talkEntries.sort((a, b) => a.order - b.order);
-    const remainingPosters = DEMO_POSTERS.filter((p) => !usedPosterIds.has(p.id));
+    const remainingPosters = posters.filter((p) => !usedPosterIds.has(p.id));
     return [...talkEntries.map((e) => e.record), ...remainingPosters];
-  }, [sessions, attendees]);
+  }, [sessions, attendees, posters]);
 
   const filteredPosters = useMemo(() => {
     let results = allAbstracts;

@@ -1,4 +1,12 @@
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:8080';
+const rawBackendUrl = (
+  process.env.BACKEND_URL ||
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  'http://localhost:8080'
+).trim();
+
+const backendUrl = rawBackendUrl
+  .replace(/\/+$/, '')
+  .replace(/\/api(?:\/v1)?$/i, '');
 
 const nextConfig = {
   reactStrictMode: true,

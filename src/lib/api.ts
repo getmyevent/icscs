@@ -1,11 +1,32 @@
 /**
- * EventSphere API Client
- * Connects mpss26-frontend with eventsphere-backend (Spring Boot 3.3.4)
+ * ICSCS 2026 / EventSphere API Client
+ * Connects Next.js frontend with Spring Boot backend (/api/v1)
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || '';
+function normalizeApiBaseUrl(raw?: string): string {
+  if (!raw) return '';
+  return raw
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/\/api\/v1$/i, '')
+    .replace(/\/api$/i, '');
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_BASE_URL);
 const TOKEN_KEY = 'eventsphere_auth_token';
+const REFRESH_TOKEN_KEY = 'eventsphere_refresh_token';
 const USER_KEY = 'eventsphere_auth_user';
+const STORE_LEGACY_KEY = 'eventsphere_mpss26_store_v13';
+
+function buildApiUrl(endpoint: string): string {
+  if (/^https?:\/\//i.test(endpoint)) {
+    return endpoint;
+  }
+  const withLeadingSlash = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const dedupedSlashes = withLeadingSlash.replace(/\/{2,}/g, '/');
+  const dedupedPrefix = dedupedSlashes.replace(/^\/api\/v1\/api\/v1(\/|$)/i, '/api/v1$1');
+  return `${API_BASE_URL}${dedupedPrefix}`;
+}
 
 export interface ApiUser {
   id: string;
@@ -19,6 +40,7 @@ export interface ApiUser {
   company?: string;
   designation?: string;
   avatar?: string;
+  registrationId?: string;
   ticketType?: string;
   checkedIn?: boolean;
   boothNumber?: string;
@@ -26,6 +48,7 @@ export interface ApiUser {
 
 export interface AuthResponse {
   token: string;
+  refreshToken?: string;
   tokenType: string;
   expiresIn: number;
   user: ApiUser;
@@ -100,8 +123,14 @@ export interface CreateSessionPayload {
 
 export interface UpdateSessionPayload extends CreateSessionPayload {}
 
+interface ApiErrorWithStatus extends Error {
+  status?: number;
+  errorCode?: string;
+}
+
 class ApiClient {
   private token: string | null = null;
+  private refreshPromise: Promise<boolean> | null = null;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -111,6 +140,10 @@ class ApiClient {
         this.token = null;
       }
     }
+  }
+
+  public getBaseUrl(): string {
+    return API_BASE_URL;
   }
 
   public setToken(token: string | null) {
@@ -139,6 +172,31 @@ class ApiClient {
     return this.token;
   }
 
+  public setRefreshToken(token: string | null) {
+    if (typeof window !== 'undefined') {
+      try {
+        if (token) {
+          localStorage.setItem(REFRESH_TOKEN_KEY, token);
+        } else {
+          localStorage.removeItem(REFRESH_TOKEN_KEY);
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  public getRefreshToken(): string | null {
+    if (typeof window !== 'undefined') {
+      try {
+        return localStorage.getItem(REFRESH_TOKEN_KEY);
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
   public getUser(): ApiUser | null {
     if (typeof window !== 'undefined') {
       try {
@@ -156,6 +214,7 @@ class ApiClient {
     if (typeof window !== 'undefined') {
       try {
         localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(REFRESH_TOKEN_KEY);
         localStorage.removeItem(USER_KEY);
         Object.keys(localStorage).forEach((key) => {
           if (key.startsWith('eventsphere_')) {
@@ -168,8 +227,109 @@ class ApiClient {
     }
   }
 
-  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-    const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
+  private unwrapEnvelope<T>(payload: unknown): T {
+    if (
+      payload !== null &&
+      typeof payload === 'object' &&
+      'success' in payload &&
+      'data' in payload
+    ) {
+      return (payload as { data: T }).data;
+    }
+    return payload as T;
+  }
+
+  private async tryRefreshToken(): Promise<boolean> {
+    if (this.refreshPromise) {
+      return this.refreshPromise;
+    }
+
+    const refreshToken = this.getRefreshToken();
+    if (!refreshToken) {
+      return false;
+    }
+
+    this.refreshPromise = (async () => {
+      try {
+        const response = await fetch(buildApiUrl('/api/v1/auth/refresh'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refreshToken }),
+        });
+
+        if (!response.ok) {
+          return false;
+        }
+
+        const raw = await response.json();
+        const authData = this.unwrapEnvelope<AuthResponse>(raw);
+        if (authData && authData.token) {
+          this.setToken(authData.token);
+          if (authData.refreshToken) {
+            this.setRefreshToken(authData.refreshToken);
+          }
+          if (authData.user && typeof window !== 'undefined') {
+            try {
+              localStorage.setItem(USER_KEY, JSON.stringify(authData.user));
+            } catch {
+              // ignore
+            }
+          }
+          return true;
+        }
+        return false;
+      } catch {
+        return false;
+      } finally {
+        this.refreshPromise = null;
+      }
+    })();
+
+    return this.refreshPromise;
+  }
+
+  private async extractError(response: Response): Promise<ApiErrorWithStatus> {
+    const contentType = response.headers.get('content-type') || '';
+    const isJson = contentType.includes('application/json');
+    let errorMessage = `Request failed with status ${response.status}`;
+    let errorCode: string | undefined;
+
+    if (isJson) {
+      try {
+        const errData = await response.json();
+        errorMessage = errData.message || errData.error || errorMessage;
+        errorCode = errData.errorCode;
+      } catch {
+        // ignore
+      }
+    } else {
+      try {
+        const text = await response.text();
+        if (text && !text.trim().startsWith('<')) {
+          errorMessage = text;
+        } else {
+          errorMessage =
+            response.status === 404
+              ? 'Service endpoint not found'
+              : `Server returned status ${response.status}`;
+        }
+      } catch {
+        // ignore
+      }
+    }
+
+    const err: ApiErrorWithStatus = new Error(errorMessage);
+    err.status = response.status;
+    err.errorCode = errorCode;
+    return err;
+  }
+
+  private async executeFetch(
+    endpoint: string,
+    options: RequestInit = {},
+    allowRetry = true
+  ): Promise<Response> {
+    const url = buildApiUrl(endpoint);
     const token = this.getToken();
 
     const headers: Record<string, string> = {
@@ -189,109 +349,62 @@ class ApiClient {
       headers,
     });
 
-    if (response.status === 401 && !endpoint.includes('/auth/access')) {
+    const isPublicAuthEndpoint =
+      endpoint.includes('/auth/access') || endpoint.includes('/auth/refresh');
+
+    if (response.status === 401 && !isPublicAuthEndpoint) {
+      if (allowRetry && (await this.tryRefreshToken())) {
+        return this.executeFetch(endpoint, options, false);
+      }
+
       this.clearAuth();
       if (typeof window !== 'undefined') {
         try {
-          localStorage.removeItem('eventsphere_mpss26_store_v13');
+          localStorage.removeItem(STORE_LEGACY_KEY);
           window.dispatchEvent(new CustomEvent('eventsphere:unauthorized'));
         } catch {
           // ignore
         }
       }
-      throw new Error('Session expired or unauthorized. Please log in.');
+      const err: ApiErrorWithStatus = new Error(
+        'Session expired or unauthorized. Please log in.'
+      );
+      err.status = 401;
+      throw err;
     }
+
+    if (!response.ok) {
+      throw await this.extractError(response);
+    }
+
+    return response;
+  }
+
+  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+    const response = await this.executeFetch(endpoint, options);
 
     if (response.status === 204) {
       return {} as T;
     }
 
     const contentType = response.headers.get('content-type') || '';
-    const isJson = contentType.includes('application/json');
-
-    if (!response.ok) {
-      let errorMessage = `Request failed with status ${response.status}`;
-      if (isJson) {
-        try {
-          const errData = await response.json();
-          errorMessage = errData.message || errData.error || errorMessage;
-        } catch {
-          // ignore
-        }
-      } else {
-        const text = await response.text();
-        if (text && !text.trim().startsWith('<')) {
-          errorMessage = text;
-        } else {
-          errorMessage = response.status === 404 ? 'Service endpoint not found' : `Server returned status ${response.status}`;
-        }
-      }
-      throw new Error(errorMessage);
-    }
-
-    if (isJson) {
-      return response.json() as Promise<T>;
+    if (contentType.includes('application/json')) {
+      const parsed = await response.json();
+      return this.unwrapEnvelope<T>(parsed);
     }
     return response.text() as unknown as Promise<T>;
   }
 
-  private async requestWithResponse<T>(endpoint: string, options: RequestInit = {}): Promise<{ data: T; headers: Headers }> {
-    const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
-    const token = this.getToken();
-
-    const headers: Record<string, string> = {
-      ...(options.headers as Record<string, string>),
+  private async requestWithResponse<T>(
+    endpoint: string,
+    options: RequestInit = {}
+  ): Promise<{ data: T; headers: Headers }> {
+    const response = await this.executeFetch(endpoint, options);
+    const raw = response.status === 204 ? {} : await response.json();
+    return {
+      data: this.unwrapEnvelope<T>(raw),
+      headers: response.headers,
     };
-
-    if (!(options.body instanceof FormData) && !headers['Content-Type']) {
-      headers['Content-Type'] = 'application/json';
-    }
-
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-
-    const response = await fetch(url, {
-      ...options,
-      headers,
-    });
-
-    if (response.status === 401 && !endpoint.includes('/auth/access')) {
-      this.clearAuth();
-      if (typeof window !== 'undefined') {
-        try {
-          localStorage.removeItem('eventsphere_mpss26_store_v13');
-          window.dispatchEvent(new CustomEvent('eventsphere:unauthorized'));
-        } catch {
-          // ignore
-        }
-      }
-      throw new Error('Session expired or unauthorized. Please log in.');
-    }
-
-    if (!response.ok) {
-      const contentType = response.headers.get('content-type') || '';
-      let errorMessage = `Request failed with status ${response.status}`;
-      if (contentType.includes('application/json')) {
-        try {
-          const errData = await response.json();
-          errorMessage = errData.message || errData.error || errorMessage;
-        } catch {
-          // ignore
-        }
-      } else {
-        const text = await response.text();
-        if (text && !text.trim().startsWith('<')) {
-          errorMessage = text;
-        } else {
-          errorMessage = response.status === 404 ? 'Service endpoint not found' : `Server returned status ${response.status}`;
-        }
-      }
-      throw new Error(errorMessage);
-    }
-
-    const data = (response.status === 204 ? {} : await response.json()) as T;
-    return { data, headers: response.headers };
   }
 
   // Auth Endpoints
@@ -303,6 +416,9 @@ class ApiClient {
       });
       if (res && res.token) {
         this.setToken(res.token);
+        if (res.refreshToken) {
+          this.setRefreshToken(res.refreshToken);
+        }
         if (typeof window !== 'undefined') {
           try {
             localStorage.setItem(USER_KEY, JSON.stringify(res.user));
@@ -313,8 +429,71 @@ class ApiClient {
       }
       return res;
     },
+    refresh: async (): Promise<boolean> => {
+      return this.tryRefreshToken();
+    },
     logout: () => {
+      const refreshToken = this.getRefreshToken();
+      const token = this.getToken();
+      if (token) {
+        fetch(buildApiUrl('/api/v1/auth/logout'), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ refreshToken }),
+        }).catch(() => {});
+      }
       this.clearAuth();
+    },
+  };
+
+  // Events Endpoints
+  public events = {
+    getById: async (eventId = 'ICSCS26'): Promise<any> => {
+      return this.request<any>(`/api/v1/events/${encodeURIComponent(eventId)}`);
+    },
+    getSponsors: async (eventId = 'ICSCS26'): Promise<any[]> => {
+      return this.request<any[]>(`/api/v1/events/${encodeURIComponent(eventId)}/sponsors`);
+    },
+    getLocations: async (eventId = 'ICSCS26'): Promise<any[]> => {
+      return this.request<any[]>(`/api/v1/events/${encodeURIComponent(eventId)}/locations`);
+    },
+    getPlaces: async (eventId = 'ICSCS26'): Promise<any[]> => {
+      return this.request<any[]>(`/api/v1/events/${encodeURIComponent(eventId)}/places`);
+    },
+  };
+
+  // Conference Directories (Speakers & Organizers)
+  public directory = {
+    getSpeakers: async (eventId?: string, query?: string): Promise<any[]> => {
+      const sp = new URLSearchParams();
+      if (eventId) sp.append('eventId', eventId);
+      if (query) sp.append('query', query);
+      const qs = sp.toString() ? `?${sp.toString()}` : '';
+      return this.request<any[]>(`/api/v1/speakers${qs}`);
+    },
+    getOrganizers: async (eventId?: string, query?: string): Promise<any[]> => {
+      const sp = new URLSearchParams();
+      if (eventId) sp.append('eventId', eventId);
+      if (query) sp.append('query', query);
+      const qs = sp.toString() ? `?${sp.toString()}` : '';
+      return this.request<any[]>(`/api/v1/organizers-directory${qs}`);
+    },
+  };
+
+  // Research Posters
+  public posters = {
+    getAll: async (category?: string, query?: string): Promise<any[]> => {
+      const sp = new URLSearchParams();
+      if (category && category !== 'All') sp.append('category', category);
+      if (query) sp.append('query', query);
+      const qs = sp.toString() ? `?${sp.toString()}` : '';
+      return this.request<any[]>(`/api/v1/posters${qs}`);
+    },
+    getAbstractText: async (posterId: string): Promise<string> => {
+      return this.request<string>(`/api/v1/posters/${encodeURIComponent(posterId)}/abstract`);
     },
   };
 
@@ -324,9 +503,12 @@ class ApiClient {
       return this.request<OrganizerMetrics>('/api/v1/organizer/metrics');
     },
     toggleCheckIn: async (attendeeId: string): Promise<CheckInResult> => {
-      return this.request<CheckInResult>(`/api/v1/organizer/attendees/${encodeURIComponent(attendeeId)}/check-in`, {
-        method: 'POST',
-      });
+      return this.request<CheckInResult>(
+        `/api/v1/organizer/attendees/${encodeURIComponent(attendeeId)}/check-in`,
+        {
+          method: 'POST',
+        }
+      );
     },
     registerWalkIn: async (data: WalkInRequest): Promise<any> => {
       return this.request<any>('/api/v1/organizer/attendees/walk-in', {
@@ -361,17 +543,26 @@ class ApiClient {
       });
     },
     updateSessionStatus: async (sessionId: string, status: string): Promise<any> => {
-      return this.request<any>(`/api/v1/organizer/sessions/${encodeURIComponent(sessionId)}/status`, {
-        method: 'PATCH',
-        body: JSON.stringify({ status }),
-      });
+      return this.request<any>(
+        `/api/v1/organizer/sessions/${encodeURIComponent(sessionId)}/status`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({ status }),
+        }
+      );
     },
     deleteSession: async (sessionId: string): Promise<void> => {
       return this.request<void>(`/api/v1/organizer/sessions/${encodeURIComponent(sessionId)}`, {
         method: 'DELETE',
       });
     },
-    getAttendees: async (params?: { query?: string; category?: string; checkedInOnly?: boolean; page?: number; size?: number }): Promise<{ items: any[]; total: number }> => {
+    getAttendees: async (params?: {
+      query?: string;
+      category?: string;
+      checkedInOnly?: boolean;
+      page?: number;
+      size?: number;
+    }): Promise<{ items: any[]; total: number }> => {
       const sp = new URLSearchParams();
       if (params?.query) sp.append('query', params.query);
       if (params?.category) sp.append('category', params.category);
@@ -391,37 +582,67 @@ class ApiClient {
 
   // Phase 7: Sessions, Q&A & Live Polls
   public sessions = {
-    getAll: async (day?: number, track?: string): Promise<any[]> => {
+    getAll: async (day?: number, track?: string, eventId?: string, query?: string): Promise<any[]> => {
       const params = new URLSearchParams();
+      if (eventId) params.append('eventId', eventId);
       if (day) params.append('day', day.toString());
       if (track) params.append('track', track);
-      const query = params.toString() ? `?${params.toString()}` : '';
-      return this.request<any[]>(`/api/v1/sessions${query}`);
+      if (query) params.append('query', query);
+      const queryStr = params.toString() ? `?${params.toString()}` : '';
+      return this.request<any[]>(`/api/v1/sessions${queryStr}`);
     },
     getById: async (id: string): Promise<any> => {
       return this.request<any>(`/api/v1/sessions/${encodeURIComponent(id)}`);
     },
-    toggleBookmark: async (sessionId: string): Promise<{ sessionId: string; isBookmarked: boolean }> => {
-      return this.request<{ sessionId: string; isBookmarked: boolean }>(`/api/v1/sessions/${encodeURIComponent(sessionId)}/bookmark`, {
-        method: 'POST',
-      });
+    toggleBookmark: async (
+      sessionId: string
+    ): Promise<{ sessionId: string; isBookmarked: boolean }> => {
+      return this.request<{ sessionId: string; isBookmarked: boolean }>(
+        `/api/v1/sessions/${encodeURIComponent(sessionId)}/bookmark`,
+        {
+          method: 'POST',
+        }
+      );
     },
     getQuestions: async (sessionId: string): Promise<any[]> => {
-      return this.request<any[]>(`/api/v1/sessions/${encodeURIComponent(sessionId)}/questions`);
+      return this.request<any[]>(
+        `/api/v1/sessions/${encodeURIComponent(sessionId)}/questions`
+      );
     },
-    submitQuestion: async (sessionId: string, text: string, isAnonymous: boolean): Promise<any> => {
-      return this.request<any>(`/api/v1/sessions/${encodeURIComponent(sessionId)}/questions`, {
+    submitQuestion: async (
+      sessionId: string,
+      text: string,
+      isAnonymous: boolean
+    ): Promise<any> => {
+      return this.request<any>(
+        `/api/v1/sessions/${encodeURIComponent(sessionId)}/questions`,
+        {
+          method: 'POST',
+          body: JSON.stringify({ text, isAnonymous }),
+        }
+      );
+    },
+    upvoteQuestion: async (
+      questionId: string
+    ): Promise<{ questionId: string; upvotes: number; hasUpvoted: boolean; message: string }> => {
+      return this.request<{
+        questionId: string;
+        upvotes: number;
+        hasUpvoted: boolean;
+        message: string;
+      }>(`/api/v1/sessions/questions/${encodeURIComponent(questionId)}/upvote`, {
         method: 'POST',
-        body: JSON.stringify({ text, isAnonymous }),
       });
     },
-    upvoteQuestion: async (questionId: string): Promise<{ questionId: string; upvotes: number; hasUpvoted: boolean; message: string }> => {
-      return this.request<{ questionId: string; upvotes: number; hasUpvoted: boolean; message: string }>(`/api/v1/sessions/questions/${encodeURIComponent(questionId)}/upvote`, {
-        method: 'POST',
-      });
-    },
-    removeQuestionUpvote: async (questionId: string): Promise<{ questionId: string; upvotes: number; hasUpvoted: boolean; message: string }> => {
-      return this.request<{ questionId: string; upvotes: number; hasUpvoted: boolean; message: string }>(`/api/v1/sessions/questions/${encodeURIComponent(questionId)}/upvote`, {
+    removeQuestionUpvote: async (
+      questionId: string
+    ): Promise<{ questionId: string; upvotes: number; hasUpvoted: boolean; message: string }> => {
+      return this.request<{
+        questionId: string;
+        upvotes: number;
+        hasUpvoted: boolean;
+        message: string;
+      }>(`/api/v1/sessions/questions/${encodeURIComponent(questionId)}/upvote`, {
         method: 'POST',
       });
     },
@@ -446,13 +667,25 @@ class ApiClient {
 
   // Phase 6: Attendees & Networking
   public attendees = {
-    getAll: async (params?: { query?: string; category?: string; page?: number; size?: number; savedOnly?: boolean } | string, role?: string): Promise<any[]> => {
+    getAll: async (
+      params?:
+        | {
+            query?: string;
+            category?: string;
+            page?: number;
+            size?: number;
+            savedOnly?: boolean;
+            recommendedOnly?: boolean;
+          }
+        | string,
+      role?: string
+    ): Promise<any[]> => {
       let queryStr = '';
       if (typeof params === 'string') {
         const sp = new URLSearchParams();
         if (params) sp.append('query', params);
         if (role) sp.append('category', role);
-        queryStr = `?${sp.toString()}`;
+        queryStr = sp.toString() ? `?${sp.toString()}` : '';
       } else if (params) {
         const sp = new URLSearchParams();
         if (params.query) sp.append('query', params.query);
@@ -460,7 +693,8 @@ class ApiClient {
         if (params.page !== undefined) sp.append('page', params.page.toString());
         if (params.size !== undefined) sp.append('size', params.size.toString());
         if (params.savedOnly) sp.append('savedOnly', 'true');
-        queryStr = `?${sp.toString()}`;
+        if (params.recommendedOnly) sp.append('recommendedOnly', 'true');
+        queryStr = sp.toString() ? `?${sp.toString()}` : '';
       }
       return this.request<any[]>(`/api/v1/attendees${queryStr}`);
     },
@@ -473,7 +707,13 @@ class ApiClient {
         body: JSON.stringify(data),
       });
     },
-    updatePrivacy: async (data: { preset: string; shareEmail: boolean; sharePhone: boolean; shareLinkedIn: boolean; shareTwitter: boolean }): Promise<any> => {
+    updatePrivacy: async (data: {
+      preset: string;
+      shareEmail: boolean;
+      sharePhone: boolean;
+      shareLinkedIn: boolean;
+      shareTwitter: boolean;
+    }): Promise<any> => {
       return this.request<any>('/api/v1/attendees/me/privacy', {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -482,16 +722,23 @@ class ApiClient {
     getConnections: async (): Promise<any[]> => {
       return this.request<any[]>('/api/v1/connections');
     },
-    requestConnection: async (targetAttendeeId: string, note?: string): Promise<any> => {
+    requestConnection: async (
+      targetAttendeeId: string,
+      note?: string,
+      source?: string
+    ): Promise<any> => {
       return this.request<any>('/api/v1/connections', {
         method: 'POST',
-        body: JSON.stringify({ targetAttendeeId, note }),
+        body: JSON.stringify({ targetAttendeeId, note, source }),
       });
     },
     acceptConnection: async (connectionId: string): Promise<any> => {
-      return this.request<any>(`/api/v1/connections/${encodeURIComponent(connectionId)}/accept`, {
-        method: 'POST',
-      });
+      return this.request<any>(
+        `/api/v1/connections/${encodeURIComponent(connectionId)}/accept`,
+        {
+          method: 'POST',
+        }
+      );
     },
     disconnect: async (connectionId: string): Promise<void> => {
       return this.request<void>(`/api/v1/connections/${encodeURIComponent(connectionId)}`, {
@@ -512,14 +759,20 @@ class ApiClient {
       return this.request<any[]>('/api/v1/attendees/saved');
     },
     saveExhibitor: async (exhibitorId: string): Promise<any> => {
-      return this.request<any>(`/api/v1/attendees/saved-exhibitors/${encodeURIComponent(exhibitorId)}`, {
-        method: 'POST',
-      });
+      return this.request<any>(
+        `/api/v1/attendees/saved-exhibitors/${encodeURIComponent(exhibitorId)}`,
+        {
+          method: 'POST',
+        }
+      );
     },
     unsaveExhibitor: async (exhibitorId: string): Promise<any> => {
-      return this.request<any>(`/api/v1/attendees/saved-exhibitors/${encodeURIComponent(exhibitorId)}`, {
-        method: 'DELETE',
-      });
+      return this.request<any>(
+        `/api/v1/attendees/saved-exhibitors/${encodeURIComponent(exhibitorId)}`,
+        {
+          method: 'DELETE',
+        }
+      );
     },
     getSavedExhibitors: async (): Promise<string[]> => {
       return this.request<string[]>('/api/v1/attendees/saved-exhibitors');
@@ -533,19 +786,30 @@ class ApiClient {
       return this.request<any>(`/api/v1/exhibitor/stats${query}`);
     },
     searchCandidates: async (query: string): Promise<any[]> => {
-      return this.request<any[]>(`/api/v1/exhibitor/attendees/search?query=${encodeURIComponent(query)}`);
+      return this.request<any[]>(
+        `/api/v1/exhibitor/attendees/search?query=${encodeURIComponent(query)}`
+      );
     },
     getLeads: async (status?: string): Promise<any[]> => {
       const query = status ? `?status=${encodeURIComponent(status)}` : '';
       return this.request<any[]>(`/api/v1/exhibitor/leads${query}`);
     },
-    captureLead: async (data: { attendeeId: string; status?: string; notes?: string; source?: string; interests?: string[] }): Promise<any> => {
+    captureLead: async (data: {
+      attendeeId: string;
+      status?: string;
+      notes?: string;
+      source?: string;
+      interests?: string[];
+    }): Promise<any> => {
       return this.request<any>('/api/v1/exhibitor/leads', {
         method: 'POST',
         body: JSON.stringify(data),
       });
     },
-    updateLead: async (leadId: string, data: { status: string; notes?: string }): Promise<any> => {
+    updateLead: async (
+      leadId: string,
+      data: { status: string; notes?: string }
+    ): Promise<any> => {
       return this.request<any>(`/api/v1/exhibitor/leads/${encodeURIComponent(leadId)}`, {
         method: 'PATCH',
         body: JSON.stringify(data),
@@ -561,15 +825,21 @@ class ApiClient {
       });
     },
     updateProduct: async (productId: string, data: any): Promise<any> => {
-      return this.request<any>(`/api/v1/exhibitor/products/${encodeURIComponent(productId)}`, {
-        method: 'PUT',
-        body: JSON.stringify(data),
-      });
+      return this.request<any>(
+        `/api/v1/exhibitor/products/${encodeURIComponent(productId)}`,
+        {
+          method: 'PUT',
+          body: JSON.stringify(data),
+        }
+      );
     },
     deleteProduct: async (productId: string): Promise<void> => {
-      return this.request<void>(`/api/v1/exhibitor/products/${encodeURIComponent(productId)}`, {
-        method: 'DELETE',
-      });
+      return this.request<void>(
+        `/api/v1/exhibitor/products/${encodeURIComponent(productId)}`,
+        {
+          method: 'DELETE',
+        }
+      );
     },
   };
 
@@ -585,9 +855,12 @@ class ApiClient {
       return this.request<any[]>(`/api/v1/exhibitors/${encodeURIComponent(id)}/products`);
     },
     enquireProduct: async (id: string): Promise<any> => {
-      return this.request<any>(`/api/v1/exhibitors/products/${encodeURIComponent(id)}/enquiry`, {
-        method: 'POST',
-      });
+      return this.request<any>(
+        `/api/v1/exhibitors/products/${encodeURIComponent(id)}/enquiry`,
+        {
+          method: 'POST',
+        }
+      );
     },
   };
 }

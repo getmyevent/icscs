@@ -51,8 +51,13 @@ export const DelegatePeople: React.FC = () => {
                 name: a.name,
                 designation: a.designation || '',
                 company: a.company || '',
-                role: (a.role as any) || 'delegate',
-                avatar: a.avatar || a.avatarUrl || '',
+                role: (
+                  String(a.role || '').toLowerCase().includes('speaker') ? 'speaker' :
+                  String(a.role || '').toLowerCase().includes('vip') ? 'vip' :
+                  String(a.role || '').toLowerCase().includes('organizer') ? 'organizer_staff' :
+                  'delegate'
+                ) as any,
+                avatar: (a.avatar && !String(a.avatar).startsWith('/images/')) ? a.avatar : (a.avatarUrl && !String(a.avatarUrl).startsWith('/images/')) ? a.avatarUrl : '',
                 bio: a.bio || '',
                 email: a.email || '',
                 mobile: a.mobile || '',
@@ -60,7 +65,15 @@ export const DelegatePeople: React.FC = () => {
                 interests: a.interests || [],
                 skills: a.skills || [],
                 relevanceScore: a.relevanceScore || 0,
-                privacy: a.privacy || { preset: 'Connections Only', shareEmail: true, sharePhone: false, shareLinkedIn: true, shareTwitter: false },
+                privacy: a.privacy
+                  ? {
+                      preset: String(a.privacy.preset || '').toLowerCase() === 'open' ? 'Open' : 'Connections Only',
+                      shareEmail: a.privacy.shareEmail ?? true,
+                      sharePhone: a.privacy.sharePhone ?? false,
+                      shareLinkedIn: a.privacy.shareLinkedIn ?? true,
+                      shareTwitter: a.privacy.shareTwitter ?? false,
+                    }
+                  : { preset: 'Connections Only', shareEmail: true, sharePhone: false, shareLinkedIn: true, shareTwitter: false },
                 checkedIn: Boolean(a.checkedIn),
                 registrationId: a.registrationId || `#${a.id.slice(-4)}`,
                 ticketType: a.ticketType || 'Delegate',

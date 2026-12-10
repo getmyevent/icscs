@@ -207,7 +207,7 @@ const buildSpeakerEntries = (
   prefix: 'PL' | 'IL' | 'FT',
   pool: Person[]
 ): SpeakerEntry[] => {
-  const regex = new RegExp(`^${prefix}-(\\d+):`);
+  const regex = new RegExp(`^${prefix}[-\\s](\\d+):`);
   const entries: SpeakerEntry[] = [];
 
   for (const s of sessions) {

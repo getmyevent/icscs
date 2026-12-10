@@ -31,6 +31,126 @@ import {
   INITIAL_INTERESTED_VISITORS
 } from './mockData';
 import { api } from './api';
+import { DEMO_POSTERS, PosterRecord } from './eventConfig';
+
+
+function resolveAvatar(backendAvatar?: string | null, fallbackAvatar?: string): string {
+  const trimmed = (backendAvatar || '').trim();
+  if (trimmed && !trimmed.startsWith('/images/')) {
+    return trimmed;
+  }
+  if (fallbackAvatar && !fallbackAvatar.startsWith('/images/')) {
+    return fallbackAvatar;
+  }
+  return trimmed || fallbackAvatar || '';
+}
+
+function mapBackendRole(rawRole?: string, rawCategory?: string): Person['role'] {
+  const candidate = (rawRole || rawCategory || '').toLowerCase();
+  if (candidate.includes('speaker')) return 'speaker';
+  if (candidate.includes('vip')) return 'vip';
+  if (candidate.includes('organizer')) return 'organizer_staff';
+  if (candidate.includes('exhibitor')) return 'exhibitor_staff';
+  if (candidate.includes('guest')) return 'guest';
+  return 'delegate';
+}
+
+function mapBackendPrivacy(rawPrivacy?: any, fallback?: PrivacyConsent): PrivacyConsent {
+  if (!rawPrivacy) {
+    return fallback || {
+      preset: 'Connections Only',
+      shareEmail: true,
+      sharePhone: true,
+      shareLinkedIn: true,
+      shareTwitter: false,
+    };
+  }
+  const isOpen = String(rawPrivacy.preset || '').toLowerCase() === 'open';
+  return {
+    preset: isOpen ? 'Open' : 'Connections Only',
+    shareEmail: rawPrivacy.shareEmail ?? true,
+    sharePhone: rawPrivacy.sharePhone ?? true,
+    shareLinkedIn: rawPrivacy.shareLinkedIn ?? true,
+    shareTwitter: rawPrivacy.shareTwitter ?? false,
+  };
+}
+
+function mergeBackendPerson(existing: Person | undefined, b: any): Person {
+  const sp = b.speakerProfile;
+  return {
+    id: b.id,
+    name: b.name || existing?.name || '',
+    designation: b.designation || existing?.designation || '',
+    company: b.company || existing?.company || '',
+    role: (b.role || b.category) ? mapBackendRole(b.role, b.category) : (existing?.role || 'delegate'),
+    bio: b.bio || existing?.bio || '',
+    interests: Array.isArray(b.interests) && b.interests.length > 0 ? b.interests : (existing?.interests || []),
+    skills: Array.isArray(b.skills) && b.skills.length > 0 ? b.skills : (existing?.skills || []),
+    email: b.email !== undefined ? (b.email ?? '') : (existing?.email || ''),
+    mobile: b.mobile !== undefined ? (b.mobile ?? '') : (existing?.mobile || ''),
+    avatar: resolveAvatar(b.avatar || b.avatarUrl, existing?.avatar),
+    linkedin: b.linkedin !== undefined ? (b.linkedin ?? '') : (existing?.linkedin || ''),
+    twitter: b.twitter !== undefined ? (b.twitter ?? '') : (existing?.twitter || ''),
+    relevanceScore: b.relevanceScore ?? existing?.relevanceScore,
+    boothNumber: b.boothNumber ?? existing?.boothNumber,
+    checkedIn: b.checkedIn ?? existing?.checkedIn ?? false,
+    checkInTime: b.checkInTime ?? existing?.checkInTime,
+    registrationId: b.registrationId || existing?.registrationId || `#${String(b.id).slice(-4)}`,
+    ticketType: b.ticketType || existing?.ticketType || 'Delegate',
+    privacy: mapBackendPrivacy(b.privacy, existing?.privacy),
+    talkTitle: b.talkTitle || sp?.talkTitle || existing?.talkTitle,
+    abstract: b.abstractText || sp?.abstractText || existing?.abstract,
+    department: sp?.department || existing?.department,
+    affiliation: sp?.affiliation || existing?.affiliation,
+    homepage: sp?.homepage || existing?.homepage,
+    bioSketchUrl: existing?.bioSketchUrl,
+    positionsHeld: sp?.positionsHeld?.length ? sp.positionsHeld : existing?.positionsHeld,
+    researchInterests: sp?.researchInterests?.length ? sp.researchInterests : existing?.researchInterests,
+    awardsHonours: sp?.awardsHonours?.length ? sp.awardsHonours : existing?.awardsHonours,
+    otherInfo: sp?.otherInfo || existing?.otherInfo,
+    accommodation: b.accommodation || existing?.accommodation,
+  };
+}
+
+function mergePeopleList(prev: Person[], backendPeople: any[]): Person[] {
+  if (!Array.isArray(backendPeople) || backendPeople.length === 0) {
+    return prev;
+  }
+  const bMap = new Map(backendPeople.map((p: any) => [p.id, p]));
+  const updated = prev.map((existing) => {
+    const b = bMap.get(existing.id);
+    return b ? mergeBackendPerson(existing, b) : existing;
+  });
+  const existingIds = new Set(prev.map((a) => a.id));
+  const brandNew = backendPeople
+    .filter((b: any) => !existingIds.has(b.id))
+    .map((b: any) => mergeBackendPerson(undefined, b));
+  return [...updated, ...brandNew];
+}
+
+function mergeSessionQuestions(
+  prev: Question[],
+  sessionId: string,
+  liveQuestions: any[],
+  currentUserId?: string
+): Question[] {
+  const others = prev.filter((q) => q.sessionId !== sessionId);
+  const mapped: Question[] = liveQuestions.map((q: any) => ({
+    id: q.id,
+    sessionId: q.sessionId || sessionId,
+    text: q.text,
+    authorName: q.authorName || 'Anonymous',
+    authorId: q.authorId || (q.isAnonymous ? 'usr-anon' : 'unknown'),
+    upvotes: q.upvotes || 0,
+    upvotedBy: q.hasUpvoted && currentUserId ? [currentUserId] : [],
+    createdAt: q.createdAt
+      ? new Date(q.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      : 'Just now',
+    status: (q.status as QuestionStatus) || 'Submitted',
+    isAnonymous: Boolean(q.isAnonymous),
+  }));
+  return [...others, ...mapped];
+}
 
 
 export const EMPTY_USER: Person = {
@@ -127,13 +247,14 @@ interface StoreContextType {
   setCurrentUser: React.Dispatch<React.SetStateAction<Person>>;
   updateCurrentUser: (data: Partial<Person>) => Promise<void>;
   updateAttendee: (id: string, data: Partial<Person>) => Promise<void>;
-  updateCurrentUserPrivacy: (newPrivacy: Partial<PrivacyConsent>) => void;
+  updateCurrentUserPrivacy: (newPrivacy: Partial<PrivacyConsent>) => void | Promise<void>;
   attendees: Person[];
   setAttendees: React.Dispatch<React.SetStateAction<Person[]>>;
   connections: Connection[];
   leads: Lead[];
   products: Product[];
   sessions: Session[];
+  posters: PosterRecord[];
   questions: Question[];
   poll: Poll;
   exhibitors: ExhibitorStats[];
@@ -269,6 +390,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [leads, setLeads] = useState<Lead[]>(process.env.NEXT_PUBLIC_DEMO_MODE === 'true' ? INITIAL_LEADS : []);
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [sessions, setSessions] = useState<Session[]>(INITIAL_SESSIONS);
+  const [posters, setPosters] = useState<PosterRecord[]>(DEMO_POSTERS);
   const [questions, setQuestions] = useState<Question[]>(INITIAL_QUESTIONS);
   const [poll, setPoll] = useState<Poll>(INITIAL_POLL);
   const [exhibitors, setExhibitors] = useState<ExhibitorStats[]>(INITIAL_EXHIBITORS);
@@ -417,7 +539,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Sync live metrics and exhibitors from backend when organizer console is active
   useEffect(() => {
-    if (role === 'organizer' && hasAccessConfirmed) {
+    if (role === 'organizer' && hasAccessConfirmed && api.getToken()) {
       api.organizer.getMetrics()
         .then((m) => {
           if (m && m.totalRegistered !== undefined) {
@@ -481,7 +603,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Sync live exhibitor stats when exhibitor portal is active
   useEffect(() => {
-    if (role === 'exhibitor' && hasAccessConfirmed) {
+    if (role === 'exhibitor' && hasAccessConfirmed && api.getToken()) {
       api.exhibitor.getStats()
         .then((stats) => {
           if (stats && stats.company) {
@@ -518,55 +640,68 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [role, hasAccessConfirmed]);
 
-  // Sync live exhibitors from public directory (authenticated, any role)
+  // Sync live event metadata from Spring Boot backend
   useEffect(() => {
-    if (hasAccessConfirmed) {
-      api.exhibitors.getAll()
-        .then((backendExhibitors) => {
-          if (backendExhibitors && Array.isArray(backendExhibitors) && backendExhibitors.length > 0) {
-            setExhibitors((prev) => {
-              const bMap = new Map(backendExhibitors.map((b: any) => [b.id, b]));
-              const updated = prev.map((e) => {
-                const b = bMap.get(e.id);
-                if (b) {
-                  return {
-                    ...e,
-                    company: b.company || e.company,
-                    booth: b.booth || e.booth,
-                    category: b.category || e.category,
-                    logo: b.logoUrl || e.logo,
-                  };
-                }
-                return e;
+    if (hasAccessConfirmed && api.getToken()) {
+      api.events.getById('ICSCS26')
+        .then((ev) => {
+          if (ev && ev.id) {
+            setEvent((prev) => ({
+              ...prev,
+              id: ev.id || prev.id,
+              name: ev.name || prev.name,
+              dates: ev.dates || prev.dates,
+              city: ev.city || prev.city,
+              venue: ev.venue || prev.venue,
+              status: (ev.status as EventMetadata['status']) || prev.status,
+            }));
+          }
+        })
+        .catch((err) => {
+          console.warn('Backend event metadata fetch skipped:', err);
+        });
+    }
+  }, [hasAccessConfirmed]);
+
+  // Sync live posters from Spring Boot backend
+  useEffect(() => {
+    if (hasAccessConfirmed && api.getToken()) {
+      api.posters.getAll()
+        .then((backendPosters) => {
+          if (Array.isArray(backendPosters) && backendPosters.length > 0) {
+            setPosters((prev) => {
+              const byCode = new Map<string, PosterRecord>();
+              prev.forEach((p) => byCode.set(p.posterId, p));
+              backendPosters.forEach((b: any) => {
+                const code = b.posterId || b.id;
+                const existing = byCode.get(code);
+                byCode.set(code, {
+                  id: b.id || existing?.id || code,
+                  posterId: code,
+                  title: b.title || existing?.title || '',
+                  presentingAuthor: b.presentingAuthor || existing?.presentingAuthor || '',
+                  authorAvatar: existing?.authorAvatar,
+                  coAuthors: Array.isArray(b.coAuthors) ? b.coAuthors : (existing?.coAuthors || []),
+                  institution: b.institution || existing?.institution || '',
+                  category: (b.category as any) || existing?.category || 'Green Chemistry',
+                  sessionInfo: b.sessionInfo || existing?.sessionInfo,
+                  pdfUrl: b.pdfUrl || existing?.pdfUrl,
+                  abstract: b.abstractText || b.abstract || existing?.abstract || '',
+                });
               });
-              const existingIds = new Set(prev.map((e) => e.id));
-              const brandNew: ExhibitorStats[] = backendExhibitors
-                .filter((b: any) => !existingIds.has(b.id))
-                .map((b: any) => ({
-                  id: b.id,
-                  company: b.company,
-                  booth: b.booth || 'TBA',
-                  category: b.category || 'Technology',
-                  logo: b.logoUrl || '',
-                  leads: 0,
-                  enquiries: 0,
-                  visits: 0,
-                  teamSize: 0,
-                  status: 'Active' as const,
-                }));
-              return [...updated, ...brandNew];
+              return Array.from(byCode.values());
             });
           }
         })
         .catch((err) => {
-          console.warn('Backend public exhibitors fetch skipped:', err);
+          console.warn('Backend posters fetch skipped:', err);
         });
     }
   }, [hasAccessConfirmed]);
 
   // Sync live sessions & bookmarks from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed) {
+    if (hasAccessConfirmed && api.getToken()) {
       api.sessions.getAll()
         .then((backendSessions) => {
           if (backendSessions && Array.isArray(backendSessions) && backendSessions.length > 0) {
@@ -599,7 +734,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Sync live saved people from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed && role === 'delegate') {
+    if (hasAccessConfirmed && role === 'delegate' && api.getToken()) {
       api.attendees.getSavedPeople()
         .then((backendSaved) => {
           if (backendSaved && Array.isArray(backendSaved)) {
@@ -613,28 +748,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [role, hasAccessConfirmed]);
 
-  // Sync live saved companies (exhibitors) from MySQL backend
-  useEffect(() => {
-    if (hasAccessConfirmed && role === 'delegate') {
-      api.attendees.getSavedExhibitors()
-        .then((backendSaved) => {
-          if (backendSaved && Array.isArray(backendSaved)) {
-            setSavedCompanyIds(backendSaved);
-          }
-        })
-        .catch((err) => {
-          console.warn('Backend saved exhibitors fetch skipped:', err);
-        });
-    }
-  }, [role, hasAccessConfirmed]);
-
   // Sync live connections from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed && role === 'delegate') {
+    if (hasAccessConfirmed && role === 'delegate' && api.getToken()) {
       api.attendees.getConnections()
         .then((backendConns) => {
           if (backendConns && Array.isArray(backendConns)) {
-            setConnections(backendConns);
+            setConnections(backendConns.map((c: any) => ({
+              id: c.id,
+              personId: c.personId || c.otherPerson?.id || '',
+              personName: c.personName || c.otherPerson?.name || '',
+              designation: c.designation || c.otherPerson?.designation || '',
+              company: c.company || c.otherPerson?.company || '',
+              avatar: resolveAvatar(c.avatar || c.otherPerson?.avatar),
+              status: String(c.status || 'pending').toLowerCase() === 'connected' ? 'connected' : 'pending',
+              type: c.type === 'received' ? 'received' : 'sent',
+              source: c.source === 'qr_scan' ? 'qr_scan' : c.source === 'recommended' ? 'recommended' : 'direct',
+              connectedAt: c.connectedAt ? new Date(c.connectedAt).toLocaleString() : 'Recently',
+            })));
           }
         })
         .catch((err) => {
@@ -645,26 +776,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Sync live current user profile from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed && role === 'delegate') {
+    if (hasAccessConfirmed && role === 'delegate' && api.getToken()) {
       api.attendees.getMyProfile()
         .then((profile) => {
-          if (profile && profile.name) {
-            setCurrentUser((prev) => ({
-              ...prev,
-              name: profile.name || prev.name,
-              designation: profile.designation || prev.designation,
-              company: profile.company || prev.company,
-              bio: profile.bio || prev.bio,
-              email: profile.email || prev.email,
-              mobile: profile.mobile || prev.mobile,
-              avatar: profile.avatar || prev.avatar,
-              linkedin: profile.linkedin || prev.linkedin,
-              twitter: profile.twitter || prev.twitter,
-              interests: (profile.interests && profile.interests.length > 0) ? profile.interests : prev.interests,
-              skills: (profile.skills && profile.skills.length > 0) ? profile.skills : prev.skills,
-              registrationId: profile.registrationId || prev.registrationId,
-              ticketType: profile.ticketType || prev.ticketType,
-            }));
+          if (profile && profile.id) {
+            setCurrentUser((prev) => mergeBackendPerson(prev, profile));
           }
         })
         .catch((err) => {
@@ -673,78 +789,34 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [role, hasAccessConfirmed]);
 
-  // Sync live attendees from MySQL backend
+  // Sync live attendees, speakers, and organizers directory from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed) {
-      api.attendees.getAll()
-        .then((backendAttendees) => {
-          if (backendAttendees && Array.isArray(backendAttendees) && backendAttendees.length > 0) {
-            setAttendees((prev) => {
-              const bMap = new Map(backendAttendees.map((a: any) => [a.id, a]));
-              const updated = prev.map((a) => {
-                const b = bMap.get(a.id);
-                if (b) {
-                  return {
-                    ...a,
-                    checkedIn: b.checkedIn ?? a.checkedIn,
-                    name: b.name || a.name,
-                    designation: b.designation || a.designation,
-                    company: b.company || a.company,
-                    bio: b.bio || a.bio,
-                    avatar: b.avatar || b.avatarUrl || a.avatar,
-                    linkedin: b.linkedin || a.linkedin,
-                    twitter: b.twitter || a.twitter,
-                    email: b.email || a.email,
-                    mobile: b.mobile || a.mobile,
-                    interests: (b.interests && b.interests.length > 0) ? b.interests : a.interests,
-                    skills: (b.skills && b.skills.length > 0) ? b.skills : a.skills,
-                    ticketType: b.ticketType || a.ticketType,
-                    registrationId: b.registrationId || a.registrationId,
-                  };
-                }
-                return a;
-              });
-              const existingIds = new Set(prev.map((a) => a.id));
-              const brandNew = backendAttendees
-                .filter((b: any) => !existingIds.has(b.id))
-                .map((b: any) => ({
-                  id: b.id,
-                  name: b.name,
-                  designation: b.designation || '',
-                  company: b.company || '',
-                  role: (b.category as any) || (b.role as any) || 'delegate',
-                  bio: b.bio || `Professional at ${b.company || 'the summit'} focusing on tech innovation.`,
-                  interests: (b.interests && b.interests.length > 0) ? b.interests : ['Semiconductors', 'Technology'],
-                  skills: (b.skills && b.skills.length > 0) ? b.skills : ['Engineering', 'Architecture'],
-                  email: b.email || '',
-                  mobile: b.mobile || '',
-                  avatar: b.avatar || b.avatarUrl || '',
-                  linkedin: b.linkedin || '',
-                  twitter: b.twitter || '',
-                  checkedIn: Boolean(b.checkedIn),
-                  registrationId: b.registrationId || `#${b.id.slice(-4)}`,
-                  ticketType: b.ticketType || 'Delegate',
-                  privacy: {
-                    preset: 'Connections Only' as const,
-                    shareEmail: true,
-                    sharePhone: true,
-                    shareLinkedIn: true,
-                    shareTwitter: false,
-                  },
-                }));
-              return [...updated, ...brandNew];
-            });
+    if (hasAccessConfirmed && api.getToken()) {
+      Promise.allSettled([
+        api.attendees.getAll(),
+        api.directory.getSpeakers(),
+        api.directory.getOrganizers(),
+      ])
+        .then((results) => {
+          const combined: any[] = [];
+          for (const res of results) {
+            if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+              combined.push(...res.value);
+            }
+          }
+          if (combined.length > 0) {
+            setAttendees((prev) => mergePeopleList(prev, combined));
           }
         })
         .catch((err) => {
-          console.warn('Backend attendees fetch skipped:', err);
+          console.warn('Backend directory sync skipped:', err);
         });
     }
   }, [role, hasAccessConfirmed]);
 
   // Sync live exhibitor leads from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed && role === 'exhibitor') {
+    if (hasAccessConfirmed && role === 'exhibitor' && api.getToken()) {
       api.exhibitor.getLeads()
         .then((backendLeads) => {
           if (backendLeads && Array.isArray(backendLeads)) {
@@ -777,7 +849,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Sync live exhibitor products from MySQL backend
   useEffect(() => {
-    if (hasAccessConfirmed && role === 'exhibitor') {
+    if (hasAccessConfirmed && role === 'exhibitor' && api.getToken()) {
       api.exhibitor.getProducts()
         .then((backendProducts) => {
           if (backendProducts && Array.isArray(backendProducts) && backendProducts.length > 0) {
@@ -841,40 +913,25 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [role, hasAccessConfirmed]);
 
-  // Sync live poll from MySQL backend
+  // Sync live questions immediately when a session is opened
   useEffect(() => {
-    if (hasAccessConfirmed) {
-      api.sessions.getPollById('poll-mpss26-01')
-        .then((p) => {
-          if (p && p.id && p.options) {
-            setPoll((prev) => ({
-              ...prev,
-              id: p.id,
-              sessionId: p.sessionId || prev.sessionId,
-              question: p.question || prev.question,
-              status: (p.status as any) || prev.status,
-              totalVotes: typeof p.totalVotes === 'number' ? p.totalVotes : prev.totalVotes,
-              voterIds: p.hasVoted && currentUser?.id ? [currentUser.id] : [],
-              hasVoted: Boolean(p.hasVoted),
-              votedOptionId: p.votedOptionId || null,
-              options: p.options.map((opt: any) => ({
-                id: opt.id,
-                text: opt.text,
-                votes: opt.votes,
-              })),
-            }));
-          }
-        })
-        .catch((err) => {
-          console.warn('Backend poll fetch skipped:', err);
-        });
-    }
-  }, [hasAccessConfirmed, currentUser?.id]);
+    if (!hasAccessConfirmed || !selectedSessionId || !api.getToken()) return;
 
-  // Phase 4: Lightweight polling for live data (sessions status, poll results, questions of active session)
+    api.sessions.getQuestions(selectedSessionId)
+      .then((liveQuestions) => {
+        if (Array.isArray(liveQuestions)) {
+          setQuestions((prev) => mergeSessionQuestions(prev, selectedSessionId, liveQuestions, currentUser?.id));
+        }
+      })
+      .catch((err) => {
+        console.warn('Backend session questions fetch skipped:', err);
+      });
+  }, [hasAccessConfirmed, selectedSessionId, currentUser?.id]);
+
+  // Phase 4: Lightweight polling for live data (sessions status and active session questions)
   // Polls every 20–30s with random jitter, only while document is visible, stops on 401
   useEffect(() => {
-    if (!hasAccessConfirmed) return;
+    if (!hasAccessConfirmed || !api.getToken()) return;
 
     let timeoutId: NodeJS.Timeout;
     let isCancelled = false;
@@ -905,44 +962,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           });
         }
 
-        // 2. Sync live poll results
-        const livePoll = await api.sessions.getPollById('poll-mpss26-01');
-        if (!isCancelled && livePoll && livePoll.id && livePoll.options) {
-          setPoll((prev) => ({
-            ...prev,
-            status: (livePoll.status as any) || prev.status,
-            totalVotes: typeof livePoll.totalVotes === 'number' ? livePoll.totalVotes : prev.totalVotes,
-            hasVoted: Boolean(livePoll.hasVoted),
-            votedOptionId: livePoll.votedOptionId || null,
-            voterIds: livePoll.hasVoted && currentUser?.id ? [currentUser.id] : [],
-            options: livePoll.options.map((opt: any) => ({
-              id: opt.id,
-              text: opt.text,
-              votes: opt.votes,
-            })),
-          }));
-        }
-
-        // 3. Sync live questions for active session
-        const targetSessionId = selectedSessionId || 'mpss26-d1-02';
-        const liveQuestions = await api.sessions.getQuestions(targetSessionId);
-        if (!isCancelled && Array.isArray(liveQuestions)) {
-          setQuestions((prev) => {
-            const others = prev.filter((q) => q.sessionId !== targetSessionId);
-            const mapped: Question[] = liveQuestions.map((q: any) => ({
-              id: q.id,
-              sessionId: q.sessionId || targetSessionId,
-              text: q.text,
-              authorName: q.authorName || 'Anonymous',
-              authorId: q.authorId || (q.isAnonymous ? 'usr-anon' : 'unknown'),
-              upvotes: q.upvotes || 0,
-              upvotedBy: q.hasUpvoted && currentUser?.id ? [currentUser.id] : [],
-              createdAt: q.createdAt || 'Just now',
-              status: (q.status as QuestionStatus) || 'Submitted',
-              isAnonymous: Boolean(q.isAnonymous),
-            }));
-            return [...others, ...mapped];
-          });
+        // 2. Sync live questions when a session is actively selected
+        if (selectedSessionId) {
+          const liveQuestions = await api.sessions.getQuestions(selectedSessionId);
+          if (!isCancelled && Array.isArray(liveQuestions)) {
+            setQuestions((prev) => mergeSessionQuestions(prev, selectedSessionId, liveQuestions, currentUser?.id));
+          }
         }
       } catch (err: any) {
         if (err?.status === 401) {
@@ -1032,6 +1057,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Update current user profile with MySQL backend synchronization
   const updateCurrentUser = useCallback(async (data: Partial<Person>) => {
+    const mergedUser = { ...currentUser, ...data };
     // 1. Optimistically update local React state
     setCurrentUser((prev) => {
       const updatedUser = { ...prev, ...data };
@@ -1039,36 +1065,46 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return updatedUser;
     });
 
+    if (!api.getToken()) {
+      showToast('Profile updated locally ✓', 'success');
+      return;
+    }
+
     // 2. Persist to MySQL database via Spring Boot API
     try {
-      const res = await api.attendees.updateMyProfile(data);
-      if (res && res.name) {
+      const payload: Record<string, any> = {
+        name: (mergedUser.name || 'Delegate').trim(),
+        designation: mergedUser.designation || '',
+        company: mergedUser.company || '',
+        bio: mergedUser.bio || '',
+        linkedin: mergedUser.linkedin || '',
+        twitter: mergedUser.twitter || '',
+        avatar: mergedUser.avatar || '',
+        interests: mergedUser.interests || [],
+        skills: mergedUser.skills || [],
+      };
+      if (mergedUser.email && mergedUser.email.trim()) {
+        payload.email = mergedUser.email.trim();
+      }
+
+      const res = await api.attendees.updateMyProfile(payload);
+      if (res && res.id) {
         setCurrentUser((prev) => {
-          const fresh: Person = {
-            ...prev,
-            ...data,
-            name: res.name || prev.name,
-            designation: res.designation || prev.designation,
-            company: res.company || prev.company,
-            bio: res.bio || prev.bio,
-            email: res.email || prev.email,
-            mobile: res.mobile || prev.mobile,
-            avatar: res.avatar || prev.avatar,
-            linkedin: res.linkedin || prev.linkedin,
-            twitter: res.twitter || prev.twitter,
-            interests: (res.interests && res.interests.length > 0) ? res.interests : prev.interests,
-            skills: (res.skills && res.skills.length > 0) ? res.skills : prev.skills,
-          };
+          const fresh = mergeBackendPerson(prev, res);
           setAttendees((att) => att.map((a) => (a.id === prev.id ? fresh : a)));
           return fresh;
         });
       }
-      showToast('Profile saved & synced to MySQL ✓', 'success');
+      showToast('Profile saved & synced ✓', 'success');
     } catch (err: any) {
       console.warn('Backend updateMyProfile failed:', err);
+      if (typeof err?.status === 'number' && err.status >= 400 && err.status < 500) {
+        showToast(err.message || 'Failed to save profile', 'error');
+        throw err;
+      }
       showToast('Profile updated locally (offline mode)', 'info');
     }
-  }, [showToast]);
+  }, [currentUser, showToast]);
 
   // Update specific attendee info (used by organizer console)
   const updateAttendee = useCallback(async (id: string, data: Partial<Person>) => {
@@ -1114,10 +1150,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [role, currentUser.id, showToast]);
 
-  const updateCurrentUserPrivacy = useCallback((newPrivacy: Partial<PrivacyConsent>) => {
+  const updateCurrentUserPrivacy = useCallback(async (newPrivacy: Partial<PrivacyConsent>) => {
+    const previousPrivacy = currentUser.privacy;
+    const updatedPrivacy: PrivacyConsent = { ...currentUser.privacy, ...newPrivacy };
+
     setCurrentUser((prev) => {
-      const updatedPrivacy = { ...prev.privacy, ...newPrivacy };
-      // Also update in attendees list
       setAttendees((att) =>
         att.map((a) => (a.id === prev.id ? { ...a, privacy: updatedPrivacy } : a))
       );
@@ -1126,8 +1163,36 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         privacy: updatedPrivacy,
       };
     });
-    showToast('Privacy preferences updated ✓', 'success');
-  }, [showToast]);
+
+    if (!api.getToken()) {
+      showToast('Privacy preferences updated ✓', 'success');
+      return;
+    }
+
+    try {
+      const apiPreset = updatedPrivacy.preset === 'Open' ? 'OPEN' : 'CONNECTIONS_ONLY';
+      await api.attendees.updatePrivacy({
+        preset: apiPreset,
+        shareEmail: Boolean(updatedPrivacy.shareEmail),
+        sharePhone: Boolean(updatedPrivacy.sharePhone),
+        shareLinkedIn: Boolean(updatedPrivacy.shareLinkedIn),
+        shareTwitter: Boolean(updatedPrivacy.shareTwitter),
+      });
+      showToast('Privacy preferences updated ✓', 'success');
+    } catch (err: any) {
+      console.warn('Backend updatePrivacy failed:', err);
+      setCurrentUser((prev) => {
+        setAttendees((att) =>
+          att.map((a) => (a.id === prev.id ? { ...a, privacy: previousPrivacy } : a))
+        );
+        return {
+          ...prev,
+          privacy: previousPrivacy,
+        };
+      });
+      showToast(err?.message || 'Failed to update privacy settings', 'error');
+    }
+  }, [currentUser.privacy, showToast]);
 
   // Record a QR scan
   const recordScan = useCallback(() => {
@@ -1176,10 +1241,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     showToast(`Sent connection request to ${targetPerson.name} ✓`, 'success');
 
-    api.attendees.requestConnection(personId)
+    api.attendees.requestConnection(personId, undefined, source)
       .then((res) => {
         if (res && res.id) {
-          setConnections((prev) => prev.map((c) => c.id === tempConnId ? { ...c, id: res.id, status: res.status || c.status } : c));
+          setConnections((prev) =>
+            prev.map((c) =>
+              c.id === tempConnId
+                ? {
+                    ...c,
+                    id: res.id,
+                    status: String(res.status || c.status).toLowerCase() === 'connected' ? 'connected' : 'pending',
+                  }
+                : c
+            )
+          );
         }
       })
       .catch((err) => {
@@ -1981,6 +2056,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     leads,
     products,
     sessions,
+    posters,
     questions,
     poll,
     exhibitors,
@@ -2053,6 +2129,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     leads,
     products,
     sessions,
+    posters,
     questions,
     poll,
     exhibitors,

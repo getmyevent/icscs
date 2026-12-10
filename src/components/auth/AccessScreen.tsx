@@ -157,8 +157,8 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
               setCurrentUser({
                 id: profile.id,
                 name: profile.name || res.user.name,
-                avatar: profile.avatar || '',
-                designation: profile.designation || '',
+                avatar: profile.avatar || res.user.avatar || '',
+                designation: profile.designation || res.user.designation || '',
                 company: profile.company || res.user.company || '',
                 role: (profile.role as any) || (detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate'),
                 bio: profile.bio || '',
@@ -170,14 +170,14 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                 twitter: profile.twitter || '',
                 relevanceScore: profile.relevanceScore,
                 checkedIn: profile.checkedIn ?? false,
-                registrationId: profile.registrationId || res.user.id || '',
+                registrationId: profile.registrationId || res.user.registrationId || res.user.id || '',
                 ticketType: profile.ticketType || 'Standard',
                 privacy: profile.privacy ? {
                   shareEmail: profile.privacy.shareEmail ?? true,
                   sharePhone: profile.privacy.sharePhone ?? true,
                   shareLinkedIn: profile.privacy.shareLinkedIn ?? true,
                   shareTwitter: profile.privacy.shareTwitter ?? false,
-                  preset: profile.privacy.preset === 'OPEN' ? 'Open' : 'Connections Only',
+                  preset: String(profile.privacy.preset || '').toLowerCase() === 'open' ? 'Open' : 'Connections Only',
                 } : {
                   shareEmail: true,
                   sharePhone: true,
@@ -185,13 +185,14 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                   shareTwitter: false,
                   preset: 'Connections Only',
                 },
+                ...(profile.accommodation ? { accommodation: profile.accommodation } : {}),
               });
             } else {
               setCurrentUser({
                 id: res.user.id,
                 name: res.user.name,
-                avatar: '',
-                designation: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor' : 'Delegate',
+                avatar: res.user.avatar || '',
+                designation: res.user.designation || (detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor' : 'Delegate'),
                 company: res.user.company || 'GetMyEvent',
                 role: detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate',
                 bio: '',
@@ -200,7 +201,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
                 email: res.user.email || rawEmail || '',
                 mobile: res.user.mobile || num,
                 checkedIn: true,
-                registrationId: res.user.id,
+                registrationId: res.user.registrationId || res.user.id,
                 ticketType: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor Pass' : 'Standard',
                 privacy: {
                   shareEmail: true,
@@ -216,8 +217,8 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
             setCurrentUser({
               id: res.user.id,
               name: res.user.name,
-              avatar: '',
-              designation: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor' : 'Delegate',
+              avatar: res.user.avatar || '',
+              designation: res.user.designation || (detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor' : 'Delegate'),
               company: res.user.company || 'GetMyEvent',
               role: detectedRole === 'organizer' ? 'organizer_staff' : detectedRole === 'exhibitor' ? 'exhibitor_staff' : 'delegate',
               bio: '',
@@ -226,7 +227,7 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
               email: res.user.email || rawEmail || '',
               mobile: res.user.mobile || num,
               checkedIn: true,
-              registrationId: res.user.id,
+              registrationId: res.user.registrationId || res.user.id,
               ticketType: detectedRole === 'organizer' ? 'Organizer' : detectedRole === 'exhibitor' ? 'Exhibitor Pass' : 'Standard',
               privacy: {
                 shareEmail: true,
@@ -246,10 +247,19 @@ export const AccessScreen: React.FC<AccessScreenProps> = ({ onSuccess }) => {
           return;
         }
       } catch (err: any) {
-        // If backend explicitly rejected with registration error or rate limit
-        if (err.message && (err.message.includes('No registration found') || err.message.includes('not registered') || err.message.includes('Rate limit') || err.message.includes('400'))) {
+        const isClientRejection = typeof err?.status === 'number' && err.status >= 400 && err.status < 500;
+        if (
+          isClientRejection ||
+          (err?.message && (
+            err.message.includes('No registration found') ||
+            err.message.includes('not registered') ||
+            err.message.includes('Rate limit') ||
+            err.message.includes('Delegate access only') ||
+            err.message.includes('400')
+          ))
+        ) {
           setStatus('error');
-          setErrorMessage(err.message);
+          setErrorMessage(err.message || 'Verification failed. Please check your registered mobile number.');
           return;
         }
         console.warn('Backend unavailable, using fallback:', err);

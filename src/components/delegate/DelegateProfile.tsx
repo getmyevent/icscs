@@ -122,8 +122,14 @@ export const DelegateProfile: React.FC<DelegateProfileProps> = () => {
             </div>
             <div className="flex items-center gap-1.5">
               <span className="font-medium text-[#181818] text-[14px] tracking-tight">Accommodation Details</span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
-                Pending
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                currentUser.accommodation?.allotmentStatus === 'ALLOTTED' || currentUser.accommodation?.allotmentStatus === 'CONFIRMED'
+                  ? 'bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]'
+                  : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
+              }`}>
+                {currentUser.accommodation?.allotmentStatus === 'ALLOTTED' || currentUser.accommodation?.allotmentStatus === 'CONFIRMED'
+                  ? currentUser.accommodation.allotmentStatus
+                  : 'Pending'}
               </span>
             </div>
           </div>
