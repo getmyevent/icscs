@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { Building, Calendar, ChevronRight, HelpCircle, LogOut, Pencil, Star } from 'lucide-react';
+import { Calendar, ChevronRight, HelpCircle, LogOut, Pencil, Star } from 'lucide-react';
 
 import { useStore } from '../../lib/store';
 import { calculateProfileCompletion } from '../../lib/mockData';
@@ -107,35 +107,8 @@ export const DelegateProfile: React.FC<DelegateProfileProps> = () => {
         </div>
       </div>
 
-      {/* Navigation Boxes: Accommodation Details, Saved People, Saved Exhibitors, My Schedule, Help & Support */}
+      {/* Navigation Boxes: Saved People, My Schedule, Help & Support */}
       <div className="space-y-2">
-        {/* Accommodation Details */}
-        <button
-          onClick={() => {
-            router.push('/delegate/profile/accommodation');
-          }}
-          className="w-full bg-white py-3 px-3.5 rounded-[14px] border border-[#DEDCD7] shadow-xs hover:border-[#181818] transition-all text-left flex items-center justify-between active:scale-[0.99] group cursor-pointer"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#F0FDF4] border border-[#DCFCE7] flex items-center justify-center text-[#16A34A] group-hover:bg-[#16A34A] group-hover:text-white transition-colors flex-shrink-0">
-              <Building className="w-4.5 h-4.5" />
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-medium text-[#181818] text-[14px] tracking-tight">Accommodation Details</span>
-              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
-                currentUser.accommodation?.allotmentStatus === 'ALLOTTED' || currentUser.accommodation?.allotmentStatus === 'CONFIRMED'
-                  ? 'bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]'
-                  : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
-              }`}>
-                {currentUser.accommodation?.allotmentStatus === 'ALLOTTED' || currentUser.accommodation?.allotmentStatus === 'CONFIRMED'
-                  ? currentUser.accommodation.allotmentStatus
-                  : 'Pending'}
-              </span>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#181818] group-hover:translate-x-0.5 transition-all" />
-        </button>
-
         {/* Saved People */}
         <button
           onClick={() => {
