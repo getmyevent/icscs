@@ -6510,7 +6510,6 @@ export const RECOMMENDED_PEOPLE_IDS: string[] = [
   'speaker-elisabeth-jacobsen',
   'speaker-patrick-nurnberger',
   'spk-dr-sambit-patra',
-  'spk-vinod-k-singh',
   'oc-debayan-sarkar',
   'oc-alakesh-bisai',
   'oc-suhas-joshi',

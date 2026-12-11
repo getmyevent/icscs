@@ -79,14 +79,6 @@ const DIGNITARY_SPECS: ProfileSpec[] = [
     fallbackTicketType: 'Special Speaker',
   },
   {
-    id: 'spk-vinod-k-singh',
-    code: 'Dignitary',
-    sessionTitle: 'Remarks by Distinguished Dignitaries',
-    fallbackName: 'Vinod K. Singh',
-    fallbackCompany: 'IIT Kanpur & President, NASI',
-    fallbackTicketType: 'Distinguished Dignitary',
-  },
-  {
     id: 'spk-ashok-k-ganguli',
     code: 'Dignitary',
     sessionTitle: 'Remarks by Distinguished Dignitaries',

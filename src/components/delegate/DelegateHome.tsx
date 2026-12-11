@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../../lib/store';
 import { EVENT_CONFIG } from '../../lib/eventConfig';
+import { Session } from '../../types';
 import {
   Calendar,
   MapPin,
@@ -23,8 +24,50 @@ import {
   Atom,
   Globe,
   ExternalLink,
+  Radio,
   X,
 } from 'lucide-react';
+
+const CONFERENCE_DAY_DATES: Record<number, string> = {
+  1: '2026-12-12',
+  2: '2026-12-13',
+  3: '2026-12-14',
+  4: '2026-12-15',
+};
+
+const isBreakSession = (session: Session): boolean =>
+  session.track === 'Break' ||
+  /^(tea\s*\/\s*coffee\s*break|tea break|high tea|lunch|dinner|mixer & dinner|banquet dinner|registration|departure)/i.test(
+    session.title
+  );
+
+const getConferenceSessionWindow = (
+  day: number,
+  timeRange: string
+): { startMs: number; endMs: number } | null => {
+  const dateStr = CONFERENCE_DAY_DATES[day];
+  if (!dateStr || !timeRange) return null;
+
+  const matches = Array.from(timeRange.matchAll(/(\d{1,2}):(\d{2})/g));
+  if (matches.length === 0) return null;
+
+  const toIstMs = (hourStr: string, minStr: string) =>
+    Date.parse(`${dateStr}T${hourStr.padStart(2, '0')}:${minStr.padStart(2, '0')}:00+05:30`);
+
+  const startMs = toIstMs(matches[0][1], matches[0][2]);
+  if (Number.isNaN(startMs)) return null;
+
+  const endMs =
+    matches.length >= 2
+      ? toIstMs(matches[1][1], matches[1][2])
+      : startMs + 30 * 60 * 1000;
+
+  if (Number.isNaN(endMs) || endMs <= startMs) {
+    return { startMs, endMs: startMs + 30 * 60 * 1000 };
+  }
+
+  return { startMs, endMs };
+};
 
 // SC-IV 2026 Official Supporting Organizations
 export interface SupporterItem {
@@ -84,16 +127,107 @@ export const DelegateHome: React.FC = () => {
     showToast,
   } = useStore();
 
-  // Find the first non-break session as "Up next" – or show an empty state
-  const featuredSession = useMemo(() => {
-    const isBreak = (title: string) =>
-      /registration|high tea|lunch|tea break|break|dining/i.test(title);
-    return sessions.find((s) => !isBreak(s.title)) || null;
-  }, [sessions]);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
-  const isFeaturedBookmarked = featuredSession
-    ? sessions.some((s) => s.id === featuredSession.id && s.isBookmarked)
-    : false;
+  useEffect(() => {
+    const clock = setInterval(() => {
+      setNowMs(Date.now());
+    }, 30_000);
+    return () => clearInterval(clock);
+  }, []);
+
+  // Show currently live sessions (IST conference clock or manual live status), else fall back to Up next
+  const { isLiveMode, highlightSessions } = useMemo(() => {
+    const nonBreak = sessions.filter((s) => !isBreakSession(s));
+    const withWindow = nonBreak.map((session) => ({
+      session,
+      window: getConferenceSessionWindow(session.day, session.timeRange),
+    }));
+
+    const live = withWindow
+      .filter(
+        ({ session, window }) =>
+          session.status === 'live' ||
+          (window !== null &&
+            nowMs >= window.startMs &&
+            nowMs < window.endMs &&
+            session.status !== 'completed')
+      )
+      .sort((a, b) => {
+        const startDiff = (a.window?.startMs ?? 0) - (b.window?.startMs ?? 0);
+        return startDiff !== 0 ? startDiff : (a.session.room || '').localeCompare(b.session.room || '');
+      });
+
+    if (live.length > 0) {
+      return {
+        isLiveMode: true,
+        highlightSessions: live.map(({ session }) => session),
+      };
+    }
+
+    const upcoming = withWindow
+      .filter(
+        ({ session, window }) =>
+          session.status !== 'completed' && window !== null && window.startMs > nowMs
+      )
+      .sort((a, b) => {
+        const startDiff = a.window!.startMs - b.window!.startMs;
+        return startDiff !== 0 ? startDiff : (a.session.room || '').localeCompare(b.session.room || '');
+      });
+
+    if (upcoming.length > 0) {
+      const nextStart = upcoming[0].window!.startMs;
+      return {
+        isLiveMode: false,
+        highlightSessions: upcoming
+          .filter(({ window }) => window!.startMs === nextStart)
+          .map(({ session }) => session),
+      };
+    }
+
+    return {
+      isLiveMode: false,
+      highlightSessions: nonBreak.slice(0, 1),
+    };
+  }, [sessions, nowMs]);
+
+  const [activeSessionSlide, setActiveSessionSlide] = useState(0);
+  const sessionScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToSessionSlide = useCallback((index: number) => {
+    const container = sessionScrollRef.current;
+    setActiveSessionSlide(index);
+    if (container && container.clientWidth > 0) {
+      container.scrollTo({
+        left: index * container.clientWidth,
+        behavior: 'smooth',
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeSessionSlide >= highlightSessions.length) {
+      scrollToSessionSlide(0);
+    }
+  }, [highlightSessions.length, activeSessionSlide, scrollToSessionSlide]);
+
+  useEffect(() => {
+    if (highlightSessions.length <= 1) return;
+    const timer = setInterval(() => {
+      const nextIndex = (activeSessionSlide + 1) % highlightSessions.length;
+      scrollToSessionSlide(nextIndex);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [highlightSessions.length, activeSessionSlide, scrollToSessionSlide]);
+
+  const handleSessionScroll = () => {
+    const container = sessionScrollRef.current;
+    if (!container || container.clientWidth <= 0) return;
+    const index = Math.round(container.scrollLeft / container.clientWidth);
+    if (index !== activeSessionSlide && index >= 0 && index < highlightSessions.length) {
+      setActiveSessionSlide(index);
+    }
+  };
 
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = 3;
@@ -309,10 +443,17 @@ export const DelegateHome: React.FC = () => {
         </div>
       </div>
 
-      {/* Up Next Section */}
+      {/* Live / Up Next Section */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between px-0.5">
-          <h3 className="text-[16px] font-bold text-[#111827] tracking-tight">Up next</h3>
+          {isLiveMode ? (
+            <h3 className="text-[16px] font-bold text-[#111827] tracking-tight flex items-center gap-1.5">
+              <Radio className="w-[18px] h-[18px] text-[#111827] stroke-[2.2]" />
+              <span>Live</span>
+            </h3>
+          ) : (
+            <h3 className="text-[16px] font-bold text-[#111827] tracking-tight">Up next</h3>
+          )}
           <button
             onClick={() => router.push('/delegate/agenda/allsessions')}
             className="text-[12px] font-semibold text-[#DC2626] flex items-center gap-0.5 hover:underline"
@@ -322,53 +463,81 @@ export const DelegateHome: React.FC = () => {
           </button>
         </div>
 
-        {featuredSession ? (
-          <div
-            onClick={() => router.push(`/delegate/agenda/sessions/${featuredSession.id}`)}
-            className="bg-white rounded-[16px] p-3.5 border border-[#E5E7EB] shadow-xs cursor-pointer hover:border-gray-300 transition-all"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[12.5px] font-bold text-[#111827]">
-                {featuredSession.timeRange === 'Programme will be updated'
-                  ? 'Time TBC'
-                  : featuredSession.timeRange}
-              </span>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleBookmarkSession(featuredSession.id);
-                }}
-                className="text-[#111827] p-0.5 hover:scale-110 transition-transform"
-                aria-label="Bookmark session"
-              >
-                {isFeaturedBookmarked ? (
-                  <BookmarkCheck className="w-4.5 h-4.5 text-[#DC2626] fill-[#DC2626]" />
-                ) : (
-                  <Bookmark className="w-4.5 h-4.5 text-[#111827]" />
-                )}
-              </button>
-            </div>
-
-            <div className="mt-1">
-              <h4 className="text-[14.5px] font-bold text-[#111827] tracking-tight leading-snug">
-                {featuredSession.title}
-              </h4>
-              <div className="flex items-center gap-1.5 text-[11.5px] text-[#6B7280] mt-1">
-                <MapPin className="w-3.5 h-3.5 text-[#9CA3AF]" />
-                <span>{featuredSession.room}</span>
-              </div>
-            </div>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                router.push(`/delegate/agenda/sessions/${featuredSession.id}`);
-              }}
-              className="w-full mt-2.5 py-2 bg-[#FAF7F2] hover:bg-[#F2ECE3] text-[#111827] rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 border border-[#EBE7DF] transition-colors"
+        {highlightSessions.length > 0 ? (
+          <div>
+            <div
+              ref={sessionScrollRef}
+              onScroll={handleSessionScroll}
+              className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar rounded-[16px]"
             >
-              <span>View details</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+              {highlightSessions.map((session) => (
+                <div key={session.id} className="w-full flex-shrink-0 snap-center snap-always flex">
+                  <div
+                    onClick={() => router.push(`/delegate/agenda/sessions/${session.id}`)}
+                    className="w-full bg-white rounded-[16px] p-3.5 border border-[#E5E7EB] shadow-xs cursor-pointer hover:border-gray-300 transition-all flex flex-col justify-between"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[12.5px] font-bold text-[#111827]">
+                        {session.timeRange === 'Programme will be updated'
+                          ? 'Time TBC'
+                          : session.timeRange}
+                      </span>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleBookmarkSession(session.id);
+                        }}
+                        className="text-[#111827] p-0.5 hover:scale-110 transition-transform"
+                        aria-label="Bookmark session"
+                      >
+                        {session.isBookmarked ? (
+                          <BookmarkCheck className="w-4.5 h-4.5 text-[#DC2626] fill-[#DC2626]" />
+                        ) : (
+                          <Bookmark className="w-4.5 h-4.5 text-[#111827]" />
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="mt-1">
+                      <h4 className="text-[14.5px] font-bold text-[#111827] tracking-tight leading-snug">
+                        {session.title}
+                      </h4>
+                      <div className="flex items-center gap-1.5 text-[11.5px] text-[#6B7280] mt-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+                        <span className="truncate">{session.room}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        router.push(`/delegate/agenda/sessions/${session.id}`);
+                      }}
+                      className="w-full mt-2.5 py-2 bg-[#FAF7F2] hover:bg-[#F2ECE3] text-[#111827] rounded-xl text-[12px] font-bold flex items-center justify-center gap-1 border border-[#EBE7DF] transition-colors"
+                    >
+                      <span>View details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {highlightSessions.length > 1 && (
+              <div className="flex items-center justify-center gap-1.5 pt-2">
+                {highlightSessions.map((session, idx) => (
+                  <button
+                    key={session.id}
+                    type="button"
+                    onClick={() => scrollToSessionSlide(idx)}
+                    aria-label={`View session ${idx + 1} of ${highlightSessions.length}`}
+                    className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${
+                      activeSessionSlide === idx ? 'bg-[#111827] scale-110' : 'bg-[#D1D5DB]'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div className="bg-white rounded-[16px] p-4 border border-[#E5E7EB] shadow-xs text-center">
