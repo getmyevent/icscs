@@ -409,17 +409,17 @@ class ApiClient {
 
   // Auth Endpoints
   public auth = {
-    login: async (eventId: string, mobile: string, email: string): Promise<AuthResponse> => {
+    login: async (eventId: string, email: string): Promise<AuthResponse> => {
       const normalizedEmail = email.trim().toLowerCase();
       const res = await this.request<AuthResponse>('/api/v1/auth/access', {
         method: 'POST',
-        body: JSON.stringify({ eventId, mobile, email: normalizedEmail }),
+        body: JSON.stringify({ eventId, email: normalizedEmail }),
       });
       if (res && res.token) {
         const registeredEmail = (res.user?.email || '').trim().toLowerCase();
         if (!registeredEmail || registeredEmail !== normalizedEmail) {
           const err: ApiErrorWithStatus = new Error(
-            'Mobile number and email ID do not match our registration records.'
+            'Email ID does not match our registration records.'
           );
           err.status = 401;
           throw err;
