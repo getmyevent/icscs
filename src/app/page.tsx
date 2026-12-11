@@ -1,49 +1,48 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../lib/store';
-import { DemoBar } from '../components/shell/DemoBar';
-import { AddToHomeScreenBanner } from '../components/shell/AddToHomeScreenBanner';
 import { PhoneFrame } from '../components/shell/PhoneFrame';
 import { AccessScreen } from '../components/auth/AccessScreen';
-
-// Delegate views
-import { DelegateHome } from '../components/delegate/DelegateHome';
-import { DelegatePeople } from '../components/delegate/DelegatePeople';
-import { DelegateFocus } from '../components/delegate/DelegateFocus';
-import { DelegateSchedule } from '../components/delegate/DelegateSchedule';
-import { DelegateProfile } from '../components/delegate/DelegateProfile';
-import { DelegateEditProfile } from '../components/delegate/DelegateEditProfile';
-import { DelegateBottomNav } from '../components/delegate/DelegateBottomNav';
-import { DelegateCompanies } from '../components/delegate/DelegateCompanies';
-import { DelegateCompanyDetail } from '../components/delegate/DelegateCompanyDetail';
-import { DelegateAIRecommendations } from '../components/delegate/DelegateAIRecommendations';
-import { DelegateSpeakers } from '../components/delegate/DelegateSpeakers';
-import { DelegatePolls } from '../components/delegate/DelegatePolls';
-import { DelegateMap } from '../components/delegate/DelegateMap';
-import { DelegateSponsors } from "../components/delegate/DelegateSponsors";
-import { DelegateOrganizers } from '../components/delegate/DelegateOrganizers';
-import { DelegateSupport } from '../components/delegate/DelegateSupport';
-import { DelegatePosters } from '../components/delegate/DelegatePosters';
-import { DelegateQRPass } from '../components/delegate/DelegateQRPass';
-
-// Exhibitor views
-import { ExhibitorHome } from '../components/exhibitor/ExhibitorHome';
-import { ExhibitorLeads } from '../components/exhibitor/ExhibitorLeads';
-import { ExhibitorScan } from '../components/exhibitor/ExhibitorScan';
-import { ExhibitorProducts } from '../components/exhibitor/ExhibitorProducts';
-import { ExhibitorMore } from '../components/exhibitor/ExhibitorMore';
-import { ExhibitorBottomNav } from '../components/exhibitor/ExhibitorBottomNav';
-
-// Organizer console
-import { OrganizerConsole } from '../components/organizer/OrganizerConsole';
-
-// Modals
-import { ContactPrivacyModal } from '../components/modals/ContactPrivacyModal';
-import { PersonDetailModal } from '../components/modals/PersonDetailModal';
-import { MyQRCodeModal } from '../components/modals/MyQRCodeModal';
 import { CheckCircle2, Info, AlertCircle } from 'lucide-react';
+
+// Delegate views (lazy-loaded per active tab)
+const DelegateHome = dynamic(() => import('../components/delegate/DelegateHome').then((m) => m.DelegateHome));
+const DelegatePeople = dynamic(() => import('../components/delegate/DelegatePeople').then((m) => m.DelegatePeople));
+const DelegateFocus = dynamic(() => import('../components/delegate/DelegateFocus').then((m) => m.DelegateFocus));
+const DelegateSchedule = dynamic(() => import('../components/delegate/DelegateSchedule').then((m) => m.DelegateSchedule));
+const DelegateProfile = dynamic(() => import('../components/delegate/DelegateProfile').then((m) => m.DelegateProfile));
+const DelegateEditProfile = dynamic(() => import('../components/delegate/DelegateEditProfile').then((m) => m.DelegateEditProfile));
+const DelegateBottomNav = dynamic(() => import('../components/delegate/DelegateBottomNav').then((m) => m.DelegateBottomNav));
+const DelegateCompanies = dynamic(() => import('../components/delegate/DelegateCompanies').then((m) => m.DelegateCompanies));
+const DelegateCompanyDetail = dynamic(() => import('../components/delegate/DelegateCompanyDetail').then((m) => m.DelegateCompanyDetail));
+const DelegateAIRecommendations = dynamic(() => import('../components/delegate/DelegateAIRecommendations').then((m) => m.DelegateAIRecommendations));
+const DelegateSpeakers = dynamic(() => import('../components/delegate/DelegateSpeakers').then((m) => m.DelegateSpeakers));
+const DelegatePolls = dynamic(() => import('../components/delegate/DelegatePolls').then((m) => m.DelegatePolls));
+const DelegateMap = dynamic(() => import('../components/delegate/DelegateMap').then((m) => m.DelegateMap));
+const DelegateSponsors = dynamic(() => import('../components/delegate/DelegateSponsors').then((m) => m.DelegateSponsors));
+const DelegateOrganizers = dynamic(() => import('../components/delegate/DelegateOrganizers').then((m) => m.DelegateOrganizers));
+const DelegateSupport = dynamic(() => import('../components/delegate/DelegateSupport').then((m) => m.DelegateSupport));
+const DelegatePosters = dynamic(() => import('../components/delegate/DelegatePosters').then((m) => m.DelegatePosters));
+const DelegateQRPass = dynamic(() => import('../components/delegate/DelegateQRPass').then((m) => m.DelegateQRPass));
+
+// Exhibitor views (lazy-loaded)
+const ExhibitorHome = dynamic(() => import('../components/exhibitor/ExhibitorHome').then((m) => m.ExhibitorHome));
+const ExhibitorLeads = dynamic(() => import('../components/exhibitor/ExhibitorLeads').then((m) => m.ExhibitorLeads));
+const ExhibitorScan = dynamic(() => import('../components/exhibitor/ExhibitorScan').then((m) => m.ExhibitorScan));
+const ExhibitorProducts = dynamic(() => import('../components/exhibitor/ExhibitorProducts').then((m) => m.ExhibitorProducts));
+const ExhibitorMore = dynamic(() => import('../components/exhibitor/ExhibitorMore').then((m) => m.ExhibitorMore));
+const ExhibitorBottomNav = dynamic(() => import('../components/exhibitor/ExhibitorBottomNav').then((m) => m.ExhibitorBottomNav));
+
+// Organizer console (lazy-loaded only for organizer role)
+const OrganizerConsole = dynamic(() => import('../components/organizer/OrganizerConsole').then((m) => m.OrganizerConsole));
+
+// Modals (lazy-loaded only when opened)
+const ContactPrivacyModal = dynamic(() => import('../components/modals/ContactPrivacyModal').then((m) => m.ContactPrivacyModal));
+const PersonDetailModal = dynamic(() => import('../components/modals/PersonDetailModal').then((m) => m.PersonDetailModal));
+const MyQRCodeModal = dynamic(() => import('../components/modals/MyQRCodeModal').then((m) => m.MyQRCodeModal));
 
 export default function App() {
   const router = useRouter();
@@ -51,10 +50,10 @@ export default function App() {
     role,
     hasAccessConfirmed,
     setHasAccessConfirmed,
-    setRole,
     activeDelegateTab,
     activeExhibitorTab,
     toast,
+    selectedPersonId,
   } = useStore();
 
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
@@ -70,17 +69,21 @@ export default function App() {
     <div className={`bg-[#F6F4F0] flex flex-col font-sans ${role === 'organizer' ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'}`}>
 
 
-      {/* Modals for Delegate Experience */}
-      <ContactPrivacyModal
-        isOpen={isPrivacyModalOpen}
-        onClose={() => setIsPrivacyModalOpen(false)}
-      />
-      <MyQRCodeModal
-        isOpen={isQRModalOpen}
-        onClose={() => setIsQRModalOpen(false)}
-        onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
-      />
-      <PersonDetailModal />
+      {/* Modals for Delegate Experience (lazy-loaded only when opened) */}
+      {isPrivacyModalOpen && (
+        <ContactPrivacyModal
+          isOpen={isPrivacyModalOpen}
+          onClose={() => setIsPrivacyModalOpen(false)}
+        />
+      )}
+      {isQRModalOpen && (
+        <MyQRCodeModal
+          isOpen={isQRModalOpen}
+          onClose={() => setIsQRModalOpen(false)}
+          onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
+        />
+      )}
+      {selectedPersonId && <PersonDetailModal />}
 
       {/* Floating Feedback Toast Notification for Organizer */}
       {toast && role === 'organizer' && (

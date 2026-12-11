@@ -1,18 +1,26 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import { useStore } from '../../lib/store';
 import { PhoneFrame } from '../../components/shell/PhoneFrame';
 import { DelegateBottomNavRouted } from '../../components/delegate/DelegateBottomNavRouted';
-import { PersonDetailModal } from '../../components/modals/PersonDetailModal';
-import { ContactPrivacyModal } from '../../components/modals/ContactPrivacyModal';
-import { MyQRCodeModal } from '../../components/modals/MyQRCodeModal';
 import { AccessScreen } from '../../components/auth/AccessScreen';
 import { CheckCircle2, Info, AlertCircle } from 'lucide-react';
 
+const PersonDetailModal = dynamic(() =>
+  import('../../components/modals/PersonDetailModal').then((m) => m.PersonDetailModal)
+);
+const ContactPrivacyModal = dynamic(() =>
+  import('../../components/modals/ContactPrivacyModal').then((m) => m.ContactPrivacyModal)
+);
+const MyQRCodeModal = dynamic(() =>
+  import('../../components/modals/MyQRCodeModal').then((m) => m.MyQRCodeModal)
+);
+
 export default function DelegateLayout({ children }: { children: React.ReactNode }) {
-  const { role, hasAccessConfirmed, setHasAccessConfirmed, toast } = useStore();
+  const { role, hasAccessConfirmed, setHasAccessConfirmed, toast, selectedPersonId } = useStore();
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const router = useRouter();
@@ -35,17 +43,21 @@ export default function DelegateLayout({ children }: { children: React.ReactNode
 
   return (
     <div className="bg-[#F6F4F0] min-h-[100dvh] flex flex-col font-sans">
-      {/* Modals */}
-      <ContactPrivacyModal
-        isOpen={isPrivacyModalOpen}
-        onClose={() => setIsPrivacyModalOpen(false)}
-      />
-      <MyQRCodeModal
-        isOpen={isQRModalOpen}
-        onClose={() => setIsQRModalOpen(false)}
-        onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
-      />
-      <PersonDetailModal />
+      {/* Modals (lazy-loaded only when opened) */}
+      {isPrivacyModalOpen && (
+        <ContactPrivacyModal
+          isOpen={isPrivacyModalOpen}
+          onClose={() => setIsPrivacyModalOpen(false)}
+        />
+      )}
+      {isQRModalOpen && (
+        <MyQRCodeModal
+          isOpen={isQRModalOpen}
+          onClose={() => setIsQRModalOpen(false)}
+          onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
+        />
+      )}
+      {selectedPersonId && <PersonDetailModal />}
 
       <PhoneFrame>
         {/* Mobile Toast */}

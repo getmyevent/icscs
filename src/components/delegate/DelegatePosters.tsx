@@ -271,6 +271,8 @@ function AuthorAvatar({
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />

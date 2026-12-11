@@ -120,6 +120,8 @@ export const DelegateCompanies: React.FC = () => {
                     <img
                       src={company.logo}
                       alt={company.company}
+                      loading="lazy"
+                      decoding="async"
                       className="w-11 h-11 rounded-xl object-contain p-1 border border-[#E5E7EB] flex-shrink-0 bg-white"
                       onError={(e) => {
                         e.currentTarget.onerror = null;

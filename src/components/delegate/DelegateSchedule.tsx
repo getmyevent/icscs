@@ -597,6 +597,8 @@ export const DelegateSchedule: React.FC = () => {
                         <img
                           src={spk.avatar}
                           alt={spk.name}
+                          loading="lazy"
+                          decoding="async"
                           className="w-12 h-12 rounded-full object-cover object-top border border-[#E5E7EB] flex-shrink-0 shadow-xs group-hover:ring-2 group-hover:ring-[#DC2626]/20 transition-all"
                         />
                       ) : (
@@ -866,6 +868,8 @@ export const DelegateSchedule: React.FC = () => {
                                       key={s.id}
                                       src={s.avatar}
                                       alt={s.name}
+                                      loading="lazy"
+                                      decoding="async"
                                       className="w-6 h-6 rounded-full object-cover object-top border border-white ring-1 ring-[#E5E7EB] flex-shrink-0"
                                       onError={(e) => {
                                         e.currentTarget.style.display = 'none';

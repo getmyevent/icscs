@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Home, Calendar, BookOpen, User } from 'lucide-react';
 import { useStore } from '../../lib/store';
@@ -9,6 +9,13 @@ export const DelegateBottomNavRouted: React.FC = () => {
   const pathname = usePathname();
   const router = useRouter();
   const { setSelectedSessionId, setScheduleSubTab, setSessionBackTab } = useStore();
+
+  useEffect(() => {
+    router.prefetch('/delegate/home');
+    router.prefetch('/delegate/agenda/allsessions');
+    router.prefetch('/delegate/posters');
+    router.prefetch('/delegate/profile');
+  }, [router]);
 
   const getActiveId = (): string => {
     if (!pathname) return 'home';

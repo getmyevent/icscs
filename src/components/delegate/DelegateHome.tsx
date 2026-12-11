@@ -229,6 +229,13 @@ export const DelegateHome: React.FC = () => {
     }
   };
 
+  useEffect(() => {
+    router.prefetch('/delegate/speakers');
+    router.prefetch('/delegate/map');
+    router.prefetch('/delegate/organizers');
+    router.prefetch('/delegate/agenda/allsessions');
+  }, [router]);
+
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = 3;
 
@@ -630,6 +637,8 @@ function OrganisedAndSupportedSection() {
               <img
                 src={supporter.logo}
                 alt={supporter.shortName}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain pointer-events-none group-hover:scale-105 transition-transform"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
@@ -818,6 +827,8 @@ function PlacesToVisitSection() {
               <img
                 src={place.image}
                 alt={place.name}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
@@ -961,6 +972,8 @@ function PlacesToVisitSection() {
                   <img
                     src={place.image}
                     alt={place.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-16 h-16 rounded-lg object-cover shrink-0"
                   />
                   <div className="min-w-0 flex-1">

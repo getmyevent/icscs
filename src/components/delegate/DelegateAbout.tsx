@@ -61,6 +61,8 @@ export const DelegateAbout: React.FC = () => {
                 <img
                   src="https://res.cloudinary.com/jqqtxgl6/image/upload/v1796747889/hari-gupta.avif"
                   alt="Hari Gupta"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
                 <a
@@ -87,6 +89,8 @@ export const DelegateAbout: React.FC = () => {
                 <img
                   src="https://res.cloudinary.com/vc0wtqtw/image/upload/v1793736212/pushpit-upadhyay.jpg"
                   alt="Pushpit Upadhyay"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <a
@@ -134,6 +138,8 @@ export const DelegateAbout: React.FC = () => {
                 <img
                   src="https://res.cloudinary.com/vc0wtqtw/image/upload/v1792442670/pratosh_bansal.png"
                   alt="Dr. Pratosh Bansal"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <a
@@ -173,6 +179,8 @@ export const DelegateAbout: React.FC = () => {
                 <img
                   src="https://res.cloudinary.com/vc0wtqtw/image/upload/v1792442853/akarshan_tyagi.png"
                   alt="Akarshan Tyagi"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <a
@@ -202,6 +210,8 @@ export const DelegateAbout: React.FC = () => {
                 <img
                   src="https://res.cloudinary.com/vc0wtqtw/image/upload/v1792442670/rochak_gunavdiya.png"
                   alt="Rochak Gunavdiya"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <a

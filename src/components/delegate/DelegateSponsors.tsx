@@ -59,6 +59,8 @@ export const DelegateSponsors: React.FC = () => {
                 <img
                   src={sponsor.logo}
                   alt={sponsor.shortName}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';

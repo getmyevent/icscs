@@ -292,6 +292,8 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
             <img
               src={person.avatar}
               alt={person.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
@@ -335,7 +337,6 @@ export const DelegateSpeakers: React.FC = () => {
   const {
     sessions,
     attendees,
-    setAttendees,
     setSelectedPersonId,
     savedPeopleIds,
     toggleSavePerson,
@@ -425,9 +426,6 @@ export const DelegateSpeakers: React.FC = () => {
 
   const handleSelectSpeaker = (entry: SpeakerEntry) => {
     if (!entry.isFallbackId && entry.person.id) {
-      if (!attendees.some((a) => a.id === entry.person.id)) {
-        setAttendees((prev) => [...prev, entry.person]);
-      }
       setSelectedPersonId(entry.person.id);
     } else {
       setSelectedPersonId(entry.person.name);

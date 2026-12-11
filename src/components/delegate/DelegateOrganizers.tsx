@@ -76,6 +76,8 @@ const OrganizerCard: React.FC<OrganizerCardProps> = ({
             <img
               src={member.avatar}
               alt={member.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
