@@ -33,6 +33,7 @@ export const EVENT_CONFIG = {
   departmentWebsite: 'https://chemistry.iiti.ac.in/',
   registrationUrl: 'https://iitichemcon.iiti.ac.in/#registration',
   abstractSubmissionUrl: 'https://iitichemcon.iiti.ac.in/#registration',
+  brochureUrl: 'https://drive.google.com/file/d/1VBH3h_05JCEwPhIx8xUVob2ZW1ZYnePD/view?usp=sharing',
 
   registrationFees: [
     { category: 'Invited Speakers', amount: 'NIL' },

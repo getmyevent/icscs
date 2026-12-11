@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '../../lib/store';
+import { EVENT_CONFIG } from '../../lib/eventConfig';
 import {
   Calendar,
   MapPin,
@@ -14,7 +15,7 @@ import {
   Map,
   Bookmark,
   BookmarkCheck,
-  BedDouble,
+  FileText,
   Award,
   FlaskConical,
   Leaf,
@@ -397,15 +398,21 @@ export const DelegateHome: React.FC = () => {
         <div className="grid grid-cols-4 gap-2">
           {[
             { id: 'speakers', label: 'Speakers', icon: Users, path: '/delegate/speakers' },
-            { id: 'accommodation', label: 'Stay Info', icon: BedDouble, path: '/delegate/profile/accommodation' },
+            { id: 'brochure', label: 'Brochure', icon: FileText, externalUrl: EVENT_CONFIG.brochureUrl },
             { id: 'map', label: 'Map', icon: Map, path: '/delegate/map' },
             { id: 'organizers', label: 'Organizers', icon: Award, path: '/delegate/organizers' },
           ].map((item) => (
             <button
               key={item.id}
               onClick={() => {
-                setActiveDelegateTab(item.id as any);
-                router.push(item.path);
+                if ('externalUrl' in item && item.externalUrl) {
+                  window.open(item.externalUrl, '_blank', 'noopener,noreferrer');
+                  return;
+                }
+                if ('path' in item && item.path) {
+                  setActiveDelegateTab(item.id as any);
+                  router.push(item.path);
+                }
               }}
               className="flex flex-col items-center justify-center py-3 px-1 bg-white rounded-2xl shadow-xs border border-[#E5E7EB] active:scale-95 transition-all text-[#111827] hover:border-gray-400 cursor-pointer"
             >
