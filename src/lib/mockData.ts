@@ -538,7 +538,7 @@ export const INITIAL_ATTENDEES: Person[] = [
     checkedIn: false,
     registrationId: "#OC-011",
     avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796542327/pradipta_purkayastha.avif",
-    bio: "Professor and Head, Department of Chemical Sciences, IISER Kolkata. Conference Chair & Invited Speaker (IL-27) at ICSCS 2026.",
+    bio: "Professor and Head, Department of Chemical Sciences, IISER Kolkata. Conference Chair & Invited Speaker (IL-28) at ICSCS 2026.",
     interests: ["Photophysics", "Photochemistry", "Nanoscience", "Fluorescence Spectroscopy"],
     skills: ["Physical Chemistry", "Nanomedicine", "Conference Chair"],
     email: "",
@@ -574,13 +574,13 @@ export const INITIAL_ATTENDEES: Person[] = [
     checkedIn: false,
     registrationId: "#OC-007",
     avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796740555/majid_ahmad.png",
-    bio: "Invited Speaker (IL-32) at ICSCS 2026 and Organizing Secretary, IIT Indore.",
+    bio: "Invited Speaker (IL-33) at ICSCS 2026 and Organizing Secretary, IIT Indore.",
     interests: ["Sustainable Chemistry", "Chemical Sciences"],
     skills: ["Chemical Sciences", "Organic Chemistry"],
     email: "majid.ganie@iiti.ac.in",
     mobile: "",
     linkedin: "",
-    talkTitle: "IL-32: Invited Lecture — Majid Ahmed Ganie",
+    talkTitle: "IL-33: Invited Lecture — Majid Ahmed Ganie",
     privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
   },
   {
@@ -2075,14 +2075,14 @@ export const INITIAL_ATTENDEES: Person[] = [
   {
     id: "spk-raja-shunmugam",
     name: "Prof. Raja Shunmugam",
-    designation: "Professor & Session Chairperson",
+    designation: "Professor · Invited Speaker & Session Chairperson",
     company: "IISER Kolkata",
     role: "speaker",
-    ticketType: "Chairperson",
+    ticketType: "Invited Speaker",
     checkedIn: false,
     registrationId: "#SPK-173",
     avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796537455/Raja_photo_new_-_Raja_Shunmugam.jpg",
-    bio: "Professor at Department of Chemical Sciences, IISER Kolkata. Session 1B Chairperson at ICSCS 2026.",
+    bio: "Professor at Department of Chemical Sciences, IISER Kolkata. Invited Speaker (IL-56) and Session 1B Chairperson at ICSCS 2026.",
     interests: ["Sustainable Chemistry", "Chemical Sciences"],
     skills: ["Research", "Chemical Sciences"],
     email: "sraja@iiserkol.ac.in",
@@ -2464,16 +2464,16 @@ export const INITIAL_ATTENDEES: Person[] = [
     privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
   },
   {
-    id: "spk-rosalin-sahu",
-    name: "Rosalin Sahu",
-    designation: "Invited Speaker",
+    id: "spk-rojalin-sahu",
+    name: "Rojalin Sahu",
+    designation: "Invited Speaker & Session Chairperson",
     company: "KIIT Bhubaneswar",
     role: "speaker",
     ticketType: "Invited Speaker",
     checkedIn: false,
     registrationId: "#SPK-198",
     avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796647113/Rojalin_Sahu.avif",
-    bio: "Rosalin Sahu (KIIT Bhubaneswar) is a Invited Speaker at ICSCS 2026.",
+    bio: "Rojalin Sahu (KIIT Bhubaneswar) is an Invited Speaker (IL-17) and Session 14A Chairperson at ICSCS 2026.",
     interests: ["Sustainable Chemistry", "Chemical Sciences"],
     skills: ["Chemical Research", "Sustainable Synthesis"],
     email: "",
@@ -2586,7 +2586,7 @@ export const INITIAL_ATTENDEES: Person[] = [
   },
   {
     id: "spk-shyamapada-banerjee",
-    name: "Shyamapada Banerjee",
+    name: "Shyamapada Bannerjee",
     designation: "Session Chairperson",
     company: "Sapala Organics Pvt. Ltd.",
     role: "speaker",
@@ -2594,7 +2594,7 @@ export const INITIAL_ATTENDEES: Person[] = [
     checkedIn: false,
     registrationId: "#SPK-202",
     avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796647118/Shyamapada_Banerjee.avif",
-    bio: "Shyamapada Banerjee (Sapala Organics Pvt. Ltd.) is Session 16A Chairperson at ICSCS 2026.",
+    bio: "Shyamapada Bannerjee (Sapala Organics Pvt. Ltd.) is Session 17A Chairperson at ICSCS 2026.",
     interests: ["Sustainable Chemistry", "Chemical Sciences"],
     skills: ["Chemical Research", "Sustainable Synthesis"],
     email: "",
@@ -2941,21 +2941,42 @@ export const INITIAL_ATTENDEES: Person[] = [
     privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
   },
   {
-    id: "spk-dr-sambit-patra",
-    name: "Dr. Sambit Patra",
-    designation: "Honorable Member of Parliament, Odisha",
-    company: "Lok Sabha · Odisha",
+    id: "spk-bama-prasad-bag",
+    name: "Dr. Bama Prasad Bag",
+    designation: "Principal Scientist · Invited Speaker",
+    company: "CSIR-IMMT Bhubaneswar",
     role: "speaker",
-    ticketType: "Special Keynote",
+    ticketType: "Invited Speaker",
     checkedIn: false,
-    registrationId: "#SPK-218",
-    avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796746886/sambit_patra.jpg",
-    bio: "Dr. Sambit Patra (Honorable Member of Parliament, Lok Sabha · Odisha) is the Special Address speaker on Sustainability in 'Vikshit Bharat 2047' at ICSCS 2026.",
-    interests: ["Sustainability Policy", "Vikshit Bharat 2047"],
-    skills: ["Public Policy", "Leadership"],
-    email: "",
+    registrationId: "#SPK-219",
+    avatar: "https://res.cloudinary.com/jqqtxgl6/image/upload/v1796537450/Bama_Prasad_Bag__Photograph_-_Bamaprasad_Bag.jpg",
+    bio: "Principal Scientist in Materials Chemistry & Interfacial Engineering Department, CSIR-IMMT Bhubaneswar. Invited Speaker (IL-86) at ICSCS 2026.",
+    interests: ["Environmental Chemistry", "Chemosensing", "Sustainable Chemistry"],
+    skills: ["Chemical Research", "Photophysics", "Molecular Sensing"],
+    email: "bpbag.immt@csir.res.in",
     mobile: "",
     linkedin: "",
+    bioSketchUrl: "https://res.cloudinary.com/jqqtxgl6/raw/upload/v1796539788/Abstract_and_Bio-sketch_BPBAG-CSIR-IMMT_-_Bamaprasad_Bag.docx",
+    talkTitle: "Selective Organophosphate detection with Rhodamine derivatives: Chemosensing parameter modulation with stereo-electronic nature of the receptor",
+    abstract: "Stimulated toxicity of analytes on physiological functionalities leads to many health and environmental implications1 on deviation of requisite critical concentrations thresholds.\nOrganophosphates are such analyte that frequently used2 as herbicides, pesticides in agriculture as well as chemical warfare agents.\nThe noxiousness of OPs depends on their chemical structure, metabolism in target organism, degree of decomposition, concentration, mode of application, mode of entering organisms, etc.\nOveruse of these organophosphates and their degraded products predominantly impart adverse effects to animals and aquatic vegetation, and eventually lead to malignancy in humans.\nThe major pathway of organophosphate poisoning involves inhibition of acetyl-cholinesterase which leads to surge/accumulation of acetylcholine in the body which subsequently lead to continuous stimulation of glands, muscles, central nervous system, in turn, result in fatal convulsions.\nTherefore, organophosphates and their degraded products desirably pre-set their necessities3 of on-site, real time, selective detection and analysis for impact assessment.\nVarious methodological explorations have been adapted for detection of organophosphates; however, mostly are jeopardized with functional and operational limitations.\nEvaluates the role of a hydroxyl group or an amino group on organophosphate detection through P–O bond formation, a generalized question pertaining to the pre-requisite criterion of such chemosensors were attempted to address with assessment of photophysical signal modulation of the synthesized rhodamine derivatives.",
+    privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
+  },
+  {
+    id: "spk-manas-mondal",
+    name: "Dr. Manas Mondal",
+    designation: "National Postdoctoral Fellow · Flash Talk Speaker",
+    company: "IISER Kolkata",
+    role: "speaker",
+    ticketType: "Flash Talk",
+    checkedIn: false,
+    registrationId: "#SPK-220",
+    avatar: "https://www.iiserkol.ac.in/~alakesh/images/Manas_front.jpg",
+    bio: "National Postdoctoral Fellow (joined December 2025) in Prof. Alakesh Bisai’s AB Research Group, Department of Chemical Sciences, IISER Kolkata. B.Sc. (Surendranath College, WB), M.Sc. & Ph.D. (Jadavpur University, WB). Flash Talk speaker (FT-06) & Organizing Committee member at ICSCS 2026.",
+    interests: ["Organic Synthesis", "Asymmetric Catalysis", "Total Synthesis"],
+    skills: ["Postdoctoral Research", "Synthetic Organic Chemistry"],
+    email: "manasmondalm25@gmail.com",
+    mobile: "",
+    linkedin: "https://www.linkedin.com/in/manas-mondal-ph-d-31a061342/",
     privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
   },
 ];
@@ -2991,22 +3012,22 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d1-02",
-    "title": "Welcome by Conveners",
+    "title": "About ICSCS: Co-conveners",
     "track": "Inaugural Program",
     "day": 1,
     "timeRange": "14:35 – 14:40",
     "room": "Hall 1 · Main Auditorium",
     "speakerName": "Prof. Alakesh Bisai & Prof. Debayan Sarkar",
-    "speakerDesignation": "Conveners, ICSCS 2026",
+    "speakerDesignation": "Co-conveners, ICSCS 2026",
     "speakerCompany": "IISER Kolkata & IIT Indore",
     "speakerId": "oc-alakesh-bisai",
     "speakerIds": [
       "oc-alakesh-bisai",
       "oc-debayan-sarkar"
     ],
-    "description": "Welcome address by Conveners Prof. Alakesh Bisai (IISER Kolkata) and Prof. Debayan Sarkar (IIT Indore).",
+    "description": "About ICSCS by Co-conveners Prof. Alakesh Bisai (IISER Kolkata) and Prof. Debayan Sarkar (IIT Indore).",
     "takeaways": [
-      "Welcome by Conveners",
+      "About ICSCS by Co-conveners",
       "Conference overview"
     ],
     "status": "upcoming",
@@ -3016,23 +3037,23 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d1-03",
-    "title": "Inaugural Address by Patrons (Directors)",
+    "title": "Welcome by Chairs & Dean R&D",
     "track": "Inaugural Program",
     "day": 1,
-    "timeRange": "14:40 – 15:05",
+    "timeRange": "14:40 – 14:50",
     "room": "Hall 1 · Main Auditorium",
-    "speakerName": "Prof. Suhas S. Joshi & Prof. Sunil Kumar Khare",
-    "speakerDesignation": "Patrons · Directors",
+    "speakerName": "Prof. Abhirup Datta & Prof. Pradipta Purkayastha",
+    "speakerDesignation": "DoRD, IIT Indore & HoD Chemistry, IISER Kolkata",
     "speakerCompany": "IIT Indore & IISER Kolkata",
-    "speakerId": "oc-suhas-joshi",
+    "speakerId": "oc-abhirup-datta",
     "speakerIds": [
-      "oc-suhas-joshi",
-      "oc-sunil-khare"
+      "oc-abhirup-datta",
+      "oc-pradipta-purkayastha"
     ],
-    "description": "Address by Prof. Suhas S. Joshi, Director, IIT Indore and Prof. Sunil Kumar Khare, Director, IISER Kolkata.",
+    "description": "Welcome address by Prof. Abhirup Datta, DoRD, IIT Indore and Prof. Pradipta Purkayastha, HoD, Chemistry, IISER Kolkata.",
     "takeaways": [
-      "Patron's Address: Prof. Suhas S. Joshi",
-      "Patron's Address: Prof. Sunil Kumar Khare"
+      "Welcome by Prof. Abhirup Datta",
+      "Welcome by Prof. Pradipta Purkayastha"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3041,23 +3062,23 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d1-04",
-    "title": "Address by Chairs & Dean R&D",
+    "title": "Inaugural Address by Patrons (Directors)",
     "track": "Inaugural Program",
     "day": 1,
-    "timeRange": "15:05 – 15:15",
+    "timeRange": "14:50 – 15:10",
     "room": "Hall 1 · Main Auditorium",
-    "speakerName": "Prof. Abhirup Datta & Prof. Pradipta Purkayastha",
-    "speakerDesignation": "Dean R&D, IIT Indore & HoD Chemistry, IISER Kolkata",
-    "speakerCompany": "IIT Indore & IISER Kolkata",
-    "speakerId": "oc-pradipta-purkayastha",
+    "speakerName": "Prof. Sunil K. Khare & Prof. Suhas S. Joshi",
+    "speakerDesignation": "Patrons · Directors",
+    "speakerCompany": "IISER Kolkata & IIT Indore",
+    "speakerId": "oc-sunil-khare",
     "speakerIds": [
-      "oc-abhirup-datta",
-      "oc-pradipta-purkayastha"
+      "oc-sunil-khare",
+      "oc-suhas-joshi"
     ],
-    "description": "Address by Prof. Abhirup Datta, Dean, R&D, IIT Indore and Prof. Pradipta Purkayastha, HoD Chemistry, IISER Kolkata.",
+    "description": "Address by Prof. Sunil K. Khare, Director, IISER Kolkata and Prof. Suhas S. Joshi, Director, IIT Indore.",
     "takeaways": [
-      "Address by Prof. Abhirup Datta",
-      "Address by Prof. Pradipta Purkayastha"
+      "Patron's Address: Prof. Sunil K. Khare",
+      "Patron's Address: Prof. Suhas S. Joshi"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3069,7 +3090,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "title": "Remarks by Distinguished Dignitaries",
     "track": "Inaugural Program",
     "day": 1,
-    "timeRange": "15:15 – 15:40",
+    "timeRange": "15:10 – 15:40",
     "room": "Hall 1 · Main Auditorium",
     "speakerName": "Vinod K. Singh, Ashok K. Ganguli, S. Chandrasekaran, Sourav Pal, Ganesh Pandey, Hirendra Nath Ghosh & Ramanuj Narayan",
     "speakerDesignation": "Distinguished Guests & Institutional Leaders",
@@ -3084,7 +3105,7 @@ export const INITIAL_SESSIONS: Session[] = [
       "spk-hirendra-nath-ghosh",
       "spk-ramanuj-narayan"
     ],
-    "description": "Remarks by Vinod K. Singh (IIT Kanpur, President NASI), Ashok K. Ganguli (Director, IISER Berhampur), S. Chandrasekaran (IISc Bangalore, Former President CRSI), Sourav Pal (Ashoka University, Former President CRSI), Ganesh Pandey (BHU, Former Director CBMR Lucknow), Hirendra Nath Ghosh (Director, NISER Bhubaneswar), and Ramanuj Narayan (Director, CSIR-IMMT Bhubaneswar).",
+    "description": "Remarks by Vinod K. Singh (IIT Kanpur, President NASI), Ashok K. Ganguli (Director, IISER Berhampur), S. Chandrasekaran (IISc Bangalore, Former President CRSI), Sourav Pal (Ashoka University, Former President CRSI), Ganesh Pandey (BHU, Former Director CBMR Lucknow), Hirendra N. Ghosh (Director, NISER Bhubaneswar), and Ramanuj Narayan (Director, CSIR-IMMT Bhubaneswar).",
     "takeaways": [
       "NASI & CRSI Leadership Remarks",
       "Institutional Directors' Remarks"
@@ -3100,15 +3121,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Break",
     "day": 1,
     "timeRange": "15:40 – 16:00",
-    "room": "Pre-Function Foyer, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Refreshments",
+    "room": "Resort Lounge",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Afternoon tea and coffee break prior to Technical Sessions 1A & 1B.",
+    "description": "Afternoon tea and coffee refreshment break before Technical Sessions begin.",
     "takeaways": [
-      "Refreshments & networking"
+      "Refreshments & informal networking"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3123,7 +3144,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "timeRange": "16:00 – 16:25",
     "room": "Hall 1, Swosti Chilika Resort",
     "speakerName": "Prof. Oliver Reiser",
-    "speakerDesignation": "Professor of Organic Chemistry",
+    "speakerDesignation": "Plenary Lecture",
     "speakerCompany": "University of Regensburg, Germany",
     "speakerId": "speaker-oliver-reiser",
     "speakerIds": [
@@ -3416,8 +3437,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d1-il-07",
-    "title": "IL-07: Activation of C(sp3)-H via Pyridinium Ylides for the Synthesis of",
+    "id": "icscs26-d1-il-08",
+    "title": "IL-08: Activation of C(sp3)-H via Pyridinium Ylides for the Synthesis of",
     "track": "Session 3B · Hall 2 · Invited Lecture",
     "day": 1,
     "timeRange": "18:00 – 18:20",
@@ -3441,24 +3462,74 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d1-il-08",
-    "title": "IL-08: Invited Lecture — Amarendra Singh",
+    "id": "icscs26-d1-il-09",
+    "title": "IL-09: Efficient and Controlled Singlet Oxygen Generation by Metal-free Pure Organic Materials and their Applications",
     "track": "Session 3B · Hall 2 · Invited Lecture",
     "day": 1,
     "timeRange": "18:20 – 18:40",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Amarendra Singh",
+    "speakerName": "Arunabha Thakur",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IIT Indore",
-    "speakerId": "spk-amarendra-singh",
+    "speakerCompany": "Jadavpur University",
+    "speakerId": "spk-arunabha-thakur",
     "speakerIds": [
-      "spk-amarendra-singh"
+      "spk-arunabha-thakur"
     ],
-    "description": "Session 3B (Hall 2 · Chairperson: Suvarn S. Kulkarni, IIT Bombay). Invited Lecture by Amarendra Singh (IIT Indore).",
+    "description": "Session 3B (Hall 2 · Chairperson: Suvarn S. Kulkarni, IIT Bombay). Aggregation enhanced singlet oxygen (1O2) generation is one of the most demanding noninvasive protocols for cancer treatment using photodynamic therapy (PDT) as the nanoaggregates often offer minimal damage to surrounding healthy tissues. However, the construction of metal-free pure organic amphiphiles that can simultaneously generate 1O2 with enhanced efficiency and have the ability to switch the 1O2 generation process with precise control in aggregated form is a challenging task.",
+    "takeaways": [
+      "Chairperson: Suvarn S. Kulkarni, IIT Bombay",
+      "Aggregation enhanced singlet oxygen (1O2) generation is one of the most demanding noninvasive protocols for cancer treatment using photodynamic therapy (PDT) as the nanoaggregates often offer minimal damage to surrounding healthy tissues.",
+      "However, the construction of metal-free pure organic amphiphiles that can simultaneously generate 1O2 with enhanced efficiency and have the ability to switch the 1O2 generation process with precise control in aggregated form is a challenging task."
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d1-il-07",
+    "title": "IL-07: Invited Lecture — Indrajit Ghosh",
+    "track": "Session 3A · Hall 1 · Invited Lecture",
+    "day": 1,
+    "timeRange": "18:30 – 18:55",
+    "room": "Hall 1, Swosti Chilika Resort",
+    "speakerName": "Indrajit Ghosh",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "TU Ostrava",
+    "speakerId": "spk-indrajit-ghosh",
+    "speakerIds": [
+      "spk-indrajit-ghosh"
+    ],
+    "description": "Session 3A (Hall 1 · Chairperson: G. Sekar, IIT Madras). Invited Lecture by Indrajit Ghosh (TU Ostrava).",
+    "takeaways": [
+      "Chairperson: G. Sekar, IIT Madras",
+      "Invited Lecture",
+      "TU Ostrava"
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d1-il-10",
+    "title": "IL-10: Stabilizing Organic Radicals via Metal-Ligand Cooperativity for Selective Catalytic Transformations",
+    "track": "Session 3B · Hall 2 · Invited Lecture",
+    "day": 1,
+    "timeRange": "18:40 – 19:00",
+    "room": "Hall 2, Swosti Chilika Resort",
+    "speakerName": "Nanda D. Paul",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "IIEST Shibpur",
+    "speakerId": "spk-nanda-d-paul",
+    "speakerIds": [
+      "spk-nanda-d-paul"
+    ],
+    "description": "Session 3B (Hall 2 · Chairperson: Suvarn S. Kulkarni, IIT Bombay). Organic radicals are highly reactive intermediates whose reactivity and selectivity are challenging to control during catalysis. Noninnocent ligands (NILs), particularly azo-aromatics, provide a unique platform to generate and stabilize radical species upon metal-ion coordination. This lecture presents ligand-centered redox-induced stoichiometric and catalytic transformations, emphasizing how controlled radical pathways using earth-abundant 3d-metal catalysts bypass unfavorable metal-centered redox events to achieve eco-friendly and sustainable N–N, N–P, and N–S bond-forming and dehydrogenative N-heterocycle syntheses.",
     "takeaways": [
       "Chairperson: Suvarn S. Kulkarni, IIT Bombay",
       "Invited Lecture",
-      "IIT Indore"
+      "IIEST Shibpur"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3470,7 +3541,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "title": "FT-01: Flash Talk — Niladri Sekhar Roy",
     "track": "Session 3A · Hall 1 · Flash Talk",
     "day": 1,
-    "timeRange": "18:30 – 18:40",
+    "timeRange": "18:55 – 19:05",
     "room": "Hall 1, Swosti Chilika Resort",
     "speakerName": "Niladri Sekhar Roy",
     "speakerDesignation": "Flash Talk",
@@ -3479,84 +3550,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-niladri-sekhar-roy"
     ],
-    "description": "Session 3A (Hall 1 · Chairperson: Govindasamy Sekar, IIT Madras). Flash Talk by Niladri Sekhar Roy (IIT Indore).",
+    "description": "Session 3A (Hall 1 · Chairperson: G. Sekar, IIT Madras). Flash Talk by Niladri Sekhar Roy (IIT Indore).",
     "takeaways": [
-      "Chairperson: Govindasamy Sekar, IIT Madras",
-      "Flash Talk",
-      "IIT Indore"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d1-ft-02",
-    "title": "FT-02: Flash Talk — Monosij Nandy",
-    "track": "Session 3A · Hall 1 · Flash Talk",
-    "day": 1,
-    "timeRange": "18:40 – 18:50",
-    "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Monosij Nandy",
-    "speakerDesignation": "Flash Talk",
-    "speakerCompany": "IISER Kolkata",
-    "speakerId": "spk-monosij-nandy",
-    "speakerIds": [
-      "spk-monosij-nandy"
-    ],
-    "description": "Session 3A (Hall 1 · Chairperson: Govindasamy Sekar, IIT Madras). Flash Talk by Monosij Nandy (IISER Kolkata).",
-    "takeaways": [
-      "Chairperson: Govindasamy Sekar, IIT Madras",
-      "Flash Talk",
-      "IISER Kolkata"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d1-il-09",
-    "title": "IL-09: Unlocking the Potential of Porous Frameworks for Broader Application",
-    "track": "Session 3B · Hall 2 · Invited Lecture",
-    "day": 1,
-    "timeRange": "18:40 – 19:00",
-    "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Malay K. Rana",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IISER Berhampur",
-    "speakerId": "spk-malay-k-rana",
-    "speakerIds": [
-      "spk-malay-k-rana"
-    ],
-    "description": "Session 3B (Hall 2 · Chairperson: Suvarn S. Kulkarni, IIT Bombay). Metal-organic frameworks (MOFs) are a class of porous materials characterized by their tunable structures and high porosity, making them suitable for a wide range of applications. Among them, MOF-5 and UiO-66 are noteworthy due to their ease of synthesis, low production costs, or water stability.",
-    "takeaways": [
-      "Chairperson: Suvarn S. Kulkarni, IIT Bombay",
-      "Metal-organic frameworks (MOFs) are a class of porous materials characterized by their tunable structures and high porosity, making them suitable for a wide range of applications.",
-      "Among them, MOF-5 and UiO-66 are noteworthy due to their ease of synthesis, low production costs, or water stability."
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d1-ft-03",
-    "title": "FT-03: Flash Talk — Bhabani Sankar Lenka",
-    "track": "Session 3A · Hall 1 · Flash Talk",
-    "day": 1,
-    "timeRange": "18:50 – 19:00",
-    "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Bhabani Sankar Lenka",
-    "speakerDesignation": "Flash Talk",
-    "speakerCompany": "IIT Indore",
-    "speakerId": "spk-bhabani-sankar-lenka",
-    "speakerIds": [
-      "spk-bhabani-sankar-lenka"
-    ],
-    "description": "Session 3A (Hall 1 · Chairperson: Govindasamy Sekar, IIT Madras). Flash Talk by Bhabani Sankar Lenka (IIT Indore).",
-    "takeaways": [
-      "Chairperson: Govindasamy Sekar, IIT Madras",
+      "Chairperson: G. Sekar, IIT Madras",
       "Flash Talk",
       "IIT Indore"
     ],
@@ -3571,16 +3567,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Social & Dining",
     "day": 1,
     "timeRange": "19:30 – 22:30",
-    "room": "Dining Hall & Lawns, Swosti Chilika Resort",
-    "speakerName": "All Delegates & Speakers",
-    "speakerDesignation": "Evening Reception",
+    "room": "Resort Lawn / Dining Area",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Welcome mixer and conference dinner at Swosti Chilika Resort.",
+    "description": "Evening welcome mixer and gala dinner for all ICSCS 2026 delegates and speakers.",
     "takeaways": [
-      "Welcome mixer",
-      "Conference dinner"
+      "Informal networking & evening dinner"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3595,7 +3590,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "timeRange": "09:30 – 09:55",
     "room": "Hall 1, Swosti Chilika Resort",
     "speakerName": "Prof. Patrick Nürnberger",
-    "speakerDesignation": "Full Professor of Physical Chemistry (Chair)",
+    "speakerDesignation": "Plenary Lecture",
     "speakerCompany": "University of Regensburg, Germany",
     "speakerId": "speaker-patrick-nurnberger",
     "speakerIds": [
@@ -3613,8 +3608,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-10",
-    "title": "IL-10: Bifunctional Organocatalytic C–C Bond Construction toward 2H-Chromenes and Related Bioactive Molecules",
+    "id": "icscs26-d2-il-11",
+    "title": "IL-11: Bifunctional Organocatalytic C–C Bond Construction toward 2H-Chromenes and Related Bioactive Molecules",
     "track": "Session 4B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "09:30 – 09:50",
@@ -3638,8 +3633,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-11",
-    "title": "IL-11: Synthetic Versatility of 2‑(2′-Ketoalkyl)-1,3-Indandiones",
+    "id": "icscs26-d2-il-12",
+    "title": "IL-12: Synthetic Versatility of 2‑(2′-Ketoalkyl)-1,3-Indandiones",
     "track": "Session 4B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "09:50 – 10:10",
@@ -3688,24 +3683,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-12",
-    "title": "IL-12: Heterofunctionalization of Cyclopentene-1,3-diones",
+    "id": "icscs26-d2-il-13",
+    "title": "IL-13: Invited Lecture — Amarendra Singh",
     "track": "Session 4B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "10:10 – 10:30",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Tapas Das",
+    "speakerName": "Amarendra Singh",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "NIT Jamshedpur",
-    "speakerId": "spk-tapas-das",
+    "speakerCompany": "IIT Indore",
+    "speakerId": "spk-amarendra-singh",
     "speakerIds": [
-      "spk-tapas-das"
+      "spk-amarendra-singh"
     ],
-    "description": "Session 4B (Hall 2 · Chairperson: Tynchtyk Amatav, NYU, Abu Dhabi). The privileged frameworks of cyclopentene-1,3-diones are frequently encountered in biologically active compounds, yet synthetic strategies enabling direct C–X (X = S, Se, N, I, Br) bond formation on these saturated diketones are notably underdeveloped. Few reports target C4 and C5 positions in saturated cyclopentane-1,3-diones as reaction centres. We have established a metal-free methodology for oxidative functionalization of saturated cyclopentane-1,3-diones via C–N, C–C, and C–S bond formation. We also introduce an operationally simple, one-pot, radical-mediated protocol for oxidative hetero-di/mono-functionalization enabled by aza-Michael addition of in situ generated NMe2 radicals from DMF under oxidative conditions, efficiently incorporating SPh, SePh, Br, I, and NMe2 functionalities in a single pot, alongside regio-divergent pyrrole-fused cyclopentanones and photocatalyst-free blue LED chalcogenation.",
+    "description": "Session 4B (Hall 2 · Chairperson: Tynchtyk Amatav, NYU, Abu Dhabi). Invited Lecture by Amarendra Singh (IIT Indore).",
     "takeaways": [
       "Chairperson: Tynchtyk Amatav, NYU, Abu Dhabi",
       "Invited Lecture",
-      "NIT Jamshedpur"
+      "IIT Indore"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3713,20 +3708,20 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-ft-04",
-    "title": "FT-04: Flash Talk — Debopam Pal",
+    "id": "icscs26-d2-ft-02",
+    "title": "FT-02: Flash Talk — Monosij Nandy",
     "track": "Session 4A · Hall 1 · Flash Talk",
     "day": 2,
     "timeRange": "10:20 – 10:30",
     "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Debopam Pal",
+    "speakerName": "Monosij Nandy",
     "speakerDesignation": "Flash Talk",
     "speakerCompany": "IISER Kolkata",
-    "speakerId": "spk-debopam-pal",
+    "speakerId": "spk-monosij-nandy",
     "speakerIds": [
-      "spk-debopam-pal"
+      "spk-monosij-nandy"
     ],
-    "description": "Session 4A (Hall 1 · Chairperson: Sachin Handa, Univ. of Missouri, USA). Flash Talk by Debopam Pal (IISER Kolkata).",
+    "description": "Session 4A (Hall 1 · Chairperson: Sachin Handa, Univ. of Missouri, USA). Flash Talk by Monosij Nandy (IISER Kolkata).",
     "takeaways": [
       "Chairperson: Sachin Handa, Univ. of Missouri, USA",
       "Flash Talk",
@@ -3738,8 +3733,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-13",
-    "title": "IL-13: Engineering Molecular Reactivity in the Solid State",
+    "id": "icscs26-d2-il-14",
+    "title": "IL-14: Engineering Molecular Reactivity in the Solid State",
     "track": "Session 5A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "10:30 – 10:50",
@@ -3763,24 +3758,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-15",
-    "title": "IL-15: Triazolyl-Pyridine Based Co(II) and Cu(I) complexes as Efficient Catalysts for N-alkylation Amines",
+    "id": "icscs26-d2-il-16",
+    "title": "IL-16: Sustainable development of acrylamide in Morita-Baylis-Hillman reaction",
     "track": "Session 5B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "10:30 – 10:50",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Barun Jana",
+    "speakerName": "Kishor C. Bharadwaj",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "MNIT Jaipur",
-    "speakerId": "spk-barun-jana",
+    "speakerCompany": "BHU Varanasi",
+    "speakerId": "spk-kishor-c-bharadwaj",
     "speakerIds": [
-      "spk-barun-jana"
+      "spk-kishor-c-bharadwaj"
     ],
-    "description": "Session 5B (Hall 2 · Chairperson: C. Raji Reddy, CSIR-IICT Hyderabad). The development of sustainable catalytic systems based on 3d transition metals is crucial for promoting green and efficient organic synthesis. Herein, triazole-based Co(II) and Cu(I) complexes were developed as highly effective homogeneous catalysts for the N-alkylation of amines using readily available alcohols as coupling partners via the borrowing hydrogen (BH) methodology.",
+    "description": "Session 5B (Hall 2 · Chairperson: C. Raji Reddy, IICT Hyderabad). Despite having tremendous growth and applications. The Morita-Baylis-Hillman (MBH) reaction is limited by a slow reaction rate and its susceptibility to steric and electronic parameters.",
     "takeaways": [
-      "Chairperson: C. Raji Reddy, CSIR-IICT Hyderabad",
-      "The development of sustainable catalytic systems based on 3d transition metals is crucial for promoting green and efficient organic synthesis.",
-      "Herein, triazole-based Co(II) and Cu(I) complexes were developed as highly effective homogeneous catalysts for the N-alkylation of amines using readily available alcohols as coupling partners via the borrowing hydrogen (BH) methodology."
+      "Chairperson: C. Raji Reddy, IICT Hyderabad",
+      "Despite having tremendous growth and applications.",
+      "The Morita-Baylis-Hillman (MBH) reaction is limited by a slow reaction rate and its susceptibility to steric and electronic parameters."
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3788,8 +3783,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-14",
-    "title": "IL-14: Invited Lecture — Dattatraya H. Dethe",
+    "id": "icscs26-d2-il-15",
+    "title": "IL-15: Invited Lecture — Dattatraya H. Dethe",
     "track": "Session 5A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "10:50 – 11:10",
@@ -3813,24 +3808,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-16",
-    "title": "IL-16: Sustainable development of acrylamide in Morita-Baylis-Hillman reaction",
+    "id": "icscs26-d2-il-17",
+    "title": "IL-17: Invited Lecture — Rojalin Sahu",
     "track": "Session 5B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "10:50 – 11:10",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Kishor C. Bharadwaj",
+    "speakerName": "Rojalin Sahu",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "BHU Varanasi",
-    "speakerId": "spk-kishor-c-bharadwaj",
+    "speakerCompany": "KIIT Bhubaneswar",
+    "speakerId": "spk-rojalin-sahu",
     "speakerIds": [
-      "spk-kishor-c-bharadwaj"
+      "spk-rojalin-sahu"
     ],
-    "description": "Session 5B (Hall 2 · Chairperson: C. Raji Reddy, CSIR-IICT Hyderabad). Despite having tremendous growth and applications. The Morita-Baylis-Hillman (MBH) reaction is limited by a slow reaction rate and its susceptibility to steric and electronic parameters.",
+    "description": "Session 5B (Hall 2 · Chairperson: C. Raji Reddy, IICT Hyderabad). Invited Lecture by Rojalin Sahu (KIIT Bhubaneswar).",
     "takeaways": [
-      "Chairperson: C. Raji Reddy, CSIR-IICT Hyderabad",
-      "Despite having tremendous growth and applications.",
-      "The Morita-Baylis-Hillman (MBH) reaction is limited by a slow reaction rate and its susceptibility to steric and electronic parameters."
+      "Chairperson: C. Raji Reddy, IICT Hyderabad",
+      "Invited Lecture",
+      "KIIT Bhubaneswar"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3838,23 +3833,20 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-11",
-    "title": "Sustainability in ‘VIKSHIT BHARAT 2047’",
-    "track": "Special Address",
+    "id": "icscs26-d2-10",
+    "title": "Tea / Coffee Break",
+    "track": "Break",
     "day": 2,
-    "timeRange": "11:10 – 11:50",
-    "room": "Hall 1 · Main Auditorium",
-    "speakerName": "Dr. Sambit Patra",
-    "speakerDesignation": "Honorable Member of Parliament, Odisha",
-    "speakerCompany": "Lok Sabha · Odisha",
-    "speakerId": "spk-dr-sambit-patra",
-    "speakerIds": [
-      "spk-dr-sambit-patra"
-    ],
-    "description": "Special keynote address on Sustainability in 'Vikshit Bharat 2047' by Dr. Sambit Patra, Honorable MP, Odisha (Tea/Coffee continues).",
+    "timeRange": "11:10 – 11:40",
+    "room": "Resort Lounge",
+    "speakerName": "",
+    "speakerDesignation": "",
+    "speakerCompany": "Swosti Chilika Resort",
+    "speakerId": "",
+    "speakerIds": [],
+    "description": "Morning tea and coffee break.",
     "takeaways": [
-      "Sustainability in Vikshit Bharat 2047",
-      "Tea/Coffee continues"
+      "Refreshments & networking"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3867,15 +3859,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Community",
     "day": 2,
     "timeRange": "11:50 – 12:00",
-    "room": "Central Lawn, Swosti Chilika Resort",
-    "speakerName": "All Delegates, Speakers & Organizers",
-    "speakerDesignation": "Official Conference Photo",
-    "speakerCompany": "Swosti Chilika Resort",
+    "room": "Resort Courtyard",
+    "speakerName": "All Speakers & Delegates",
+    "speakerDesignation": "Conference Assembly",
+    "speakerCompany": "ICSCS 2026",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Official ICSCS 2026 conference group photograph.",
+    "description": "Official ICSCS 2026 conference group photograph with speakers, dignitaries, and delegates.",
     "takeaways": [
-      "Official group photograph"
+      "All conference participants"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -3883,8 +3875,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-17",
-    "title": "IL-17: Invited Lecture — Suvarn S. Kulkarni",
+    "id": "icscs26-d2-il-18",
+    "title": "IL-18: Invited Lecture — Suvarn S. Kulkarni",
     "track": "Session 6A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "12:00 – 12:20",
@@ -3908,8 +3900,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-19",
-    "title": "IL-19: Balancing Molecular Freedom: Confinement and Constraints in Supramolecular Materials Design",
+    "id": "icscs26-d2-il-20",
+    "title": "IL-20: Balancing Molecular Freedom: Confinement and Constraints in Supramolecular Materials Design",
     "track": "Session 6B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "12:00 – 12:20",
@@ -3933,8 +3925,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-18",
-    "title": "IL-18: Pd-CATALYSED SYNTHESIS OF CHIRAL MOLECULES",
+    "id": "icscs26-d2-il-19",
+    "title": "IL-19: Pd-CATALYSED SYNTHESIS OF CHIRAL MOLECULES",
     "track": "Session 6A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "12:20 – 12:40",
@@ -3958,8 +3950,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-20",
-    "title": "IL-20: N-Embedded π-Fused Polycyclic Organic Systems for Sustainable Light Emitting Devices",
+    "id": "icscs26-d2-il-21",
+    "title": "IL-21: N-Embedded π-Fused Polycyclic Organic Systems for Sustainable Light Emitting Devices",
     "track": "Session 6B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "12:20 – 12:40",
@@ -3983,8 +3975,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-21",
-    "title": "IL-21: Ligand-Enabled Gold Redox Catalysis",
+    "id": "icscs26-d2-il-22",
+    "title": "IL-22: Ligand-Enabled Gold Redox Catalysis",
     "track": "Session 7A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "12:40 – 13:00",
@@ -4008,8 +4000,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-23",
-    "title": "IL-23: Sustainable Dual-Metal Catalysis in Cross-Coupling Reactions: Mechanisms and Applications",
+    "id": "icscs26-d2-il-24",
+    "title": "IL-24: Sustainable Dual-Metal Catalysis in Cross-Coupling Reactions: Mechanisms and Applications",
     "track": "Session 7B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "12:40 – 13:00",
@@ -4033,8 +4025,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-22",
-    "title": "IL-22: Synthetic exploration towards naturally occurring Oxaspirolactones: Topology driven strategy",
+    "id": "icscs26-d2-il-23",
+    "title": "IL-23: Synthetic exploration towards naturally occurring Oxaspirolactones: Topology driven strategy",
     "track": "Session 7A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "13:00 – 13:20",
@@ -4058,8 +4050,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-24",
-    "title": "IL-24: Synthesis of a New Azide Bridged Co2Na2-Cluster as a Robust and Sustainable Electrocatalyst for Hydrogen Generation",
+    "id": "icscs26-d2-il-25",
+    "title": "IL-25: Synthesis of a New Azide Bridged Co2Na2-Cluster as a Robust and Sustainable Electrocatalyst for Hydrogen Generation",
     "track": "Session 7B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "13:00 – 13:20",
@@ -4088,15 +4080,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Break",
     "day": 2,
     "timeRange": "13:20 – 14:20",
-    "room": "Dining Hall, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Buffet Lunch",
+    "room": "Dining Hall",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
     "description": "Conference lunch and delegate networking.",
     "takeaways": [
-      "Lunch & networking"
+      "Networking over lunch"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -4109,16 +4101,16 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Excursion",
     "day": 2,
     "timeRange": "14:20 – 16:40",
-    "room": "Swosti Chilika Resort Jetty, Chilika Lake",
+    "room": "Chilika Lake",
     "speakerName": "All Delegates",
-    "speakerDesignation": "Chilika Lagoon Excursion",
-    "speakerCompany": "Chilika Lake",
+    "speakerDesignation": "ICSCS 2026 Cultural & Nature Excursion",
+    "speakerCompany": "Chilika Lake, Odisha",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Guided Chilika Lake boating excursion and winter migratory bird watching departing from Swosti Chilika Resort Jetty.",
+    "description": "Guided boat excursion and bird watching tour on Chilika Lake, Asia's largest brackish water lagoon.",
     "takeaways": [
-      "Chilika Lake boating",
-      "Bird watching"
+      "Lagoon boat excursion",
+      "Bird watching at Chilika Lake"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -4126,8 +4118,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-25",
-    "title": "IL-25: Enantioselective Remote γ- and ε-C–H Functionalizations in Alkaloid synthesis",
+    "id": "icscs26-d2-il-26",
+    "title": "IL-26: Enantioselective Remote γ- and ε-C–H Functionalizations in Alkaloid synthesis",
     "track": "Session 8A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "17:00 – 17:20",
@@ -4139,9 +4131,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-manmohan-kapur"
     ],
-    "description": "Session 8A (Hall 1 · Chairperson: Masanori Shigeno, Tohoku University). Remote functionalization has emerged as a powerful strategy for the selective modification of otherwise inaccessible positions in organic molecules. Unlike conventional proximal functionalization, remote transformations enable bond formation at distal sites either through spatial control or by exploiting molecular architecture.",
+    "description": "Session 8A (Hall 1 · Chairperson: Masanori Shigeno, Tohoku Univ.). Remote functionalization has emerged as a powerful strategy for the selective modification of otherwise inaccessible positions in organic molecules. Unlike conventional proximal functionalization, remote transformations enable bond formation at distal sites either through spatial control or by exploiting molecular architecture.",
     "takeaways": [
-      "Chairperson: Masanori Shigeno, Tohoku University",
+      "Chairperson: Masanori Shigeno, Tohoku Univ.",
       "Remote functionalization has emerged as a powerful strategy for the selective modification of otherwise inaccessible positions in organic molecules.",
       "Unlike conventional proximal functionalization, remote transformations enable bond formation at distal sites either through spatial control or by exploiting molecular architecture."
     ],
@@ -4151,8 +4143,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-28",
-    "title": "IL-28: Insight into the Photocatalytic Selectivity of Sulphur Dots for Competitive H2 and H2O2 Production",
+    "id": "icscs26-d2-il-29",
+    "title": "IL-29: Insight into the Photocatalytic Selectivity of Sulphur Dots for Competitive H2 and H2O2 Production",
     "track": "Session 8B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "17:00 – 17:20",
@@ -4176,8 +4168,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-26",
-    "title": "IL-26: Invited Lecture — Raja Angamuthu",
+    "id": "icscs26-d2-il-27",
+    "title": "IL-27: Invited Lecture — Raja Angamuthu",
     "track": "Session 8A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "17:20 – 17:40",
@@ -4189,9 +4181,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-raja-angamuthu"
     ],
-    "description": "Session 8A (Hall 1 · Chairperson: Masanori Shigeno, Tohoku University). Invited Lecture by Raja Angamuthu (IIT Kanpur).",
+    "description": "Session 8A (Hall 1 · Chairperson: Masanori Shigeno, Tohoku Univ.). Invited Lecture by Raja Angamuthu (IIT Kanpur).",
     "takeaways": [
-      "Chairperson: Masanori Shigeno, Tohoku University",
+      "Chairperson: Masanori Shigeno, Tohoku Univ.",
       "Invited Lecture",
       "IIT Kanpur"
     ],
@@ -4201,8 +4193,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-29",
-    "title": "IL-29: Organometallic Therapeutics: From Molecular Design to Biomedical Applications",
+    "id": "icscs26-d2-il-30",
+    "title": "IL-30: Organometallic Therapeutics: From Molecular Design to Biomedical Applications",
     "track": "Session 8B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "17:20 – 17:40",
@@ -4226,8 +4218,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-27",
-    "title": "IL-27: Invited Lecture — Pradipta Purkayastha",
+    "id": "icscs26-d2-il-28",
+    "title": "IL-28: Invited Lecture — Pradipta Purkayastha",
     "track": "Session 8A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "17:40 – 18:00",
@@ -4239,9 +4231,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "oc-pradipta-purkayastha"
     ],
-    "description": "Session 8A (Hall 1 · Chairperson: Masanori Shigeno, Tohoku University). Invited Lecture by Pradipta Purkayastha (IISER Kolkata).",
+    "description": "Session 8A (Hall 1 · Chairperson: Masanori Shigeno, Tohoku Univ.). Invited Lecture by Pradipta Purkayastha (IISER Kolkata).",
     "takeaways": [
-      "Chairperson: Masanori Shigeno, Tohoku University",
+      "Chairperson: Masanori Shigeno, Tohoku Univ.",
       "Invited Lecture",
       "IISER Kolkata"
     ],
@@ -4251,8 +4243,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-30",
-    "title": "IL-30: Completely o-Phenylene Bridged Aza Macrocycles and Their Redox Active Metal Mediated Transformations for Sustainable Catalytic Applications",
+    "id": "icscs26-d2-il-31",
+    "title": "IL-31: Completely o-Phenylene Bridged Aza Macrocycles and Their Redox Active Metal Mediated Transformations for Sustainable Catalytic Applications",
     "track": "Session 8B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "17:40 – 18:00",
@@ -4276,8 +4268,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-31",
-    "title": "IL-31: TMD Nano-catalyst in Photo-mediated Organic Transformations",
+    "id": "icscs26-d2-il-32",
+    "title": "IL-32: TMD Nano-catalyst in Photo-mediated Organic Transformations",
     "track": "Session 9A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "18:00 – 18:20",
@@ -4301,24 +4293,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-34",
-    "title": "IL-34: Engineering Heterointerfaces to Manifest Selective and Efficient Solar Fuel Generation",
+    "id": "icscs26-d2-il-35",
+    "title": "IL-35: Intermolecular Excited-State Reorganization Enables Efficient Two-Photon Response in Fused Organic Chromophores",
     "track": "Session 9B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "18:00 – 18:20",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Y. S. Chaudhary",
+    "speakerName": "Debdas Ray",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IMMT Bhubaneswar",
-    "speakerId": "spk-y-s-chaudhary",
+    "speakerCompany": "Shiv Nadar University",
+    "speakerId": "spk-debdas-ray",
     "speakerIds": [
-      "spk-y-s-chaudhary"
+      "spk-debdas-ray"
     ],
-    "description": "Session 9B (Hall 2 · Chairperson: Debasish Haldar, IISER Kolkata). Extensive research has focused on developing electrocatalysts and photocatalysts with appropriate band-edge positions to drive key fuel-forming reactions. The overall efficiency of these processes is largely governed by intriguing phenomena such as charge-carrier separation, charge-transfer kinetics, and surface-reaction dynamics.",
+    "description": "Session 9B (Hall 2 · Chairperson: Debasish Haldar, IISER Kolkata). Sustainable chemical technologies increasingly require functional organic materials that combine high optical efficiency with tunable excited-state behavior and minimal structural complexity. Here, we show that intermolecular excited-state reorganization can be harnessed to control nonlinear optical response in two rigid fused donor–acceptor–donor chromophores, symmetric CCTN and unsymmetric FCTN.",
     "takeaways": [
       "Chairperson: Debasish Haldar, IISER Kolkata",
-      "Extensive research has focused on developing electrocatalysts and photocatalysts with appropriate band-edge positions to drive key fuel-forming reactions.",
-      "The overall efficiency of these processes is largely governed by intriguing phenomena such as charge-carrier separation, charge-transfer kinetics, and surface-reaction dynamics."
+      "Sustainable chemical technologies increasingly require functional organic materials that combine high optical efficiency with tunable excited-state behavior and minimal structural complexity.",
+      "Here, we show that intermolecular excited-state reorganization can be harnessed to control nonlinear optical response in two rigid fused donor–acceptor–donor chromophores, symmetric CCTN and unsymmetric FCTN."
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -4326,8 +4318,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-32",
-    "title": "IL-32: Invited Lecture — Majid Ahmed Ganie",
+    "id": "icscs26-d2-il-33",
+    "title": "IL-33: Invited Lecture — Majid Ahmed Ganie",
     "track": "Session 9A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "18:20 – 18:40",
@@ -4351,8 +4343,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-35",
-    "title": "IL-35: Waste to wealth: Upgradation of waste polystyrene to hypercrosslinked polymer-based heterogeneous catalyst",
+    "id": "icscs26-d2-il-36",
+    "title": "IL-36: Waste to wealth: Upgradation of waste polystyrene to hypercrosslinked polymer-based heterogeneous catalyst",
     "track": "Session 9B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "18:20 – 18:40",
@@ -4376,8 +4368,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-33",
-    "title": "IL-33: Organic Photochemistry and Semiconductor Technology: Entwined Twins",
+    "id": "icscs26-d2-il-34",
+    "title": "IL-34: Organic Photochemistry and Semiconductor Technology: Entwined Twins",
     "track": "Session 9A · Hall 1 · Invited Lecture",
     "day": 2,
     "timeRange": "18:40 – 19:00",
@@ -4401,8 +4393,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d2-il-36",
-    "title": "IL-36: Drug design, Synthesis and study of novel pharmaceuticals agents",
+    "id": "icscs26-d2-il-37",
+    "title": "IL-37: Drug design, Synthesis and study of novel pharmaceuticals agents",
     "track": "Session 9B · Hall 2 · Invited Lecture",
     "day": 2,
     "timeRange": "18:40 – 19:00",
@@ -4431,16 +4423,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Social & Dining",
     "day": 2,
     "timeRange": "19:30 – 22:30",
-    "room": "Dining Hall & Lawns, Swosti Chilika Resort",
-    "speakerName": "All Delegates & Speakers",
-    "speakerDesignation": "Gala Banquet",
+    "room": "Resort Banquet Hall",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Official ICSCS 2026 Banquet Dinner at Swosti Chilika Resort.",
+    "description": "Official ICSCS 2026 Conference Banquet Dinner.",
     "takeaways": [
-      "Banquet dinner",
-      "Networking"
+      "Conference Banquet & Cultural Evening"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -4448,8 +4439,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-37",
-    "title": "IL-37: Radical Relay-Driven Annulations: Strategies for Molecular Complexity",
+    "id": "icscs26-d3-il-38",
+    "title": "IL-38: Radical Relay-Driven Annulations: Strategies for Molecular Complexity",
     "track": "Session 10A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "09:30 – 09:50",
@@ -4473,8 +4464,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-40",
-    "title": "IL-40: A Sustainable Approach for Decarboxylative Acylation of Unsaturated Hydrocarbons with α-Oxocarboxylic acid via Csp2-Csp2 Cross-Coupling under Visible-Light Irradiation",
+    "id": "icscs26-d3-il-41",
+    "title": "IL-41: A Sustainable Approach for Decarboxylative Acylation of Unsaturated Hydrocarbons with α-Oxocarboxylic acid via Csp2-Csp2 Cross-Coupling under Visible-Light Irradiation",
     "track": "Session 10B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "09:30 – 09:50",
@@ -4498,8 +4489,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-38",
-    "title": "IL-38: Sustainable Strategies in Organic Chemistry: From Stereoselective Synthesis to Mechanochemistry",
+    "id": "icscs26-d3-il-39",
+    "title": "IL-39: Sustainable Strategies in Organic Chemistry: From Stereoselective Synthesis to Mechanochemistry",
     "track": "Session 10A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "09:50 – 10:10",
@@ -4523,8 +4514,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-41",
-    "title": "IL-41: Main-Group Metals in Sustainable Catalysis: From Molecular Design to Reactivity",
+    "id": "icscs26-d3-il-42",
+    "title": "IL-42: Main-Group Metals in Sustainable Catalysis: From Molecular Design to Reactivity",
     "track": "Session 10B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "09:50 – 10:10",
@@ -4548,8 +4539,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-39",
-    "title": "IL-39: Multifunctional Supramolecular Chemistry of a Bis(7-amido-1H-indole-2-carboxamide) System",
+    "id": "icscs26-d3-il-40",
+    "title": "IL-40: Multifunctional Supramolecular Chemistry of a Bis(7-amido-1H-indole-2-carboxamide) System",
     "track": "Session 10A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "10:10 – 10:30",
@@ -4573,8 +4564,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-42",
-    "title": "IL-42: Reaching Remote C(sp³)–H Bonds with Visible Light",
+    "id": "icscs26-d3-il-43",
+    "title": "IL-43: Reaching Remote C(sp³)–H Bonds with Visible Light",
     "track": "Session 10B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "10:10 – 10:30",
@@ -4598,8 +4589,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-43",
-    "title": "IL-43: Generating (Chiro)optical, Morphological and Mechanical Changes Through Enantioselective Interactions",
+    "id": "icscs26-d3-il-44",
+    "title": "IL-44: Generating (Chiro)optical, Morphological and Mechanical Changes Through Enantioselective Interactions",
     "track": "Session 11A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "10:30 – 10:50",
@@ -4623,8 +4614,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-46",
-    "title": "IL-46: C-H Functionalization through Diverse Proton-Coupled Electron Transfer (PCET) Mechanisms",
+    "id": "icscs26-d3-il-47",
+    "title": "IL-47: C-H Functionalization through Diverse Proton-Coupled Electron Transfer (PCET) Mechanisms",
     "track": "Session 11B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "10:30 – 10:50",
@@ -4636,9 +4627,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-amit-paul"
     ],
-    "description": "Session 11B (Hall 2 · Chairperson: Ved Prakash Singh, Mizoram University). Dimerized 1,3-dicarbonyls are important building blocks for various natural products. Hence, green electrochemical synthesis of such molecules are of great interest.",
+    "description": "Session 11B (Hall 2 · Chairperson: Ved Prakash Singh, Mizoram Univ.). Dimerized 1,3-dicarbonyls are important building blocks for various natural products. Hence, green electrochemical synthesis of such molecules are of great interest.",
     "takeaways": [
-      "Chairperson: Ved Prakash Singh, Mizoram University",
+      "Chairperson: Ved Prakash Singh, Mizoram Univ.",
       "Dimerized 1,3-dicarbonyls are important building blocks for various natural products.",
       "Hence, green electrochemical synthesis of such molecules are of great interest."
     ],
@@ -4648,8 +4639,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-44",
-    "title": "IL-44: Expanding the Frontiers of Cyclopropenium Cation Catalysis: Activation of Alkenes and Alkynes",
+    "id": "icscs26-d3-il-45",
+    "title": "IL-45: Expanding the Frontiers of Cyclopropenium Cation Catalysis: Activation of Alkenes and Alkynes",
     "track": "Session 11A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "10:50 – 11:10",
@@ -4673,8 +4664,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-47",
-    "title": "IL-47: Electro-Catalytic, Site-Selective C-C Bond Constructions via N-Centered Radical Translocation",
+    "id": "icscs26-d3-il-48",
+    "title": "IL-48: Electro-Catalytic, Site-Selective C-C Bond Constructions via N-Centered Radical Translocation",
     "track": "Session 11B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "10:50 – 11:10",
@@ -4686,9 +4677,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-satpal-singh-badsara"
     ],
-    "description": "Session 11B (Hall 2 · Chairperson: Ved Prakash Singh, Mizoram University). Carbon-carbon bond formation is central to building complex molecules. Conventional methods depend on expensive, unsustainable metal catalysts and oxidants that produce waste and environmental concerns.",
+    "description": "Session 11B (Hall 2 · Chairperson: Ved Prakash Singh, Mizoram Univ.). Carbon-carbon bond formation is central to building complex molecules. Conventional methods depend on expensive, unsustainable metal catalysts and oxidants that produce waste and environmental concerns.",
     "takeaways": [
-      "Chairperson: Ved Prakash Singh, Mizoram University",
+      "Chairperson: Ved Prakash Singh, Mizoram Univ.",
       "Carbon-carbon bond formation is central to building complex molecules.",
       "Conventional methods depend on expensive, unsustainable metal catalysts and oxidants that produce waste and environmental concerns."
     ],
@@ -4698,8 +4689,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-45",
-    "title": "IL-45: Harnessing the Power of Visible-Light Catalysis to Access Diverse Molecular Scaffolds",
+    "id": "icscs26-d3-il-46",
+    "title": "IL-46: Harnessing the Power of Visible-Light Catalysis to Access Diverse Molecular Scaffolds",
     "track": "Session 11A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "11:10 – 11:30",
@@ -4723,8 +4714,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-48",
-    "title": "IL-48: Humidity-Dependent CO₂ Adsorption in Covalent Organic Frameworks: A Transition-Matrix Monte Carlo and MPD-Weighted GCMC Approach",
+    "id": "icscs26-d3-il-49",
+    "title": "IL-49: Humidity-Dependent CO₂ Adsorption in Covalent Organic Frameworks: A Transition-Matrix Monte Carlo and MPD-Weighted GCMC Approach",
     "track": "Session 11B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "11:10 – 11:30",
@@ -4736,9 +4727,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-snehasis-das-chakraborty"
     ],
-    "description": "Session 11B (Hall 2 · Chairperson: Ved Prakash Singh, Mizoram University). Water strongly influences gas adsorption in porous materials, yet accurately describing CO₂ adsorption under humid conditions remains challenging. Of the coupled behavior of water and gas molecules within the pore space.",
+    "description": "Session 11B (Hall 2 · Chairperson: Ved Prakash Singh, Mizoram Univ.). Water strongly influences gas adsorption in porous materials, yet accurately describing CO₂ adsorption under humid conditions remains challenging. Of the coupled behavior of water and gas molecules within the pore space.",
     "takeaways": [
-      "Chairperson: Ved Prakash Singh, Mizoram University",
+      "Chairperson: Ved Prakash Singh, Mizoram Univ.",
       "Water strongly influences gas adsorption in porous materials, yet accurately describing CO₂ adsorption under humid conditions remains challenging.",
       "Of the coupled behavior of water and gas molecules within the pore space."
     ],
@@ -4752,10 +4743,10 @@ export const INITIAL_SESSIONS: Session[] = [
     "title": "Tea / Coffee Break",
     "track": "Break",
     "day": 3,
-    "timeRange": "11:30 – 11:50",
-    "room": "Pre-Function Foyer, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Refreshments",
+    "timeRange": "11:30 – 12:00",
+    "room": "Resort Lounge",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
@@ -4769,29 +4760,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-14",
-    "title": "Group Photo Session",
-    "track": "Community",
-    "day": 3,
-    "timeRange": "11:50 – 12:00",
-    "room": "Central Lawn, Swosti Chilika Resort",
-    "speakerName": "All Delegates, Speakers & Organizers",
-    "speakerDesignation": "Group Photograph",
-    "speakerCompany": "Swosti Chilika Resort",
-    "speakerId": "",
-    "speakerIds": [],
-    "description": "Conference group photo session.",
-    "takeaways": [
-      "Group photograph"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d3-il-49",
-    "title": "IL-49: Hierarchical Assembly of Foldable Polyurethanes and Functional Biomaterials",
+    "id": "icscs26-d3-il-50",
+    "title": "IL-50: Hierarchical Assembly of Foldable Polyurethanes and Functional Biomaterials",
     "track": "Session 12A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "12:00 – 12:20",
@@ -4815,8 +4785,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-52",
-    "title": "IL-52: Novel Synthetic Strategies for the Synthesis of Bioactive Compounds via Sulfoxonium Ylides",
+    "id": "icscs26-d3-il-53",
+    "title": "IL-53: Novel Synthetic Strategies for the Synthesis of Bioactive Compounds via Sulfoxonium Ylides",
     "track": "Session 12B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "12:00 – 12:20",
@@ -4828,9 +4798,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-satyendra-pandey"
     ],
-    "description": "Session 12B (Hall 2 · Chairperson: Amit Kumar, IIT Patna). Transition-metal-catalyzed transformations of sulfoxonium ylides have emerged as powerful synthetic tools for the construction of diverse heterocyclic frameworks. Despite significant advances in this field, the synthetic potential of sulfoxonium ylides under metal-free conditions remains relatively underexplored.",
+    "description": "Session 12B (Hall 2 · Chairperson: Jonas Žurauskas, Vilnius University). Transition-metal-catalyzed transformations of sulfoxonium ylides have emerged as powerful synthetic tools for the construction of diverse heterocyclic frameworks. Despite significant advances in this field, the synthetic potential of sulfoxonium ylides under metal-free conditions remains relatively underexplored.",
     "takeaways": [
-      "Chairperson: Amit Kumar, IIT Patna",
+      "Chairperson: Jonas Žurauskas, Vilnius University",
       "Transition-metal-catalyzed transformations of sulfoxonium ylides have emerged as powerful synthetic tools for the construction of diverse heterocyclic frameworks.",
       "Despite significant advances in this field, the synthetic potential of sulfoxonium ylides under metal-free conditions remains relatively underexplored."
     ],
@@ -4840,8 +4810,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-50",
-    "title": "IL-50: Invited Lecture — Rajesh Vishwanathan",
+    "id": "icscs26-d3-il-51",
+    "title": "IL-51: Invited Lecture — Rajesh Vishwanathan",
     "track": "Session 12A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "12:20 – 12:40",
@@ -4865,8 +4835,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-53",
-    "title": "IL-53: Synthetic Exploration and Mechanistic Insights into Cyclopentanulation Strategy involving Donor–Acceptor Cyclopropanes",
+    "id": "icscs26-d3-il-54",
+    "title": "IL-54: Synthetic Exploration and Mechanistic Insights into Cyclopentanulation Strategy involving Donor–Acceptor Cyclopropanes",
     "track": "Session 12B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "12:20 – 12:40",
@@ -4878,9 +4848,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-koena-ghosh"
     ],
-    "description": "Session 12B (Hall 2 · Chairperson: Amit Kumar, IIT Patna). Donor–acceptor cyclopropanes (DACs) serve as potent three-carbon building blocks whose ring strain and vicinal 'push–pull' electronic effects drive facile ring-opening and annulation reactions with nucleophiles or electron-rich partners under Lewis acid, Bronsted acid, or H-bond donor catalysis. This lecture discusses recent thermal and photolytic methodologies from our group utilizing DACs and deconjugated butenolides to construct medicinally valuable lactone- and indole-based molecular architectures.",
+    "description": "Session 12B (Hall 2 · Chairperson: Jonas Žurauskas, Vilnius University). Donor–acceptor cyclopropanes (DACs) serve as potent three-carbon building blocks whose ring strain and vicinal 'push–pull' electronic effects drive facile ring-opening and annulation reactions with nucleophiles or electron-rich partners under Lewis acid, Bronsted acid, or H-bond donor catalysis. This lecture discusses recent thermal and photolytic methodologies from our group utilizing DACs and deconjugated butenolides to construct medicinally valuable lactone- and indole-based molecular architectures.",
     "takeaways": [
-      "Chairperson: Amit Kumar, IIT Patna",
+      "Chairperson: Jonas Žurauskas, Vilnius University",
       "Invited Lecture",
       "Presidency University"
     ],
@@ -4890,8 +4860,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-51",
-    "title": "IL-51: Radical-Based Transformations Mediated by Carboxylic Acids",
+    "id": "icscs26-d3-il-52",
+    "title": "IL-52: Radical-Based Transformations Mediated by Carboxylic Acids",
     "track": "Session 12A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "12:40 – 13:00",
@@ -4915,8 +4885,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-54",
-    "title": "IL-54: Contrasting Effects of Saccharides and Alcohols on Lipid Membrane Organization and Stability",
+    "id": "icscs26-d3-il-55",
+    "title": "IL-55: Contrasting Effects of Saccharides and Alcohols on Lipid Membrane Organization and Stability",
     "track": "Session 12B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "12:40 – 13:00",
@@ -4928,9 +4898,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-madhurima-jana"
     ],
-    "description": "Session 12B (Hall 2 · Chairperson: Amit Kumar, IIT Patna). Under acute intoxication, alcohols can profoundly alter membrane structure and dynamics by disrupting lipid organization, acyl-chain packing, phase behavior, and overall membrane stability. Its ability to partition into the lipid bilayer, including the hydrophobic membrane core, can increase chain disorder and perturb membrane integrity.",
+    "description": "Session 12B (Hall 2 · Chairperson: Jonas Žurauskas, Vilnius University). Under acute intoxication, alcohols can profoundly alter membrane structure and dynamics by disrupting lipid organization, acyl-chain packing, phase behavior, and overall membrane stability. Its ability to partition into the lipid bilayer, including the hydrophobic membrane core, can increase chain disorder and perturb membrane integrity.",
     "takeaways": [
-      "Chairperson: Amit Kumar, IIT Patna",
+      "Chairperson: Jonas Žurauskas, Vilnius University",
       "Under acute intoxication, alcohols can profoundly alter membrane structure and dynamics by disrupting lipid organization, acyl-chain packing, phase behavior, and overall membrane stability.",
       "Its ability to partition into the lipid bilayer, including the hydrophobic membrane core, can increase chain disorder and perturb membrane integrity."
     ],
@@ -4941,19 +4911,19 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d3-21",
-    "title": "Lunch Break",
+    "title": "Lunch & Networking",
     "track": "Break",
     "day": 3,
-    "timeRange": "13:00 – 14:00",
-    "room": "Dining Hall, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Buffet Lunch",
+    "timeRange": "13:00 – 14:40",
+    "room": "Dining Hall & Lounge",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Afternoon buffet lunch.",
+    "description": "Lunch break and afternoon scientific networking.",
     "takeaways": [
-      "Lunch break"
+      "Networking & poster discussions"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -4961,20 +4931,23 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-22",
-    "title": "Networking",
-    "track": "Community",
+    "id": "icscs26-d3-il-56",
+    "title": "IL-56: Invited Lecture — Prof. Raja Shunmugam",
+    "track": "Session 13A · Hall 1 · Invited Lecture",
     "day": 3,
-    "timeRange": "14:00 – 15:00",
-    "room": "Central Courtyard & Lawns, Swosti Chilika Resort",
-    "speakerName": "All Delegates & Speakers",
-    "speakerDesignation": "Academic Networking",
-    "speakerCompany": "Swosti Chilika Resort",
-    "speakerId": "",
-    "speakerIds": [],
-    "description": "Dedicated one-hour scientific networking session across delegates, speakers, and researchers.",
+    "timeRange": "14:40 – 15:00",
+    "room": "Hall 1, Swosti Chilika Resort",
+    "speakerName": "Prof. Raja Shunmugam",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "IISER Kolkata",
+    "speakerId": "spk-raja-shunmugam",
+    "speakerIds": [
+      "spk-raja-shunmugam"
+    ],
+    "description": "Session 13A (Hall 1 · Chairperson: R. Vijaya Anand, IISER Mohali). Invited Lecture by Prof. Raja Shunmugam (Department of Chemical Sciences, IISER Kolkata).",
     "takeaways": [
-      "Delegate & speaker networking"
+      "Chairperson: R. Vijaya Anand, IISER Mohali",
+      "Invited Lecture by Prof. Raja Shunmugam (IISER Kolkata)"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -4982,8 +4955,33 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-55",
-    "title": "IL-55: When Nucleic Acids Direct Chemical Reactions: Emerging Strategies in Organic Synthesis",
+    "id": "icscs26-d3-il-58",
+    "title": "IL-58: C-C, C-N, C-O and C-S Bond Formation Reactions in Water Microdroplets",
+    "track": "Session 13B · Hall 2 · Invited Lecture",
+    "day": 3,
+    "timeRange": "14:40 – 15:00",
+    "room": "Hall 2, Swosti Chilika Resort",
+    "speakerName": "Elumalai Gnanamani",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "IIT Roorkee",
+    "speakerId": "spk-elumalai-gnanamani",
+    "speakerIds": [
+      "spk-elumalai-gnanamani"
+    ],
+    "description": "Session 13B (Hall 2 · Chairperson: Amit Kumar, IIT Patna). Water microdroplets display unique interfacial chemical reactivity absent in bulk aqueous solution. The strong electric field at the water–gas interface promotes spontaneous formation of hydrogen peroxide and reactive hydroxyl radical species, which we have trapped using radical scavengers to uncover underlying mechanisms. Exploiting the high reactivity of these interfacial radicals, our group has developed direct pharmaceutical syntheses, polymerization processes, and diverse C–C, C–N, C–O, and C–S bond-forming reactions in aqueous microdroplets.",
+    "takeaways": [
+      "Chairperson: Amit Kumar, IIT Patna",
+      "Invited Lecture",
+      "IIT Roorkee"
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d3-il-57",
+    "title": "IL-57: When Nucleic Acids Direct Chemical Reactions: Emerging Strategies in Organic Synthesis",
     "track": "Session 13A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "15:00 – 15:20",
@@ -5007,8 +5005,8 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-58",
-    "title": "IL-58: Synergistic approach for improved photocatalytic performance via tailored nanostructure heterojunction interface",
+    "id": "icscs26-d3-il-59",
+    "title": "IL-59: Synergistic approach for improved photocatalytic performance via tailored nanostructure heterojunction interface",
     "track": "Session 13B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "15:00 – 15:20",
@@ -5020,9 +5018,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-sudeshna-chattopadhyay"
     ],
-    "description": "Session 13B (Hall 2 · Chairperson: Prasenjit Mal, NISER Bhubaneswar). Downsizing of materials in nanoscale leads to the development of functional nanomaterials and induces a spectrum of novel applications which are generally different when compared to materials in micro-range. Semiconducting nanomaterials confined in different dimensions is a versatile platform to investigate and build functional devices.",
+    "description": "Session 13B (Hall 2 · Chairperson: Amit Kumar, IIT Patna). Downsizing of materials in nanoscale leads to the development of functional nanomaterials and induces a spectrum of novel applications which are generally different when compared to materials in micro-range. Semiconducting nanomaterials confined in different dimensions is a versatile platform to investigate and build functional devices.",
     "takeaways": [
-      "Chairperson: Prasenjit Mal, NISER Bhubaneswar",
+      "Chairperson: Amit Kumar, IIT Patna",
       "Downsizing of materials in nanoscale leads to the development of functional nanomaterials and induces a spectrum of novel applications which are generally different when compared to materials in micro-range.",
       "Semiconducting nanomaterials confined in different dimensions is a versatile platform to investigate and build functional devices."
     ],
@@ -5032,9 +5030,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-56",
-    "title": "IL-56: Crystalline vs. Amorphous Redox-Active Materials for Sodium-Ion Battery Electrodes",
-    "track": "Session 13A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-60",
+    "title": "IL-60: Crystalline vs. Amorphous Redox-Active Materials for Sodium-Ion Battery Electrodes",
+    "track": "Session 14A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "15:20 – 15:40",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5045,9 +5043,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-abhijit-patra"
     ],
-    "description": "Session 13A (Hall 1 · Chairperson: R. Vijaya Anand, IISER Mohali). Sodium-ion batteries (SIBs) are emerging as a promising alternative to lithium-ion batteries owing to the natural abundance, low cost, and comparable redox potentials of sodium. However, conventional graphite anodes are unsuitable for SIBs; the intercalation of Na⁺ ions into graphite is thermodynamically unfavorable.",
+    "description": "Session 14A (Hall 1 · Chairperson: Rojalin Sahu, KIIT Bhubaneswar). Sodium-ion batteries (SIBs) are emerging as a promising alternative to lithium-ion batteries owing to the natural abundance, low cost, and comparable redox potentials of sodium. However, conventional graphite anodes are unsuitable for SIBs; the intercalation of Na⁺ ions into graphite is thermodynamically unfavorable.",
     "takeaways": [
-      "Chairperson: R. Vijaya Anand, IISER Mohali",
+      "Chairperson: Rojalin Sahu, KIIT Bhubaneswar",
       "Sodium-ion batteries (SIBs) are emerging as a promising alternative to lithium-ion batteries owing to the natural abundance, low cost, and comparable redox potentials of sodium.",
       "However, conventional graphite anodes are unsuitable for SIBs; the intercalation of Na⁺ ions into graphite is thermodynamically unfavorable."
     ],
@@ -5057,9 +5055,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-59",
-    "title": "IL-59: Two-Dimensional Macromolecular Assemblies: From Structure to Functions",
-    "track": "Session 13B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-62",
+    "title": "IL-62: Two-Dimensional Macromolecular Assemblies: From Structure to Functions",
+    "track": "Session 14B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "15:20 – 15:40",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5070,9 +5068,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-anindita-das"
     ],
-    "description": "Session 13B (Hall 2 · Chairperson: Prasenjit Mal, NISER Bhubaneswar). Precision two-dimensional (2D) architectures with tunable surface functionality, generated via a bottom-up self-assembly approach, remain a significant challenge. Achieving this concurrently requires control over dimensionality, internal order for structural rigidity, and an organized, periodic placement of the active groups on the surface.",
+    "description": "Session 14B (Hall 2 · Chairperson: Amit Paul, IISER Bhopal). Precision two-dimensional (2D) architectures with tunable surface functionality, generated via a bottom-up self-assembly approach, remain a significant challenge. Achieving this concurrently requires control over dimensionality, internal order for structural rigidity, and an organized, periodic placement of the active groups on the surface.",
     "takeaways": [
-      "Chairperson: Prasenjit Mal, NISER Bhubaneswar",
+      "Chairperson: Amit Paul, IISER Bhopal",
       "Precision two-dimensional (2D) architectures with tunable surface functionality, generated via a bottom-up self-assembly approach, remain a significant challenge.",
       "Achieving this concurrently requires control over dimensionality, internal order for structural rigidity, and an organized, periodic placement of the active groups on the surface."
     ],
@@ -5082,9 +5080,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-57",
-    "title": "IL-57: Invited Lecture — Sayan Bhattacharyya",
-    "track": "Session 13A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-61",
+    "title": "IL-61: Invited Lecture — Sayan Bhattacharyya",
+    "track": "Session 14A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "15:40 – 16:00",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5095,9 +5093,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-sayan-bhattacharyya"
     ],
-    "description": "Session 13A (Hall 1 · Chairperson: R. Vijaya Anand, IISER Mohali). Invited Lecture by Sayan Bhattacharyya (IISER Kolkata).",
+    "description": "Session 14A (Hall 1 · Chairperson: Rojalin Sahu, KIIT Bhubaneswar). Invited Lecture by Sayan Bhattacharyya (IISER Kolkata).",
     "takeaways": [
-      "Chairperson: R. Vijaya Anand, IISER Mohali",
+      "Chairperson: Rojalin Sahu, KIIT Bhubaneswar",
       "Invited Lecture",
       "IISER Kolkata"
     ],
@@ -5107,9 +5105,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-60",
-    "title": "IL-60: Development of Phosphine-based Ligands for Catalysis",
-    "track": "Session 13B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-63",
+    "title": "IL-63: Development of Phosphine-based Ligands for Catalysis",
+    "track": "Session 14B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "15:40 – 16:00",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5120,9 +5118,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-raja-mitra"
     ],
-    "description": "Session 13B (Hall 2 · Chairperson: Prasenjit Mal, NISER Bhubaneswar). The development of P^N and P^C classes of ligands and their catalytic properties is an emerging area of research. Tuning the electronic and steric properties of these ligands enables control over product selectivity and enhances catalytic activity.",
+    "description": "Session 14B (Hall 2 · Chairperson: Amit Paul, IISER Bhopal). The development of P^N and P^C classes of ligands and their catalytic properties is an emerging area of research. Tuning the electronic and steric properties of these ligands enables control over product selectivity and enhances catalytic activity.",
     "takeaways": [
-      "Chairperson: Prasenjit Mal, NISER Bhubaneswar",
+      "Chairperson: Amit Paul, IISER Bhopal",
       "The development of P^N and P^C classes of ligands and their catalytic properties is an emerging area of research.",
       "Tuning the electronic and steric properties of these ligands enables control over product selectivity and enhances catalytic activity."
     ],
@@ -5137,15 +5135,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Break",
     "day": 3,
     "timeRange": "16:00 – 16:30",
-    "room": "Pre-Function Foyer, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Refreshments",
+    "room": "Resort Lounge",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Afternoon tea and coffee break.",
+    "description": "Evening tea and coffee break.",
     "takeaways": [
-      "Refreshments & networking"
+      "Refreshments & discussion"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5155,18 +5153,18 @@ export const INITIAL_SESSIONS: Session[] = [
   {
     "id": "icscs26-d3-pl-09",
     "title": "PL-09: Photocatalysis for Sustainable Chemical Synthesis: Visible Light as a Clean Reagent",
-    "track": "Session 14A · Hall 1 · Plenary Lecture",
+    "track": "Session 15A · Hall 1 · Plenary Lecture",
     "day": 3,
     "timeRange": "16:30 – 16:55",
     "room": "Hall 1, Swosti Chilika Resort",
     "speakerName": "Prof. Burkhard König",
-    "speakerDesignation": "Full Professor of Organic Chemistry (Chair)",
+    "speakerDesignation": "Plenary Lecture",
     "speakerCompany": "University of Regensburg, Germany",
     "speakerId": "speaker-burkhard-konig",
     "speakerIds": [
       "speaker-burkhard-konig"
     ],
-    "description": "Session 14A (Hall 1 · Chairperson: Oliver Reiser, University of Regensburg). Cooperative photoredox catalytic systems, energy transfer, and dual-catalytic pathways using visible light for atom-economic sustainable organic synthesis.",
+    "description": "Session 15A (Hall 1 · Chairperson: Oliver Reiser, University of Regensburg). Cooperative photoredox catalytic systems, energy transfer, and dual-catalytic pathways using visible light for atom-economic sustainable organic synthesis.",
     "takeaways": [
       "Chairperson: Oliver Reiser, University of Regensburg",
       "Plenary Lecture",
@@ -5178,9 +5176,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-61",
-    "title": "IL-61: Exotic Supramolecular Polymers: From Robust G-Quadruplexes to Programmable Thermal Phase Transitions",
-    "track": "Session 14B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-64",
+    "title": "IL-64: Exotic Supramolecular Polymers: From Robust G-Quadruplexes to Programmable Thermal Phase Transitions",
+    "track": "Session 15B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "16:30 – 16:50",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5191,7 +5189,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-bimalendu-adhikari"
     ],
-    "description": "Session 14B (Hall 2 · Chairperson: Jyotirmayee Dash, IACS Kolkata). Supramolecular polymers (SPs) are non-covalent analogues of conventional polymers, constructed from small molecular building blocks connected through directional and reversible interactions. Although individually weak, these interactions can act cooperatively to generate one-dimensional assemblies with dynamic, adaptive, and stimuli-responsive properties.",
+    "description": "Session 15B (Hall 2 · Chairperson: Jyotirmayee Dash, IACS Kolkata). Supramolecular polymers (SPs) are non-covalent analogues of conventional polymers, constructed from small molecular building blocks connected through directional and reversible interactions. Although individually weak, these interactions can act cooperatively to generate one-dimensional assemblies with dynamic, adaptive, and stimuli-responsive properties.",
     "takeaways": [
       "Chairperson: Jyotirmayee Dash, IACS Kolkata",
       "Supramolecular polymers (SPs) are non-covalent analogues of conventional polymers, constructed from small molecular building blocks connected through directional and reversible interactions.",
@@ -5203,9 +5201,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-62",
-    "title": "IL-62: Unravelling the Molecular Mechanism of Phytochemicals Present in Traditional Medicine: Sustainable Natural Product-based Drug Discovery",
-    "track": "Session 14B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-65",
+    "title": "IL-65: Unravelling the Molecular Mechanism of Phytochemicals Present in Traditional Medicine: Sustainable Natural Product-based Drug Discovery",
+    "track": "Session 15B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "16:50 – 17:10",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5216,7 +5214,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-jhimli-bhattacharyya"
     ],
-    "description": "Session 14B (Hall 2 · Chairperson: Jyotirmayee Dash, IACS Kolkata). Traditional tribal medicine represents an invaluable source of natural bioactive compounds (phytochemicals) with considerable therapeutic potential. Despite the extensive use of medicinal plants in indigenous healthcare practices, their active constituents and underlying molecular mechanisms remain insufficiently understood.",
+    "description": "Session 15B (Hall 2 · Chairperson: Jyotirmayee Dash, IACS Kolkata). Traditional tribal medicine represents an invaluable source of natural bioactive compounds (phytochemicals) with considerable therapeutic potential. Despite the extensive use of medicinal plants in indigenous healthcare practices, their active constituents and underlying molecular mechanisms remain insufficiently understood.",
     "takeaways": [
       "Chairperson: Jyotirmayee Dash, IACS Kolkata",
       "Traditional tribal medicine represents an invaluable source of natural bioactive compounds (phytochemicals) with considerable therapeutic potential.",
@@ -5230,7 +5228,7 @@ export const INITIAL_SESSIONS: Session[] = [
   {
     "id": "icscs26-d3-pl-10",
     "title": "PL-10: New Opportunities for Sustainable Synthesis and Catalysis Enabled by Persistent Nitrogen-Centered Radicals",
-    "track": "Session 14A · Hall 1 · Plenary Lecture",
+    "track": "Session 15A · Hall 1 · Plenary Lecture",
     "day": 3,
     "timeRange": "16:55 – 17:20",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5241,7 +5239,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-tynchtyk-amatav"
     ],
-    "description": "Session 14A (Hall 1 · Chairperson: Oliver Reiser, University of Regensburg). While oxygen-centered persistent radicals such as TEMPO are widely used in sustainable synthesis, nitrogen-centered persistent radicals remain largely underexplored as redox mediators despite comparable stability, straightforward synthesis, and highly tunable redox properties. Recently, our lab demonstrated that Kuhn verdazyls act as efficient, tunable ground-state redox catalysts enabling organocatalytic redox-neutral C–H arylation, trifluoromethylation, and C–B bond formation reactions inaccessible with TEMPO, alongside unprecedented metal-free synthetic processes.",
+    "description": "Session 15A (Hall 1 · Chairperson: Oliver Reiser, University of Regensburg). While oxygen-centered persistent radicals such as TEMPO are widely used in sustainable synthesis, nitrogen-centered persistent radicals remain largely underexplored as redox mediators despite comparable stability, straightforward synthesis, and highly tunable redox properties. Recently, our lab demonstrated that Kuhn verdazyls act as efficient, tunable ground-state redox catalysts enabling organocatalytic redox-neutral C–H arylation, trifluoromethylation, and C–B bond formation reactions inaccessible with TEMPO, alongside unprecedented metal-free synthetic processes.",
     "takeaways": [
       "Chairperson: Oliver Reiser, University of Regensburg",
       "Plenary Lecture",
@@ -5253,24 +5251,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-63",
-    "title": "IL-63: Intermolecular Excited-State Reorganization Enables Efficient Two-Photon Response in Fused Organic Chromophores",
-    "track": "Session 14B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-66",
+    "title": "IL-66: Engineering Heterointerfaces to Manifest Selective and Efficient Solar Fuel Generation",
+    "track": "Session 15B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "17:10 – 17:30",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Debdas Ray",
+    "speakerName": "Y. S. Chaudhary",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "Shiv Nadar University",
-    "speakerId": "spk-debdas-ray",
+    "speakerCompany": "IMMT Bhubaneswar",
+    "speakerId": "spk-y-s-chaudhary",
     "speakerIds": [
-      "spk-debdas-ray"
+      "spk-y-s-chaudhary"
     ],
-    "description": "Session 14B (Hall 2 · Chairperson: Jyotirmayee Dash, IACS Kolkata). Sustainable chemical technologies increasingly require functional organic materials that combine high optical efficiency with tunable excited-state behavior and minimal structural complexity. Here, we show that intermolecular excited-state reorganization can be harnessed to control nonlinear optical response in two rigid fused donor–acceptor–donor chromophores, symmetric CCTN and unsymmetric FCTN.",
+    "description": "Session 15B (Hall 2 · Chairperson: Jyotirmayee Dash, IACS Kolkata). Extensive research has focused on developing electrocatalysts and photocatalysts with appropriate band-edge positions to drive key fuel-forming reactions. The overall efficiency of these processes is largely governed by intriguing phenomena such as charge-carrier separation, charge-transfer kinetics, and surface-reaction dynamics.",
     "takeaways": [
       "Chairperson: Jyotirmayee Dash, IACS Kolkata",
-      "Sustainable chemical technologies increasingly require functional organic materials that combine high optical efficiency with tunable excited-state behavior and minimal structural complexity.",
-      "Here, we show that intermolecular excited-state reorganization can be harnessed to control nonlinear optical response in two rigid fused donor–acceptor–donor chromophores, symmetric CCTN and unsymmetric FCTN."
+      "Extensive research has focused on developing electrocatalysts and photocatalysts with appropriate band-edge positions to drive key fuel-forming reactions.",
+      "The overall efficiency of these processes is largely governed by intriguing phenomena such as charge-carrier separation, charge-transfer kinetics, and surface-reaction dynamics."
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5278,9 +5276,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-ft-05",
-    "title": "FT-05: Flash Talk — Rama Kant Mishra",
-    "track": "Session 14A · Hall 1 · Flash Talk",
+    "id": "icscs26-d3-ft-03",
+    "title": "FT-03: Flash Talk — Rama Kant Mishra",
+    "track": "Session 15A · Hall 1 · Flash Talk",
     "day": 3,
     "timeRange": "17:20 – 17:30",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5291,7 +5289,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-rama-kant-mishra"
     ],
-    "description": "Session 14A (Hall 1 · Chairperson: Oliver Reiser, University of Regensburg). Flash Talk by Rama Kant Mishra (IIT Indore).",
+    "description": "Session 15A (Hall 1 · Chairperson: Oliver Reiser, University of Regensburg). Flash Talk by Rama Kant Mishra (IIT Indore).",
     "takeaways": [
       "Chairperson: Oliver Reiser, University of Regensburg",
       "Flash Talk",
@@ -5303,9 +5301,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-64",
-    "title": "IL-64: Critical Minerals Extraction and Pollutant Sequestration by MOFs+: Toward a Sustainable and Secure Future",
-    "track": "Session 15A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-67",
+    "title": "IL-67: Critical Minerals Extraction and Pollutant Sequestration by MOFs+: Toward a Sustainable and Secure Future",
+    "track": "Session 16A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "17:30 – 17:50",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5316,7 +5314,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-sujit-k-ghosh"
     ],
-    "description": "Session 15A (Hall 1 · Chairperson: Sayan Bhattacharyya, IISER Kolkata). Critical minerals (CMs) are indispensable to modern technologies and national security, yet their extraction and processing remain geographically concentrated, creating vulnerabilities in global supply chains. This is not only a national concern but a pressing global issue, as disruptions can affect industries worldwide.",
+    "description": "Session 16A (Hall 1 · Chairperson: Sayan Bhattacharyya, IISER Kolkata). Critical minerals (CMs) are indispensable to modern technologies and national security, yet their extraction and processing remain geographically concentrated, creating vulnerabilities in global supply chains. This is not only a national concern but a pressing global issue, as disruptions can affect industries worldwide.",
     "takeaways": [
       "Chairperson: Sayan Bhattacharyya, IISER Kolkata",
       "Critical minerals (CMs) are indispensable to modern technologies and national security, yet their extraction and processing remain geographically concentrated, creating vulnerabilities in global supply chains.",
@@ -5328,9 +5326,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-67",
-    "title": "IL-67: Designing Computational Models: Accuracy Where It Matters",
-    "track": "Session 15B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-70",
+    "title": "IL-70: Designing Computational Models: Accuracy Where It Matters",
+    "track": "Session 16B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "17:30 – 17:50",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5341,7 +5339,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-sangita-sen"
     ],
-    "description": "Session 15B (Hall 2 · Chairperson: Sudeshna Chattopadhyay, IIT Indore). Accurate computational modelling in molecular science is not simply a matter of using the most sophisticated method available. The appropriate level of theory depends on the scientific question, the nature of the electronic structure; the accuracy required to answer the question reliably.",
+    "description": "Session 16B (Hall 2 · Chairperson: Sudeshna Chattopadhyay, IIT Indore). Accurate computational modelling in molecular science is not simply a matter of using the most sophisticated method available. The appropriate level of theory depends on the scientific question, the nature of the electronic structure; the accuracy required to answer the question reliably.",
     "takeaways": [
       "Chairperson: Sudeshna Chattopadhyay, IIT Indore",
       "Accurate computational modelling in molecular science is not simply a matter of using the most sophisticated method available.",
@@ -5353,9 +5351,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-65",
-    "title": "IL-65: Organic Synthesis inside Peptide Mimetic Gel as Platform",
-    "track": "Session 15A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-68",
+    "title": "IL-68: Organic Synthesis inside Peptide Mimetic Gel as Platform",
+    "track": "Session 16A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "17:50 – 18:10",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5366,7 +5364,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-debasish-haldar"
     ],
-    "description": "Session 15A (Hall 1 · Chairperson: Sayan Bhattacharyya, IISER Kolkata). For chemical reaction, nature shows excellent selectivity and efficiency within definite confinement. Even the microorganisms are producing thousands of complicated chemicals with extreme selectivity and almost zero chemical waste.",
+    "description": "Session 16A (Hall 1 · Chairperson: Sayan Bhattacharyya, IISER Kolkata). For chemical reaction, nature shows excellent selectivity and efficiency within definite confinement. Even the microorganisms are producing thousands of complicated chemicals with extreme selectivity and almost zero chemical waste.",
     "takeaways": [
       "Chairperson: Sayan Bhattacharyya, IISER Kolkata",
       "For chemical reaction, nature shows excellent selectivity and efficiency within definite confinement.",
@@ -5378,24 +5376,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-68",
-    "title": "IL-68: Efficient and Controlled Singlet Oxygen Generation by Metal-free Pure Organic Materials and their Applications",
-    "track": "Session 15B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-71",
+    "title": "IL-71: gem-Difluoroallenes (DFA′s): From Unique Reactivity to New Synthetic Transformations",
+    "track": "Session 16B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "17:50 – 18:10",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Arunabha Thakur",
+    "speakerName": "M. Ramu Yadav",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "Jadavpur University",
-    "speakerId": "spk-arunabha-thakur",
+    "speakerCompany": "IIT Delhi",
+    "speakerId": "spk-m-ramu-yadav",
     "speakerIds": [
-      "spk-arunabha-thakur"
+      "spk-m-ramu-yadav"
     ],
-    "description": "Session 15B (Hall 2 · Chairperson: Sudeshna Chattopadhyay, IIT Indore). Aggregation enhanced singlet oxygen (1O2) generation is one of the most demanding noninvasive protocols for cancer treatment using photodynamic therapy (PDT) as the nanoaggregates often offer minimal damage to surrounding healthy tissues. However, the construction of metal-free pure organic amphiphiles that can simultaneously generate 1O2 with enhanced efficiency and have the ability to switch the 1O2 generation process with precise control in aggregated form is a challenging task.",
+    "description": "Session 16B (Hall 2 · Chairperson: Sudeshna Chattopadhyay, IIT Indore). Session 16B (Hall 2 · Chairperson: Sundaram Singh, IIT (BHU) Varanasi). Gem-Difluoroallenes (DFAs) combine the versatile chemistry of allenes with the distinctive electronic properties of a gem-difluoro group. Providing a unique platform for accessing fluorinated molecules with unusual reactivity and selectivity.",
     "takeaways": [
       "Chairperson: Sudeshna Chattopadhyay, IIT Indore",
-      "Aggregation enhanced singlet oxygen (1O2) generation is one of the most demanding noninvasive protocols for cancer treatment using photodynamic therapy (PDT) as the nanoaggregates often offer minimal damage to surrounding healthy tissues.",
-      "However, the construction of metal-free pure organic amphiphiles that can simultaneously generate 1O2 with enhanced efficiency and have the ability to switch the 1O2 generation process with precise control in aggregated form is a challenging task."
+      "Gem-Difluoroallenes (DFAs) combine the versatile chemistry of allenes with the distinctive electronic properties of a gem-difluoro group.",
+      "Providing a unique platform for accessing fluorinated molecules with unusual reactivity and selectivity."
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5403,9 +5401,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-66",
-    "title": "IL-66: β-Turn Peptides as a Platform for Highly Efficient Bioelectronic Materials",
-    "track": "Session 15A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-69",
+    "title": "IL-69: β-Turn Peptides as a Platform for Highly Efficient Bioelectronic Materials",
+    "track": "Session 16A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "18:10 – 18:30",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5416,7 +5414,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-aloke-das"
     ],
-    "description": "Session 15A (Hall 1 · Chairperson: Sayan Bhattacharyya, IISER Kolkata). Peptides provide a versatile molecular platform in which subtle variations in amino acid sequence precisely regulate secondary structure. Enabling the emergence of functional biomaterials with tailored properties.",
+    "description": "Session 16A (Hall 1 · Chairperson: Sayan Bhattacharyya, IISER Kolkata). Peptides provide a versatile molecular platform in which subtle variations in amino acid sequence precisely regulate secondary structure. Enabling the emergence of functional biomaterials with tailored properties.",
     "takeaways": [
       "Chairperson: Sayan Bhattacharyya, IISER Kolkata",
       "Peptides provide a versatile molecular platform in which subtle variations in amino acid sequence precisely regulate secondary structure.",
@@ -5428,9 +5426,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-69",
-    "title": "IL-69: Electronic Structure and Reactivity Correlation in Open-Shell Transition Metal Catalysis",
-    "track": "Session 15B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-72",
+    "title": "IL-72: Electronic Structure and Reactivity Correlation in Open-Shell Transition Metal Catalysis",
+    "track": "Session 16B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "18:10 – 18:30",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5441,7 +5439,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-bhaskar-mondal"
     ],
-    "description": "Session 15B (Hall 2 · Chairperson: Sudeshna Chattopadhyay, IIT Indore). Open-shell transition-metal catalysis underpins essential biochemical processes and a wide range of chemical transformations. However, elucidating the electronic structure of reactive intermediates and its correlation with reactivity remains a major challenge.",
+    "description": "Session 16B (Hall 2 · Chairperson: Sudeshna Chattopadhyay, IIT Indore). Open-shell transition-metal catalysis underpins essential biochemical processes and a wide range of chemical transformations. However, elucidating the electronic structure of reactive intermediates and its correlation with reactivity remains a major challenge.",
     "takeaways": [
       "Chairperson: Sudeshna Chattopadhyay, IIT Indore",
       "Open-shell transition-metal catalysis underpins essential biochemical processes and a wide range of chemical transformations.",
@@ -5453,9 +5451,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-70",
-    "title": "IL-70: Regulating Chemoselectivity by Controlling Electron-Transfer Stoichiometry",
-    "track": "Session 16A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-73",
+    "title": "IL-73: Regulating Chemoselectivity by Controlling Electron-Transfer Stoichiometry",
+    "track": "Session 17A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "18:30 – 18:50",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5466,7 +5464,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-suman-de-sarkar"
     ],
-    "description": "Session 16A (Hall 1 · Chairperson: Shyamapada Bannerjee, Sapala Organics). Chemoselectivity is a critical concept in organic synthesis, where precise control over the reactions occurring at different functional groups is essential. In the first part of the talk, a regio-divergent synthetic approach to access highly substituted pyrrole scaffolds will be illustrated.",
+    "description": "Session 17A (Hall 1 · Chairperson: Shyamapada Bannerjee, Sapala Organics). Chemoselectivity is a critical concept in organic synthesis, where precise control over the reactions occurring at different functional groups is essential. In the first part of the talk, a regio-divergent synthetic approach to access highly substituted pyrrole scaffolds will be illustrated.",
     "takeaways": [
       "Chairperson: Shyamapada Bannerjee, Sapala Organics",
       "Chemoselectivity is a critical concept in organic synthesis, where precise control over the reactions occurring at different functional groups is essential.",
@@ -5478,24 +5476,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-73",
-    "title": "IL-73: gem-Difluoroallenes (DFA′s): From Unique Reactivity to New Synthetic Transformations",
-    "track": "Session 16B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-75",
+    "title": "IL-75: Invited Lecture — Amlan K. Roy",
+    "track": "Session 17B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "18:30 – 18:50",
     "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "M. Ramu Yadav",
+    "speakerName": "Amlan K. Roy",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IIT Delhi",
-    "speakerId": "spk-m-ramu-yadav",
+    "speakerCompany": "IISER Kolkata",
+    "speakerId": "spk-amlan-k-roy",
     "speakerIds": [
-      "spk-m-ramu-yadav"
+      "spk-amlan-k-roy"
     ],
-    "description": "Session 16B (Hall 2 · Chairperson: Sundaram Singh, IIT (BHU) Varanasi). Gem-Difluoroallenes (DFAs) combine the versatile chemistry of allenes with the distinctive electronic properties of a gem-difluoro group. Providing a unique platform for accessing fluorinated molecules with unusual reactivity and selectivity.",
+    "description": "Session 17B (Hall 2 · Chairperson: Sundaram S. Singh, IIT BHU). Invited Lecture by Amlan K. Roy (IISER Kolkata).",
     "takeaways": [
-      "Chairperson: Sundaram Singh, IIT (BHU) Varanasi",
-      "Gem-Difluoroallenes (DFAs) combine the versatile chemistry of allenes with the distinctive electronic properties of a gem-difluoro group.",
-      "Providing a unique platform for accessing fluorinated molecules with unusual reactivity and selectivity."
+      "Chairperson: Sundaram S. Singh, IIT BHU",
+      "Invited Lecture",
+      "IISER Kolkata"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5503,9 +5501,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-71",
-    "title": "IL-71: Revisiting Aqueous Zinc Ion Batteries via Electrolyte Engineering using Biomolecule Additives",
-    "track": "Session 16A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d3-il-74",
+    "title": "IL-74: Revisiting Aqueous Zinc Ion Batteries via Electrolyte Engineering using Biomolecule Additives",
+    "track": "Session 17A · Hall 1 · Invited Lecture",
     "day": 3,
     "timeRange": "18:50 – 19:10",
     "room": "Hall 1, Swosti Chilika Resort",
@@ -5516,7 +5514,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-sanjib-das"
     ],
-    "description": "Session 16A (Hall 1 · Chairperson: Shyamapada Bannerjee, Sapala Organics). Rechargeable aqueous zinc-ion batteries (AZIBs) have emerged as promising candidates for next-generation energy storage systems owing to their inherent safety, low cost, environmental compatibility, and high theoretical capacity of metallic zinc. Despite these advantages, their practical implementation is hindered by several interrelated challenges.",
+    "description": "Session 17A (Hall 1 · Chairperson: Shyamapada Bannerjee, Sapala Organics). Rechargeable aqueous zinc-ion batteries (AZIBs) have emerged as promising candidates for next-generation energy storage systems owing to their inherent safety, low cost, environmental compatibility, and high theoretical capacity of metallic zinc. Despite these advantages, their practical implementation is hindered by several interrelated challenges.",
     "takeaways": [
       "Chairperson: Shyamapada Bannerjee, Sapala Organics",
       "Rechargeable aqueous zinc-ion batteries (AZIBs) have emerged as promising candidates for next-generation energy storage systems owing to their inherent safety, low cost, environmental compatibility, and high theoretical capacity of metallic zinc.",
@@ -5528,9 +5526,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d3-il-74",
-    "title": "IL-74: Palladium-Catalyzed Stereocontrolled Synthesis of S-Glycosides via Stereoretentive Cross-Coupling",
-    "track": "Session 16B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d3-il-76",
+    "title": "IL-76: Palladium-Catalyzed Stereocontrolled Synthesis of S-Glycosides via Stereoretentive Cross-Coupling",
+    "track": "Session 17B · Hall 2 · Invited Lecture",
     "day": 3,
     "timeRange": "18:50 – 19:10",
     "room": "Hall 2, Swosti Chilika Resort",
@@ -5541,61 +5539,11 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-abhijit-sau"
     ],
-    "description": "Session 16B (Hall 2 · Chairperson: Sundaram Singh, IIT (BHU) Varanasi). S-glycosides represent a valuable class of biomolecules owing to their exceptional hydrolytic stability, diverse biological activities, broad applications in natural product synthesis and glycomimetic design. Despite their importance, achieving stereo-controlled chemical synthesis of S-glycosides remains a significant challenge in organic chemistry.",
+    "description": "Session 17B (Hall 2 · Chairperson: Sundaram S. Singh, IIT BHU). Session 16B (Hall 2 · Chairperson: Sundaram Singh, IIT (BHU) Varanasi). S-glycosides represent a valuable class of biomolecules owing to their exceptional hydrolytic stability, diverse biological activities, broad applications in natural product synthesis and glycomimetic design. Despite their importance, achieving stereo-controlled chemical synthesis of S-glycosides remains a significant challenge in organic chemistry.",
     "takeaways": [
-      "Chairperson: Sundaram Singh, IIT (BHU) Varanasi",
+      "Chairperson: Sundaram S. Singh, IIT BHU",
       "S-glycosides represent a valuable class of biomolecules owing to their exceptional hydrolytic stability, diverse biological activities, broad applications in natural product synthesis and glycomimetic design.",
       "Despite their importance, achieving stereo-controlled chemical synthesis of S-glycosides remains a significant challenge in organic chemistry."
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d3-il-72",
-    "title": "IL-72: Invited Lecture — Jonas Žurauskas",
-    "track": "Session 16A · Hall 1 · Invited Lecture",
-    "day": 3,
-    "timeRange": "19:10 – 19:30",
-    "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Jonas Žurauskas",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "Vilnius University",
-    "speakerId": "spk-jonas-zurauskas",
-    "speakerIds": [
-      "spk-jonas-zurauskas"
-    ],
-    "description": "Session 16A (Hall 1 · Chairperson: Shyamapada Bannerjee, Sapala Organics). Invited Lecture by Jonas Žurauskas (Vilnius University).",
-    "takeaways": [
-      "Chairperson: Shyamapada Bannerjee, Sapala Organics",
-      "Invited Lecture",
-      "Vilnius University"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d3-il-75",
-    "title": "IL-75: Invited Lecture — Rosalin Sahu",
-    "track": "Session 16B · Hall 2 · Invited Lecture",
-    "day": 3,
-    "timeRange": "19:10 – 19:30",
-    "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Rosalin Sahu",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "KIIT Bhubaneswar",
-    "speakerId": "spk-rosalin-sahu",
-    "speakerIds": [
-      "spk-rosalin-sahu"
-    ],
-    "description": "Session 16B (Hall 2 · Chairperson: Sundaram Singh, IIT (BHU) Varanasi). Invited Lecture by Rosalin Sahu (KIIT Bhubaneswar).",
-    "takeaways": [
-      "Chairperson: Sundaram Singh, IIT (BHU) Varanasi",
-      "Invited Lecture",
-      "KIIT Bhubaneswar"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5608,65 +5556,15 @@ export const INITIAL_SESSIONS: Session[] = [
     "track": "Social & Dining",
     "day": 3,
     "timeRange": "19:30 – 22:30",
-    "room": "Dining Hall, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Evening Dinner",
+    "room": "Dining Hall",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Conference dinner at Swosti Chilika Resort.",
+    "description": "Conference dinner.",
     "takeaways": [
-      "Dinner"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d4-il-76",
-    "title": "IL-76: Invited Lecture — Indrajit Ghosh",
-    "track": "Session 17A · Hall 1 · Invited Lecture",
-    "day": 4,
-    "timeRange": "09:30 – 09:50",
-    "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Indrajit Ghosh",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "TU Ostrava",
-    "speakerId": "spk-indrajit-ghosh",
-    "speakerIds": [
-      "spk-indrajit-ghosh"
-    ],
-    "description": "Session 17A (Hall 1 · Chairperson: Manas K. Ghorai, IIT Kanpur). Invited Lecture by Indrajit Ghosh (TU Ostrava).",
-    "takeaways": [
-      "Chairperson: Manas K. Ghorai, IIT Kanpur",
-      "Invited Lecture",
-      "TU Ostrava"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d4-il-79",
-    "title": "IL-79: Sustainable Organic Synthesis for Advancing a Greener Future in Health and Agriculture",
-    "track": "Session 17B · Hall 2 · Invited Lecture",
-    "day": 4,
-    "timeRange": "09:30 – 09:50",
-    "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Laxmidhar Rout",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IISER Berhampur",
-    "speakerId": "spk-laxmidhar-rout",
-    "speakerIds": [
-      "spk-laxmidhar-rout"
-    ],
-    "description": "Session 17B (Hall 2 · Chairperson: Jhimli Bhattacharyya, NIT Nagaland). Sustainable organic synthesis focuses on environmentally benign and efficient catalytic methodologies for constructing biologically active molecules while minimizing ecological impact. Our research spans transition-metal catalysis, oxygen-bridged bimetallic catalysts ([M1–O–M2]), ligand-free C–X cross-coupling, and heterocyclic chemistry, with emphasis on natural product-inspired scaffolds and cotarnine-based anticancer agents for healthcare and agriculture. This talk presents the design, synthesis, characterization, control experiments, and DFT mechanistic studies of recyclable oxygen-bridged bimetallic catalysts in sustainable synthesis.",
-    "takeaways": [
-      "Chairperson: Jhimli Bhattacharyya, NIT Nagaland",
-      "Invited Lecture",
-      "IISER Berhampur"
+      "Dinner & delegate networking"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5675,10 +5573,85 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d4-il-77",
-    "title": "IL-77: CsPbBr3 Perovskite Nanocrystals in Visible-Light Photocatalysis",
-    "track": "Session 17A · Hall 1 · Invited Lecture",
+    "title": "IL-77: Invited Lecture — Jonas Žurauskas",
+    "track": "Session 18A · Hall 1 · Invited Lecture",
     "day": 4,
-    "timeRange": "09:50 – 10:10",
+    "timeRange": "09:00 – 09:25",
+    "room": "Hall 1, Swosti Chilika Resort",
+    "speakerName": "Jonas Žurauskas",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "Vilnius University",
+    "speakerId": "spk-jonas-zurauskas",
+    "speakerIds": [
+      "spk-jonas-zurauskas"
+    ],
+    "description": "Session 18A (Hall 1 · Chairperson: Manas K. Ghorai, IIT Kanpur). Invited Lecture by Jonas Žurauskas (Vilnius University).",
+    "takeaways": [
+      "Chairperson: Manas K. Ghorai, IIT Kanpur",
+      "Invited Lecture",
+      "Vilnius University"
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-il-79",
+    "title": "IL-79: Triazolyl-Pyridine Based Co(II) and Cu(I) complexes as Efficient Catalysts for N-alkylation Amines",
+    "track": "Session 18B · Hall 2 · Invited Lecture",
+    "day": 4,
+    "timeRange": "09:00 – 09:20",
+    "room": "Hall 2, Swosti Chilika Resort",
+    "speakerName": "Barun Jana",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "MNIT Jaipur",
+    "speakerId": "spk-barun-jana",
+    "speakerIds": [
+      "spk-barun-jana"
+    ],
+    "description": "Session 18B (Hall 2 · Chairperson: Prasenjit Mal, NISER Bhubaneswar). The development of sustainable catalytic systems based on 3d transition metals is crucial for promoting green and efficient organic synthesis. Herein, triazole-based Co(II) and Cu(I) complexes were developed as highly effective homogeneous catalysts for the N-alkylation of amines using readily available alcohols as coupling partners via the borrowing hydrogen (BH) methodology.",
+    "takeaways": [
+      "Chairperson: Prasenjit Mal, NISER Bhubaneswar",
+      "The development of sustainable catalytic systems based on 3d transition metals is crucial for promoting green and efficient organic synthesis.",
+      "Herein, triazole-based Co(II) and Cu(I) complexes were developed as highly effective homogeneous catalysts for the N-alkylation of amines using readily available alcohols as coupling partners via the borrowing hydrogen (BH) methodology."
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-il-80",
+    "title": "IL-80: Designing Materials for Multifunctional Energy Storage applications",
+    "track": "Session 18B · Hall 2 · Invited Lecture",
+    "day": 4,
+    "timeRange": "09:20 – 09:40",
+    "room": "Hall 2, Swosti Chilika Resort",
+    "speakerName": "Bikash K. Jena",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "IMMT Bhubaneswar",
+    "speakerId": "spk-bikash-k-jena",
+    "speakerIds": [
+      "spk-bikash-k-jena"
+    ],
+    "description": "Session 18B (Hall 2 · Chairperson: Prasenjit Mal, NISER Bhubaneswar). As a result of the rapid advancement of modern technologies, there is a growing depletion of non-renewable energy sources. This has led to an urgent need for clean, alternative, and extremely efficient energy sources as well as their appropriate storage systems.",
+    "takeaways": [
+      "Chairperson: Prasenjit Mal, NISER Bhubaneswar",
+      "As a result of the rapid advancement of modern technologies, there is a growing depletion of non-renewable energy sources.",
+      "This has led to an urgent need for clean, alternative, and extremely efficient energy sources as well as their appropriate storage systems."
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-il-78",
+    "title": "IL-78: CsPbBr3 Perovskite Nanocrystals in Visible-Light Photocatalysis",
+    "track": "Session 18A · Hall 1 · Invited Lecture",
+    "day": 4,
+    "timeRange": "09:25 – 09:45",
     "room": "Hall 1, Swosti Chilika Resort",
     "speakerName": "Prasenjit Mal",
     "speakerDesignation": "Invited Lecture",
@@ -5687,7 +5660,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-prasenjit-mal"
     ],
-    "description": "Session 17A (Hall 1 · Chairperson: Manas K. Ghorai, IIT Kanpur). Cesium lead bromide perovskite (CsPbBr3) nanocrystals have rapidly emerged as powerful visible-light photocatalysts for organic synthesis owing to their tunable bandgaps, long-lived excited states, and superior charge-transport properties. This presentation reviews recent advances in perovskite-mediated photocatalysis with emphasis on our group's contributions to synthetic applications—including photochemical radical cascades, C1 valorization, and anti-Markovnikov transformations—alongside mechanistic elucidation, catalyst stability, dimension-controlled structure–activity relationships, and future pathways toward practical photocatalytic platforms.",
+    "description": "Session 18A (Hall 1 · Chairperson: Manas K. Ghorai, IIT Kanpur). Cesium lead bromide perovskite (CsPbBr3) nanocrystals have rapidly emerged as powerful visible-light photocatalysts for organic synthesis owing to their tunable bandgaps, long-lived excited states, and superior charge-transport properties. This presentation reviews recent advances in perovskite-mediated photocatalysis with emphasis on our group's contributions to synthetic applications—including photochemical radical cascades, C1 valorization, and anti-Markovnikov transformations—alongside mechanistic elucidation, catalyst stability, dimension-controlled structure–activity relationships, and future pathways toward practical photocatalytic platforms.",
     "takeaways": [
       "Chairperson: Manas K. Ghorai, IIT Kanpur",
       "Invited Lecture",
@@ -5699,11 +5672,11 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d4-il-80",
-    "title": "IL-80: Design and Development of Carbon-Based Materials for Supercapacitors and Oxygen Reduction Reaction",
-    "track": "Session 17B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d4-il-82",
+    "title": "IL-82: Design and Development of Carbon-Based Materials for Supercapacitors and Oxygen Reduction Reaction",
+    "track": "Session 19B · Hall 2 · Invited Lecture",
     "day": 4,
-    "timeRange": "09:50 – 10:10",
+    "timeRange": "09:40 – 10:00",
     "room": "Hall 2, Swosti Chilika Resort",
     "speakerName": "Gitish Kishor Dutta",
     "speakerDesignation": "Invited Lecture",
@@ -5712,7 +5685,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-gitish-kishor-dutta"
     ],
-    "description": "Session 17B (Hall 2 · Chairperson: Jhimli Bhattacharyya, NIT Nagaland). Heteroatom-doped porous carbon materials have emerged as promising candidates for next-generation electrochemical energy storage and conversion technologies. This work explores the development of multifunctional carbon materials from microporous organic polymers (MOPs) and zeolitic imidazolate frameworks (ZIFs), incorporating earth-abundant transition metals such as iron and cobalt.",
+    "description": "Session 19B (Hall 2 · Chairperson: Jhimli Bhattacharyya, NIT Nagaland). Heteroatom-doped porous carbon materials have emerged as promising candidates for next-generation electrochemical energy storage and conversion technologies. This work explores the development of multifunctional carbon materials from microporous organic polymers (MOPs) and zeolitic imidazolate frameworks (ZIFs), incorporating earth-abundant transition metals such as iron and cobalt.",
     "takeaways": [
       "Chairperson: Jhimli Bhattacharyya, NIT Nagaland",
       "Heteroatom-doped porous carbon materials have emerged as promising candidates for next-generation electrochemical energy storage and conversion technologies.",
@@ -5724,23 +5697,48 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d4-il-78",
-    "title": "IL-78: Invited Lecture — Amlan K. Roy",
-    "track": "Session 17A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d4-ft-04",
+    "title": "FT-04: Flash Talk — Bhabani Sankar Lenka",
+    "track": "Session 19A · Hall 1 · Flash Talk",
     "day": 4,
-    "timeRange": "10:10 – 10:30",
+    "timeRange": "09:45 – 10:10",
     "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Amlan K. Roy",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IISER Kolkata",
-    "speakerId": "spk-amlan-k-roy",
+    "speakerName": "Bhabani Sankar Lenka",
+    "speakerDesignation": "Flash Talk",
+    "speakerCompany": "IIT Indore",
+    "speakerId": "spk-bhabani-sankar-lenka",
     "speakerIds": [
-      "spk-amlan-k-roy"
+      "spk-bhabani-sankar-lenka"
     ],
-    "description": "Session 17A (Hall 1 · Chairperson: Manas K. Ghorai, IIT Kanpur). Invited Lecture by Amlan K. Roy (IISER Kolkata).",
+    "description": "Session 19A (Hall 1 · Chairperson: Tarun K. Panda, IIT Hyderabad). Flash Talk by Bhabani Sankar Lenka (IIT Indore).",
     "takeaways": [
-      "Chairperson: Manas K. Ghorai, IIT Kanpur",
-      "Invited Lecture",
+      "Chairperson: Tarun K. Panda, IIT Hyderabad",
+      "Flash Talk",
+      "IIT Indore"
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-ft-05",
+    "title": "FT-05: Flash Talk — Debopam Pal",
+    "track": "Session 19A · Hall 1 · Flash Talk",
+    "day": 4,
+    "timeRange": "09:45 – 10:10",
+    "room": "Hall 1, Swosti Chilika Resort",
+    "speakerName": "Debopam Pal",
+    "speakerDesignation": "Flash Talk",
+    "speakerCompany": "IISER Kolkata",
+    "speakerId": "spk-debopam-pal",
+    "speakerIds": [
+      "spk-debopam-pal"
+    ],
+    "description": "Session 19A (Hall 1 · Chairperson: Tarun K. Panda, IIT Hyderabad). Flash Talk by Debopam Pal (IISER Kolkata).",
+    "takeaways": [
+      "Chairperson: Tarun K. Panda, IIT Hyderabad",
+      "Flash Talk",
       "IISER Kolkata"
     ],
     "status": "upcoming",
@@ -5749,61 +5747,11 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d4-il-81",
-    "title": "IL-81: Designing Materials for Multifunctional Energy Storage applications",
-    "track": "Session 17B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d4-il-83",
+    "title": "IL-83: Bio-based Microgels as Containers for Plant Protection",
+    "track": "Session 19B · Hall 2 · Invited Lecture",
     "day": 4,
-    "timeRange": "10:10 – 10:30",
-    "room": "Hall 2, Swosti Chilika Resort",
-    "speakerName": "Bikash K. Jena",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IMMT Bhubaneswar",
-    "speakerId": "spk-bikash-k-jena",
-    "speakerIds": [
-      "spk-bikash-k-jena"
-    ],
-    "description": "Session 17B (Hall 2 · Chairperson: Jhimli Bhattacharyya, NIT Nagaland). As a result of the rapid advancement of modern technologies, there is a growing depletion of non-renewable energy sources. This has led to an urgent need for clean, alternative, and extremely efficient energy sources as well as their appropriate storage systems.",
-    "takeaways": [
-      "Chairperson: Jhimli Bhattacharyya, NIT Nagaland",
-      "As a result of the rapid advancement of modern technologies, there is a growing depletion of non-renewable energy sources.",
-      "This has led to an urgent need for clean, alternative, and extremely efficient energy sources as well as their appropriate storage systems."
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d4-il-82",
-    "title": "IL-82: High-throughput and Telescopic Mechanosynthesis: A Sustainable and Step-economic Approach for Construction and Diversification of Heterocyclic",
-    "track": "Session 18A · Hall 1 · Invited Lecture",
-    "day": 4,
-    "timeRange": "10:30 – 10:50",
-    "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Mainak Banerjee",
-    "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "BITS Pilani Goa Campus",
-    "speakerId": "spk-mainak-banerjee",
-    "speakerIds": [
-      "spk-mainak-banerjee"
-    ],
-    "description": "Session 18A (Hall 1 · Chairperson: Sanjib Das, CSIR-IMMT Bhubaneswar). Over the last decade, mechanochemistry has emerged as a promising sustainable alternative to conventional solution-phase organic transformations owing to its greener attributes. It has found applications in diverse areas, including a variety of organic synthesis, inorganic materials, pharmaceutical chemistry; the synthesis of dyes and functional molecules.",
-    "takeaways": [
-      "Chairperson: Sanjib Das, CSIR-IMMT Bhubaneswar",
-      "Over the last decade, mechanochemistry has emerged as a promising sustainable alternative to conventional solution-phase organic transformations owing to its greener attributes.",
-      "It has found applications in diverse areas, including a variety of organic synthesis, inorganic materials, pharmaceutical chemistry; the synthesis of dyes and functional molecules."
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d4-il-85",
-    "title": "IL-85: Bio-based Microgels as Containers for Plant Protection",
-    "track": "Session 18B · Hall 2 · Invited Lecture",
-    "day": 4,
-    "timeRange": "10:30 – 10:50",
+    "timeRange": "10:00 – 10:20",
     "room": "Hall 2, Swosti Chilika Resort",
     "speakerName": "Nabanita Hazra",
     "speakerDesignation": "Invited Lecture",
@@ -5812,9 +5760,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-nabanita-hazra"
     ],
-    "description": "Session 18B (Hall 2 · Chairperson: Tarun K. Panda, IIT Hyderabad). Sustainable agricultural production with less use of herbicides, pesticides, and fungicides to decrease drought stress is the main need to preserve our livelihoods. In this case, Biocompatible and biodegradable polysaccharide-based microgel (pectin) as containers play a crucial role in loading the plant protectants and delivery systems and to a sustainable release.",
+    "description": "Session 19B (Hall 2 · Chairperson: Jhimli Bhattacharyya, NIT Nagaland). Sustainable agricultural production with less use of herbicides, pesticides, and fungicides to decrease drought stress is the main need to preserve our livelihoods. In this case, Biocompatible and biodegradable polysaccharide-based microgel (pectin) as containers play a crucial role in loading the plant protectants and delivery systems and to a sustainable release.",
     "takeaways": [
-      "Chairperson: Tarun K. Panda, IIT Hyderabad",
+      "Chairperson: Jhimli Bhattacharyya, NIT Nagaland",
       "Sustainable agricultural production with less use of herbicides, pesticides, and fungicides to decrease drought stress is the main need to preserve our livelihoods.",
       "In this case, Biocompatible and biodegradable polysaccharide-based microgel (pectin) as containers play a crucial role in loading the plant protectants and delivery systems and to a sustainable release."
     ],
@@ -5824,24 +5772,24 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d4-il-83",
-    "title": "IL-83: Stabilizing Organic Radicals via Metal-Ligand Cooperativity for Selective Catalytic Transformations",
-    "track": "Session 18A · Hall 1 · Invited Lecture",
+    "id": "icscs26-d4-il-81",
+    "title": "IL-81: Heterofunctionalization of Cyclopentene-1,3-diones",
+    "track": "Session 19A · Hall 1 · Invited Lecture",
     "day": 4,
-    "timeRange": "10:50 – 11:10",
+    "timeRange": "10:10 – 10:30",
     "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Nanda D. Paul",
+    "speakerName": "Tapas Das",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IIEST Shibpur",
-    "speakerId": "spk-nanda-d-paul",
+    "speakerCompany": "NIT Jamshedpur",
+    "speakerId": "spk-tapas-das",
     "speakerIds": [
-      "spk-nanda-d-paul"
+      "spk-tapas-das"
     ],
-    "description": "Session 18A (Hall 1 · Chairperson: Sanjib Das, CSIR-IMMT Bhubaneswar). Organic radicals are highly reactive intermediates whose reactivity and selectivity are challenging to control during catalysis. Noninnocent ligands (NILs), particularly azo-aromatics, provide a unique platform to generate and stabilize radical species upon metal-ion coordination. This lecture presents ligand-centered redox-induced stoichiometric and catalytic transformations, emphasizing how controlled radical pathways using earth-abundant 3d-metal catalysts bypass unfavorable metal-centered redox events to achieve eco-friendly and sustainable N–N, N–P, and N–S bond-forming and dehydrogenative N-heterocycle syntheses.",
+    "description": "Session 19A (Hall 1 · Chairperson: Tarun K. Panda, IIT Hyderabad). The privileged frameworks of cyclopentene-1,3-diones are frequently encountered in biologically active compounds, yet synthetic strategies enabling direct C–X (X = S, Se, N, I, Br) bond formation on these saturated diketones are notably underdeveloped. Few reports target C4 and C5 positions in saturated cyclopentane-1,3-diones as reaction centres. We have established a metal-free methodology for oxidative functionalization of saturated cyclopentane-1,3-diones via C–N, C–C, and C–S bond formation. We also introduce an operationally simple, one-pot, radical-mediated protocol for oxidative hetero-di/mono-functionalization enabled by aza-Michael addition of in situ generated NMe2 radicals from DMF under oxidative conditions, efficiently incorporating SPh, SePh, Br, I, and NMe2 functionalities in a single pot, alongside regio-divergent pyrrole-fused cyclopentanones and photocatalyst-free blue LED chalcogenation.",
     "takeaways": [
-      "Chairperson: Sanjib Das, CSIR-IMMT Bhubaneswar",
+      "Chairperson: Tarun K. Panda, IIT Hyderabad",
       "Invited Lecture",
-      "IIEST Shibpur"
+      "NIT Jamshedpur"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5849,11 +5797,11 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d4-il-86",
-    "title": "IL-86: From Reaction Discovery to Mechanistic Insight: A Sulfamate-Tethered Approach to Stereoselective Aza-Michael Chemistry",
-    "track": "Session 18B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d4-il-89",
+    "title": "IL-89: From Reaction Discovery to Mechanistic Insight: A Sulfamate-Tethered Approach to Stereoselective Aza-Michael Chemistry",
+    "track": "Session 20B · Hall 2 · Invited Lecture",
     "day": 4,
-    "timeRange": "10:50 – 11:10",
+    "timeRange": "10:20 – 10:40",
     "room": "Hall 2, Swosti Chilika Resort",
     "speakerName": "Harshit Joshi",
     "speakerDesignation": "Invited Lecture",
@@ -5862,9 +5810,9 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-harshit-joshi"
     ],
-    "description": "Session 18B (Hall 2 · Chairperson: Tarun K. Panda, IIT Hyderabad). Aza-Michael addition to α,β-unsaturated esters are intrinsically demanding because of the relatively low electrophilicity of these acceptors. Our research has addressed this challenge through the development of sulfamate-tethered intramolecular aza-Michael cyclization, in which a versatile sulfamate tether enables efficient C–N bond formation, facilitates stereocontrolled cyclization, and provides opportunities for subsequent functional-group manipulation.",
+    "description": "Session 20B (Hall 2 · Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar). Aza-Michael addition to α,β-unsaturated esters are intrinsically demanding because of the relatively low electrophilicity of these acceptors. Our research has addressed this challenge through the development of sulfamate-tethered intramolecular aza-Michael cyclization, in which a versatile sulfamate tether enables efficient C–N bond formation, facilitates stereocontrolled cyclization, and provides opportunities for subsequent functional-group manipulation.",
     "takeaways": [
-      "Chairperson: Tarun K. Panda, IIT Hyderabad",
+      "Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar",
       "Aza-Michael addition to α,β-unsaturated esters are intrinsically demanding because of the relatively low electrophilicity of these acceptors.",
       "Our research has addressed this challenge through the development of sulfamate-tethered intramolecular aza-Michael cyclization, in which a versatile sulfamate tether enables efficient C–N bond formation, facilitates stereocontrolled cyclization, and provides opportunities for subsequent functional-group manipulation."
     ],
@@ -5875,23 +5823,23 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d4-il-84",
-    "title": "IL-84: C-C, C-N, C-O and C-S Bond Formation Reactions in Water Microdroplets",
-    "track": "Session 18A · Hall 1 · Invited Lecture",
+    "title": "IL-84: High-throughput and Telescopic Mechanosynthesis: A Sustainable and Step-economic Approach for Construction and Diversification of Heterocyclic",
+    "track": "Session 20A · Hall 1 · Invited Lecture",
     "day": 4,
-    "timeRange": "11:10 – 11:30",
+    "timeRange": "10:30 – 10:50",
     "room": "Hall 1, Swosti Chilika Resort",
-    "speakerName": "Elumalai Gnanamani",
+    "speakerName": "Mainak Banerjee",
     "speakerDesignation": "Invited Lecture",
-    "speakerCompany": "IIT Roorkee",
-    "speakerId": "spk-elumalai-gnanamani",
+    "speakerCompany": "BITS Pilani Goa Campus",
+    "speakerId": "spk-mainak-banerjee",
     "speakerIds": [
-      "spk-elumalai-gnanamani"
+      "spk-mainak-banerjee"
     ],
-    "description": "Session 18A (Hall 1 · Chairperson: Sanjib Das, CSIR-IMMT Bhubaneswar). Water microdroplets display unique interfacial chemical reactivity absent in bulk aqueous solution. The strong electric field at the water–gas interface promotes spontaneous formation of hydrogen peroxide and reactive hydroxyl radical species, which we have trapped using radical scavengers to uncover underlying mechanisms. Exploiting the high reactivity of these interfacial radicals, our group has developed direct pharmaceutical syntheses, polymerization processes, and diverse C–C, C–N, C–O, and C–S bond-forming reactions in aqueous microdroplets.",
+    "description": "Session 20A (Hall 1 · Chairperson: Sanjib Das, IMMT Bhubaneswar). Over the last decade, mechanochemistry has emerged as a promising sustainable alternative to conventional solution-phase organic transformations owing to its greener attributes. It has found applications in diverse areas, including a variety of organic synthesis, inorganic materials, pharmaceutical chemistry; the synthesis of dyes and functional molecules.",
     "takeaways": [
-      "Chairperson: Sanjib Das, CSIR-IMMT Bhubaneswar",
-      "Invited Lecture",
-      "IIT Roorkee"
+      "Chairperson: Sanjib Das, IMMT Bhubaneswar",
+      "Over the last decade, mechanochemistry has emerged as a promising sustainable alternative to conventional solution-phase organic transformations owing to its greener attributes.",
+      "It has found applications in diverse areas, including a variety of organic synthesis, inorganic materials, pharmaceutical chemistry; the synthesis of dyes and functional molecules."
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5899,11 +5847,61 @@ export const INITIAL_SESSIONS: Session[] = [
     "questionsCount": 0
   },
   {
-    "id": "icscs26-d4-il-87",
-    "title": "IL-87: Beyond the Classical Pictet–Spengler Reaction: New Horizons and Serendipitous Chemistry",
-    "track": "Session 18B · Hall 2 · Invited Lecture",
+    "id": "icscs26-d4-il-90",
+    "title": "IL-90: Sustainable Organic Synthesis for Advancing a Greener Future in Health and Agriculture",
+    "track": "Session 20B · Hall 2 · Invited Lecture",
     "day": 4,
-    "timeRange": "11:10 – 11:30",
+    "timeRange": "10:40 – 11:00",
+    "room": "Hall 2, Swosti Chilika Resort",
+    "speakerName": "Laxmidhar Rout",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "IISER Berhampur",
+    "speakerId": "spk-laxmidhar-rout",
+    "speakerIds": [
+      "spk-laxmidhar-rout"
+    ],
+    "description": "Session 20B (Hall 2 · Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar). Sustainable organic synthesis focuses on environmentally benign and efficient catalytic methodologies for constructing biologically active molecules while minimizing ecological impact. Our research spans transition-metal catalysis, oxygen-bridged bimetallic catalysts ([M1–O–M2]), ligand-free C–X cross-coupling, and heterocyclic chemistry, with emphasis on natural product-inspired scaffolds and cotarnine-based anticancer agents for healthcare and agriculture. This talk presents the design, synthesis, characterization, control experiments, and DFT mechanistic studies of recyclable oxygen-bridged bimetallic catalysts in sustainable synthesis.",
+    "takeaways": [
+      "Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar",
+      "Invited Lecture",
+      "IISER Berhampur"
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-il-85",
+    "title": "IL-85: Unlocking the Potential of Porous Frameworks for Broader Application",
+    "track": "Session 20A · Hall 1 · Invited Lecture",
+    "day": 4,
+    "timeRange": "10:50 – 11:10",
+    "room": "Hall 1, Swosti Chilika Resort",
+    "speakerName": "Malay K. Rana",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "IISER Berhampur",
+    "speakerId": "spk-malay-k-rana",
+    "speakerIds": [
+      "spk-malay-k-rana"
+    ],
+    "description": "Session 20A (Hall 1 · Chairperson: Sanjib Das, IMMT Bhubaneswar). Metal-organic frameworks (MOFs) are a class of porous materials characterized by their tunable structures and high porosity, making them suitable for a wide range of applications. Among them, MOF-5 and UiO-66 are noteworthy due to their ease of synthesis, low production costs, or water stability.",
+    "takeaways": [
+      "Chairperson: Sanjib Das, IMMT Bhubaneswar",
+      "Metal-organic frameworks (MOFs) are a class of porous materials characterized by their tunable structures and high porosity, making them suitable for a wide range of applications.",
+      "Among them, MOF-5 and UiO-66 are noteworthy due to their ease of synthesis, low production costs, or water stability."
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-il-91",
+    "title": "IL-91: Beyond the Classical Pictet–Spengler Reaction: New Horizons and Serendipitous Chemistry",
+    "track": "Session 20B · Hall 2 · Invited Lecture",
+    "day": 4,
+    "timeRange": "11:00 – 11:30",
     "room": "Hall 2, Swosti Chilika Resort",
     "speakerName": "Saikat Chaudhuri",
     "speakerDesignation": "Invited Lecture",
@@ -5912,11 +5910,60 @@ export const INITIAL_SESSIONS: Session[] = [
     "speakerIds": [
       "spk-saikat-chaudhuri"
     ],
-    "description": "Session 18B (Hall 2 · Chairperson: Tarun K. Panda, IIT Hyderabad). The Pictet–Spengler reaction has emerged as one of the most powerful and versatile synthetic transformations for the construction of nitrogen-containing heterocyclic frameworks. The overwhelming majority of Pictet–Spengler reactions reported to date rely on aliphatic β-arylethylamines, particularly tryptamines and phenethylamines, as cyclization precursors.",
+    "description": "Session 20B (Hall 2 · Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar). The Pictet–Spengler reaction has emerged as one of the most powerful and versatile synthetic transformations for the construction of nitrogen-containing heterocyclic frameworks. The overwhelming majority of Pictet–Spengler reactions reported to date rely on aliphatic β-arylethylamines, particularly tryptamines and phenethylamines, as cyclization precursors.",
     "takeaways": [
-      "Chairperson: Tarun K. Panda, IIT Hyderabad",
+      "Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar",
       "The Pictet–Spengler reaction has emerged as one of the most powerful and versatile synthetic transformations for the construction of nitrogen-containing heterocyclic frameworks.",
       "The overwhelming majority of Pictet–Spengler reactions reported to date rely on aliphatic β-arylethylamines, particularly tryptamines and phenethylamines, as cyclization precursors."
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-ft-06",
+    "title": "FT-06: Flash Talk — Dr. Manas Mondal",
+    "track": "Session 20B · Hall 2 · Flash Talk",
+    "day": 4,
+    "timeRange": "11:00 – 11:30",
+    "room": "Hall 2, Swosti Chilika Resort",
+    "speakerName": "Dr. Manas Mondal",
+    "speakerDesignation": "Flash Talk",
+    "speakerCompany": "IISER Kolkata",
+    "speakerId": "spk-manas-mondal",
+    "speakerIds": [
+      "spk-manas-mondal"
+    ],
+    "description": "Session 20B (Hall 2 · Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar). Flash Talk presentation by Dr. Manas Mondal (Department of Chemical Sciences, IISER Kolkata).",
+    "takeaways": [
+      "Chairperson: Y. S. Chaudhary, IMMT Bhubaneswar",
+      "Flash Talk presentation by Dr. Manas Mondal (IISER Kolkata)"
+    ],
+    "status": "upcoming",
+    "attendanceCount": 0,
+    "isBookmarked": false,
+    "questionsCount": 0
+  },
+  {
+    "id": "icscs26-d4-il-86",
+    "title": "IL-86: Selective Organophosphate detection with Rhodamine derivatives: Chemosensing parameter modulation with stereo-electronic nature of the receptor",
+    "track": "Session 20A · Hall 1 · Invited Lecture",
+    "day": 4,
+    "timeRange": "11:10 – 11:30",
+    "room": "Hall 1, Swosti Chilika Resort",
+    "speakerName": "Dr. Bama Prasad Bag",
+    "speakerDesignation": "Invited Lecture",
+    "speakerCompany": "CSIR-IMMT Bhubaneswar",
+    "speakerId": "spk-bama-prasad-bag",
+    "speakerIds": [
+      "spk-bama-prasad-bag"
+    ],
+    "description": "Session 20A (Hall 1 · Chairperson: Sanjib Das, IMMT Bhubaneswar). Evaluates the role of hydroxyl or amino groups on organophosphate detection via P–O bond formation, assessing photophysical signal modulation of synthesized rhodamine derivatives.",
+    "takeaways": [
+      "Chairperson: Sanjib Das, IMMT Bhubaneswar",
+      "On-site, real-time, selective detection of organophosphates using rhodamine chemosensors.",
+      "Photophysical signal modulation governed by stereo-electronic nature of the receptor."
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5928,16 +5975,16 @@ export const INITIAL_SESSIONS: Session[] = [
     "title": "Vote of Thanks",
     "track": "Closing Ceremony",
     "day": 4,
-    "timeRange": "11:35 – 11:40",
+    "timeRange": "11:30 – 11:35",
     "room": "Hall 1 · Main Auditorium",
     "speakerName": "Organizing Committee",
-    "speakerDesignation": "ICSCS 2026 Organizing Team",
+    "speakerDesignation": "ICSCS 2026",
     "speakerCompany": "IIT Indore & IISER Kolkata",
     "speakerId": "",
     "speakerIds": [],
     "description": "Formal vote of thanks acknowledging patrons, speakers, chairpersons, sponsors, and delegates.",
     "takeaways": [
-      "Vote of Thanks"
+      "Vote of thanks by the organizing team"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5949,17 +5996,16 @@ export const INITIAL_SESSIONS: Session[] = [
     "title": "Concluding Remarks",
     "track": "Closing Ceremony",
     "day": 4,
-    "timeRange": "11:40 – 11:45",
+    "timeRange": "11:35 – 11:40",
     "room": "Hall 1 · Main Auditorium",
     "speakerName": "Conference Conveners & Chairs",
-    "speakerDesignation": "ICSCS 2026 Leadership",
+    "speakerDesignation": "ICSCS 2026",
     "speakerCompany": "IIT Indore & IISER Kolkata",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Concluding remarks summarizing ICSCS 2026 scientific highlights and future collaborations.",
+    "description": "Closing remarks summarizing key scientific takeaways — ‘Sustainability is just NOT a slogan; it’s a way of Life’.",
     "takeaways": [
-      "Concluding Remarks",
-      "Closing summary"
+      "‘Sustainability is just NOT a slogan; it’s a way of Life’"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -5968,40 +6014,19 @@ export const INITIAL_SESSIONS: Session[] = [
   },
   {
     "id": "icscs26-d4-15",
-    "title": "Tea / Coffee Break",
+    "title": "Tea / Coffee & Departure",
     "track": "Break",
     "day": 4,
     "timeRange": "11:40 – 12:00",
-    "room": "Pre-Function Foyer, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Farewell Refreshments",
+    "room": "Resort Lounge & Lobby",
+    "speakerName": "",
+    "speakerDesignation": "",
     "speakerCompany": "Swosti Chilika Resort",
     "speakerId": "",
     "speakerIds": [],
-    "description": "Farewell tea and coffee break.",
+    "description": "Farewell tea/coffee refreshments and delegate departure from Swosti Chilika Resort.",
     "takeaways": [
-      "Farewell tea & coffee"
-    ],
-    "status": "upcoming",
-    "attendanceCount": 0,
-    "isBookmarked": false,
-    "questionsCount": 0
-  },
-  {
-    "id": "icscs26-d4-16",
-    "title": "Departure",
-    "track": "Departure",
-    "day": 4,
-    "timeRange": "12:00",
-    "room": "Resort Reception, Swosti Chilika Resort",
-    "speakerName": "All Delegates",
-    "speakerDesignation": "Check-out & Transfers",
-    "speakerCompany": "Swosti Chilika Resort",
-    "speakerId": "",
-    "speakerIds": [],
-    "description": "Check-out and departure of delegates from Swosti Chilika Resort.",
-    "takeaways": [
-      "Delegate departure"
+      "Farewell refreshments & checkout"
     ],
     "status": "upcoming",
     "attendanceCount": 0,
@@ -6509,7 +6534,7 @@ export const RECOMMENDED_PEOPLE_IDS: string[] = [
   'speaker-oliver-reiser',
   'speaker-elisabeth-jacobsen',
   'speaker-patrick-nurnberger',
-  'spk-dr-sambit-patra',
+  'spk-vinod-k-singh',
   'oc-debayan-sarkar',
   'oc-alakesh-bisai',
   'oc-suhas-joshi',
