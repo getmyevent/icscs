@@ -3073,6 +3073,24 @@ export const INITIAL_ATTENDEES: Person[] = [
     linkedin: "",
     privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
   },
+  {
+    id: "att-visitor",
+    name: "Visitor",
+    designation: "Conference",
+    company: "ICSCS",
+    role: "delegate",
+    ticketType: "Delegate",
+    checkedIn: false,
+    registrationId: "#ICSCS26-D007",
+    avatar: "",
+    bio: "Registered conference visitor at ICSCS 2026.",
+    interests: ["Sustainable Chemistry", "Chemical Sciences"],
+    skills: ["Conference Participation"],
+    email: "visitor@getmyevent.in",
+    mobile: "",
+    linkedin: "",
+    privacy: { ...PRIVATE_CONTACT_DEFAULT, shareEmail: false },
+  },
 ];
 
 export const INITIAL_CONNECTIONS: Connection[] = [];
